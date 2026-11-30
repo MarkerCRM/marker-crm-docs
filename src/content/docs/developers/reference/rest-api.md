@@ -99,7 +99,7 @@ answers `200` with only a `message`.
 
 ### Errors
 
-Errors are JSON, not a `WP_Error` body:
+Errors come back in the same envelope, with `success` set to `false`:
 
 ```json
 {"success": false, "message": "A contact needs an email address."}
