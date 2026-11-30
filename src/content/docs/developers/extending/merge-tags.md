@@ -90,7 +90,7 @@ Hi {{contact.first_name|friend}},
 ```
 
 Values are trimmed. An empty value takes the token's fallback, then the tag's `fallback`,
-then an empty string.
+then an empty string. A fallback is always escaped as text, in an `html` tag too.
 
 ## Values from the trigger
 

@@ -208,8 +208,9 @@ The whole row is a button. Clicking it opens the row's `to`, or the copy's `to`,
   translated strings to `addons.alert()`, for example from `wp_localize_script()`.
 - **A panel that throws costs only itself.** The exception is logged under *reports* when debug
   logging is on, and the other panels still show.
-- **An alert filter that throws breaks the whole dashboard.** The filter is not guarded. Wrap
-  your work in `try`/`catch` and return `$items` unchanged on failure, as the example does.
+- **An alert filter that throws drops every add-on's alerts for that load.** Marker CRM's own
+  alerts still show and the exception is logged under *reports*. Wrap your work in
+  `try`/`catch` and return `$items` unchanged on failure, as the example does, so others keep theirs.
 - **Both run on every dashboard load, for the signed-in user.** Nothing is cached. Keep `data`
   and your alert check to one or two aggregate queries, and count only what this user may see.
   The Deals panel, for example, counts only deals in the user's teams.

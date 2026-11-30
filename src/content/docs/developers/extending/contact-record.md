@@ -165,8 +165,8 @@ addons.slot('record.actions', {
 });
 ```
 
-`addons.recordAction()` is not for this. Only the deal page reads it, and it runs only its own
-actions, so an entry you add there has nothing to run it.
+`addons.recordAction()` is not for this. It reaches only the deal page and the deal board, where
+an entry runs its `run(record)`. Use the slot on contacts and companies.
 
 ## Add a column to the contacts table
 

@@ -119,7 +119,7 @@ own.
 Something to create, offered by the header search before anything is typed.
 
 `{label, path, icon, cap, module}`. `path` is opened when chosen, for example
-`/acme-loyalty?new=1`. `icon` is required.
+`/acme-loyalty?new=1`. `icon` is optional.
 
 ### `userMenu(item)`
 
@@ -363,8 +363,9 @@ Runs `handler(payload)` each time a screen announces `event`.
 
 Used by Marker CRM and Marker CRM Pro for their own screens. Not a stable extension point.
 
-- `recordAction(action)`: buttons on a deal's page, run by the page itself by `key`. Use the
-  `record.actions` slot instead.
+- `recordAction(action)`: a button or menu entry on a deal's page and the deal board,
+  `{key, label, icon, order, only: 'deal', menu, cap, when(record), confirm, run(record)}`. `run` is
+  called with the deal. Contacts and companies do not read it; use the `record.actions` slot.
 - `files(provider)`: the Files add-on's uploads. One provider only.
 - `campaignChannel(channel)`: SMS and WhatsApp campaigns.
 - `page(name)`: lends core campaign and template screens to another channel's routes.
