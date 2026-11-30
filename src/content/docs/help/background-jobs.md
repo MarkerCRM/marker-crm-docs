@@ -1,0 +1,95 @@
+---
+title: Background jobs and cron
+description: What Marker CRM runs in the background, why it needs a server cron every minute, how to add one, and how to read and retry failed jobs.
+sidebar:
+  order: 2
+---
+
+Marker CRM does its slow work in the background, one batch a minute, so your screens stay fast.
+Use this page to make sure that work runs on time, and to fix a job that failed.
+
+## What runs in the background
+
+- **Sending email**: campaigns, automation emails and confirmation emails, in batches at the
+  rate your mailer allows.
+- **Automations**: each step, and each wait that ends.
+- **Imports**: contacts are read and saved a chunk at a time.
+- **Daily maintenance**: removes finished jobs, old log entries and old import and export files.
+- **Morning emails** to your team, such as the task list and the deal summary.
+
+## WP-Cron or a server cron
+
+WordPress has its own scheduler, WP-Cron. It only runs when someone visits your site. On a
+quiet site, a scheduled campaign or an automation wait can run minutes or hours late.
+
+A server cron is a job on your hosting account that calls your site every minute, whether or
+not anyone visits. Use one on every live site.
+
+## Add a server cron
+
+1. Go to **Settings → Tools** and open the **Background jobs** tab.
+2. Choose the copy button beside one of the two commands:
+   - **Server cron, every WordPress task** (recommended): runs all of WordPress's scheduled
+     tasks, Marker CRM's included.
+   - **Server cron, Marker only**: runs only Marker CRM. Keep WP-Cron on with this one, because
+     other plugins still need it.
+3. In your hosting panel (cPanel, Plesk and similar), open **Cron Jobs** and add a new one.
+4. Set it to run **every minute**. The panel asks for the timing in its own fields.
+5. Paste the copied command as the command, on its own.
+6. If you chose the recommended command, add `define('DISABLE_WP_CRON', true);` to
+   `wp-config.php`.
+
+If you edit a crontab file instead, put the timing in front of the command:
+
+```
+* * * * * <the command you copied>
+```
+
+![The Background jobs tab, with the status at the top, the two cron commands and their copy buttons](/images/placeholder.svg)
+
+## Read the status
+
+The top of **Background jobs** says how things are:
+
+| Status | What it means |
+|---|---|
+| **Scheduled work is running** | Jobs are running. **Last run** says when. Without a server cron it adds that timed sends can run late. |
+| **Jobs are waiting and nothing is running them** | Jobs have waited more than fifteen minutes. Add a server cron. |
+| **Nothing has run the schedule recently** | Nothing has run in the last five minutes. Campaigns, automations and imports are waiting. |
+
+Below it:
+
+- **Scheduled work** lists **Background jobs** and **Maintenance**, with when each runs next.
+  **Run now** runs one straight away.
+- **Queues** shows, for each queue, how many jobs are **Waiting**, **Running** and **Failed**,
+  and when the **Oldest** was added.
+
+The **Dashboard** also warns you when nothing is running your scheduled work.
+
+## Failed jobs and retry
+
+Most jobs that hit an error are tried again, with a longer wait each time, up to three times
+in all. If one still fails, it moves to **Failed jobs** on the **Background jobs** tab, with its **Error**
+and **Attempts**.
+
+1. Read the **Error** to see what went wrong, and fix the cause if you can, such as a mailer
+   that lost its connection.
+2. Choose **Retry** on one job, or **Retry all**.
+
+Sending picks up only emails that have not gone out yet, so a retry does not email someone a
+second time.
+
+## Good to know
+
+- Deactivating Marker CRM removes its scheduled tasks. Activating it again adds them back.
+- Without a mailer plugin, the **Delivery** card on **Settings → Tools** shows
+  **WordPress default** and warns you.
+- Some hosts limit how often a cron job may run. If yours does not allow every minute, use the
+  shortest interval it allows.
+
+## If something goes wrong
+
+- **Status stays at Nothing has run the schedule recently**: check the cron job is saved and
+  set to every minute, and that the command was pasted without the timing.
+- **WP-Cron is disabled and nothing runs**: the server cron is missing or wrong. Fix it, or
+  remove the `DISABLE_WP_CRON` line until it works.

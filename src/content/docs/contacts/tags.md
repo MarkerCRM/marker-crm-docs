@@ -1,73 +1,55 @@
 ---
 title: Tags
-description: Private, coloured labels for sorting contacts — how they differ from lists, and how to create, apply and delete them.
+description: Private, coloured labels for grouping contacts, and how to create, apply and delete them.
 sidebar:
-  order: 2
+  order: 5
 ---
 
-Tags are private labels for your own sorting. Contacts never see them. Use a tag for anything
-you want to group people by — *Webinar attendee*, *VIP*, *Asked for a demo* — without building
-a segment.
+Tags are private labels for your own sorting. Contacts never see them. Use a tag for anything you want to group people by, such as *VIP* or *Asked for a demo*. Go to **Contacts → Tags**.
 
-## Tags or lists?
+## Tag or list?
 
 | | Tags | [Lists](/contacts/lists/) |
 |---|---|---|
-| What it is | An internal label | Something people subscribe to |
-| Seen by the contact | Never | When the list is shown on the preference page |
-| Removing someone | The tag is deleted from them | They are marked unsubscribed from it, and the history is kept |
+| What it is | A label for you | Something people subscribe to |
+| Seen by the contact | Never | When shown on the preference page |
+| Removing someone | The tag is gone from them | They are marked unsubscribed, and the history is kept |
 | Colour | Yes | No |
-| Own double opt-in email | No | Optional |
 
-If a contact should be able to leave it, make it a list. If it is a note to yourself, make it
-a tag.
-
-## The tags screen
-
-Go to **Contacts → Tags**. Each tag shows its colour, its **Name**, how many **Contacts**
-carry it, and when it was **Created**. Search with **Search tags…**, and sort by name.
+If a contact should be able to leave it, make it a list. If it is a note to yourself, make it a tag.
 
 ![The Tags screen: a coloured dot and name for each tag, its contact count and its created date](/images/placeholder.svg)
 
-Choose a tag's name or its count to open the contacts table filtered to that tag. The row
-menu offers **View contacts**, **Edit** and **Delete**.
+Each row shows the tag's colour and **Name**, how many **Contacts** have it, and when it was **Created**. Choose a name or count to see those contacts.
 
-## Creating a tag
+## Create a tag
 
 1. Choose **New tag**.
-2. Enter a **Name**. The **Slug** fills itself in from the name; change it now if you want a
-   different one, because it **cannot be changed after saving**.
+2. Enter a **Name**. The **Slug** fills itself in. Change it now if you want, because it cannot be changed after saving.
 3. Pick a **Colour** from the presets, or choose your own.
 4. Choose **Add**.
 
-You can also create a tag wherever you choose tags — in a contact's header, in the **New
-contact** form, or in the import options — by typing a name that does not exist yet. Tags
-named in a tags column of an imported CSV are created for you too.
+You can also type a new tag name wherever you pick tags: a contact's header, the contact form or the import options. Tags named in an imported CSV are created for you.
 
-## Applying tags
+## Apply tags
 
-- **One contact:** on their record, use **Add tags** in the header, or the **Tags** field in
-  **Edit**.
-- **Many contacts:** tick them in the contacts table and choose **Add tags** or
-  **Remove tags** in the bulk bar.
-- **Everyone in an import:** choose tags under **Add tags** in the import options.
-- **Automatically:** the automation steps **Add a tag** and **Remove a tag**, and the
-  triggers **Tag is added** and **Tag is removed**.
+- **One contact:** choose **Add tags** in their record's header.
+- **Many contacts:** tick them on **Contacts** and choose **Tags** in the bulk bar, then **Add** or **Remove**.
+- **On import:** pick tags under **Add tags** in the [import options](/contacts/import/).
+- **In an automation:** the **Add a tag** and **Remove a tag** steps, and the **Tag is added** and **Tag is removed** triggers.
 
-## Where tags are used
+## Edit or delete a tag
 
-- Filtering the contacts table, and as a condition in [segments](/contacts/segments/).
-- Choosing who a campaign goes to, or who to leave out.
-- Starting automations, and checking for a tag inside one.
+**Edit** renames a tag or changes its colour. The slug stays as it was.
 
-## Editing and deleting
-
-**Edit** lets you rename a tag or change its colour. The slug stays as it was.
-
-**Delete** removes the tag from every contact. The contacts themselves are untouched. To
-delete several at once, tick them and choose **Delete** in the bulk bar.
+**Delete** removes the tag from every contact. The contacts stay. To delete several tags, tick them and choose **Delete selected**.
 
 :::caution
-A deleted tag cannot be restored. Automations or segments that relied on it no longer match
-anyone through it.
+A deleted tag cannot be restored. Segments, campaigns and automations that used it no longer match anyone through it.
 :::
+
+## Good to know
+
+- Use tags to filter **Contacts**, as a condition in [segments](/contacts/segments/), and to choose who a campaign goes to or leaves out.
+- **Settings → General settings** can tag WordPress users by role when they register and when their role changes. Tags you added by hand are left alone.
+- In the bulk bar, a tag every selected contact already has shows **Already on all**.

@@ -1,86 +1,62 @@
 ---
 title: Users and permissions
-description: Give WordPress users access to the CRM, and choose exactly what each of them can see and change.
+description: Give WordPress users access to the CRM, and choose what each of them can see and change.
 sidebar:
-  order: 11
+  order: 7
 ---
 
-Marker CRM doesn't use WordPress roles to decide who can do what. You give each WordPress user
-access here, and tick the permissions they need.
+Marker CRM does not use WordPress roles to decide who can do what. You give each WordPress user
+access here and tick the permissions they need. Open it from **Settings → Users and permissions**.
 
-Open it from **Settings → Users and permissions**.
-
-![The Users and permissions list, with each user's name, role, email and permissions, and the Add user button](/images/placeholder.svg)
-
-## Who has access
-
-- **WordPress administrators** — anyone who can manage the site's options — always have every
-  permission. They aren't listed here, and you can't limit them.
-- **Everyone else** has no access until you add them here. Once they have at least one
-  permission, **Marker CRM** appears in their WordPress admin menu, showing only the screens
-  their permissions allow.
+![The Users and permissions list, with each user's name, email and permissions, and the Add user button](/images/placeholder.svg)
 
 ## Give someone access
 
 1. Click **Add user**.
-2. Under **User**, type at least three letters of their email address and pick them. The search
-   only finds WordPress users who aren't administrators and don't have access yet.
-3. Tick their permissions. **Check all** ticks everything; the box beside each group ticks
-   that whole group.
+2. Under **User**, type at least three letters of their email address and pick them.
+3. Tick their permissions. **Check all** ticks everything. The box beside a group ticks the whole
+   group.
 4. Click **Add**.
 
-They need an existing WordPress account. To add someone new, create their account under
-**Users → Add New** in WordPress first. The **Subscriber** role is enough.
+They need a WordPress account first. Create one under **Users → Add New** in WordPress. The
+**Subscriber** role is enough. Once they have a permission, **Marker CRM** appears in their admin
+menu with only the screens they may use.
 
 ## The permissions
 
 | Group | Permissions |
 |---|---|
-| **Dashboard** | **Manage** — see the dashboard. |
+| **Dashboard** | **Manage** |
 | **Contacts** | **View**, **Edit**, **Delete**, **Import**, **Export** |
-| **Companies** | **View**, **Edit**, **Delete**, **Import**, **Export**. Only listed while the Companies [add-on](/add-ons/) is on. |
+| **Companies** | **View**, **Edit**, **Delete**, **Import**, **Export**. Listed while the Companies [add-on](/add-ons/) is on. |
 | **Tags, lists & segments** | **View**, **Edit**, **Delete** |
 | **Custom fields** | **View**, **Edit**, **Delete** |
 | **Campaigns & templates** | **View**, **Edit**, **Delete**, **Send** |
 | **Automations** | **View**, **Edit**, **Delete** |
 | **Logs** | **View**, **Delete** |
 | **Reports** | **View** |
-| **Deals** | **View**, **Edit**, **Delete**, **Import**, **Export**. Only listed while the Deals add-on is on. |
-| **Pipelines & deal settings** | **Manage**. Only listed while the Deals add-on is on. |
-| **Tasks** | **View**, **Edit**, **Delete**, **Manage** — see [Tasks](/tasks/#who-can-do-what). Only listed while the Tasks add-on is on. |
-| **Settings** | **Manage** — every screen under **Settings**, plus **Add-ons**. |
+| **Deals** | **View**, **Edit**, **Delete**, **Import**, **Export**. Listed while the Deals add-on is on. |
+| **Pipelines & deal settings** | **Manage**. Listed while the Deals add-on is on. |
+| **Tasks** | **View**, **Edit**, **Delete**, **Manage**. Listed while the Tasks add-on is on. See [Tasks](/sales/tasks/#who-can-do-what). |
+| **Settings** | **Manage**: every screen under **Settings**, and **Add-ons**. |
 
-### Some permissions include others
-
-Ticking a permission also ticks the ones it needs. Those show a lock and the word
-**Implied**:
+Some permissions include others, marked **Implied** with a lock:
 
 - **Edit** includes **View**.
-- **Delete**, **Import** and **Send** include **Edit**, and so **View** too.
+- **Delete**, **Import** and **Send** include **Edit**, and so **View**.
 - **Export** includes **View**.
 
-So a user with **Campaigns & templates → Send** can also edit and view campaigns.
-
-:::caution[Give Export and Settings sparingly]
-**Export** lets someone download your contact data. **Settings** lets them change how email
-is sent, manage webhooks and give permissions to other people. Give these only to people who
-need them.
+:::caution[Give Export and Settings with care]
+**Export** lets someone download your contact data. **Settings** lets them change how email is
+sent and give permissions to other people.
 :::
 
-## Edit or remove access
+## Change or remove access
 
 Each row's menu has:
 
-- **Edit permissions** — change what they can do, then **Save**.
-- **Remove access** — they keep their WordPress account but lose the CRM.
-
-The menu isn't shown on your own row. You can't change your own permissions.
-
-## Managers who aren't administrators
-
-Someone with **Settings → Manage** can add and edit other users, but they can only give
-permissions they hold themselves. A manager without **Export** can't give **Export** to
-someone else.
+- **Edit permissions**: change what they can do, then click **Save**.
+- **Remove access**: they keep their WordPress account but lose the CRM.
 
 ## Examples
 
@@ -89,3 +65,10 @@ someone else.
 | Marketer | **Contacts → Export**, **Tags, lists & segments → Edit**, **Campaigns & templates → Send**, **Automations → Edit**, **Reports → View** |
 | Support agent | **Contacts → Edit**, **Logs → View** |
 | Read-only reviewer | **Dashboard → Manage**, **Contacts → View**, **Reports → View** |
+
+## Good to know
+
+- WordPress administrators always have every permission. They are not listed and cannot be limited.
+- You cannot change your own permissions, so your row has no menu.
+- Someone with **Settings → Manage** who is not an administrator can only give permissions they
+  hold themselves.

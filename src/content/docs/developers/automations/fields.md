@@ -41,12 +41,13 @@ handed to your callables as `$settings`.
 | `placeholder` | | Placeholder text |
 | `description` | | Help text under the field |
 | `empty` | | On an action's first field: what the step's card says when it is left blank, such as *Any product* |
+| `summary` | | How the value reads on the canvas card, with `%s` for it: `'Carts of %s or more'`. `false` leaves the field off the card. A trigger's card lists every field; an action's only its first |
 | `row` | | Fields next to each other with the same `row` value share one line, under the first one's label — a number and its unit |
 | `source` | | The name of an [option source](#option-sources) to search instead of `options` |
 | `show_if` | | Show the field only when another field has a given value. See [Conditional fields](#conditional-fields) |
 
-Translate labels, descriptions, placeholders and option labels with `__()` in PHP. A
-`placeholder`, `description`, `source` or `row` that is not a string is dropped.
+Translate labels, descriptions, placeholders, summaries and option labels with `__()` in PHP. A
+`placeholder`, `description`, `source`, `row` or `summary` that is not a scalar is dropped.
 
 **Make `default` what your code assumes when the key is missing.** A step saved before you
 added a field has no value for it, and the screen should never show a blank that your code
@@ -89,9 +90,11 @@ tags. An `editor` field under any other key loses its HTML unless your `sanitize
 
 - `equals` may be a list, which matches any of its values:
   `'equals' => ['weekday', 'field']`.
+- `show_if` may also be a list of conditions, all of which must hold:
+  `'show_if' => [['field' => 'which', 'equals' => 'away'], ['field' => 'notify', 'equals' => true]]`.
 - To follow a `checkbox`, compare with `true` or `false`.
-- A `show_if` that names a field not in the block, or whose `equals` holds nothing scalar, is
-  dropped and the field always shows.
+- A condition that names a field not in the block, or whose `equals` holds nothing scalar, is
+  dropped. If none is left, the field always shows.
 
 A hidden field is not checked by `required`.
 
@@ -120,7 +123,7 @@ Saved as `['updates' => [['field' => …, 'value' => …], …]]`.
 | `fields` | The schema of one row |
 | `add` | Label of the button that adds a row. Defaults to *Add another* |
 | `layout` | `'table'` draws one heading per column and a line of inputs per row — suits key → value pairs. Without it, each row is a stacked card |
-| `toggle` | The settings key of an on/off switch shown above the table; the rows show only while it is on. Use with `layout: table` |
+| `toggle` | The settings key of an on/off switch drawn in the field's place; while it is on, the rows show beneath it as a table |
 
 A new step starts with one empty row.
 
@@ -162,15 +165,30 @@ Then name it in a field:
   `search` is not callable, or whose `resolve` is given but not callable, is skipped with a
   `_doing_it_wrong()` notice.
 
+### A list that depends on another field
+
+A source field with `'by' => 'other_key'` lists only what belongs to the value chosen in that
+other field — the stages of the chosen pipeline, the lessons of the chosen course. It is hidden
+until that field has a value, and emptied when it changes. Your callables receive that value
+as one more argument: `search(string $search, int $page, string $within)` and
+`resolve(array $values, string $within)`.
+
+```php
+['key' => 'course', 'label' => __('Course', 'acme'), 'type' => 'select', 'source' => 'acme_courses'],
+['key' => 'lesson', 'label' => __('Lesson', 'acme'), 'type' => 'select', 'source' => 'acme_lessons', 'by' => 'course'],
+```
+
 The builder reads a source through
 `GET /wp-json/markercrm/v2/automations/options/{source}` with `search` and `page`, or with
-`values[]` to label what is chosen. The endpoint needs the `edit_automations` capability.
+`values[]` to label what is chosen, plus `within` for a dependent list. An unknown source
+answers 404. The endpoint needs the `edit_automations` capability.
 
 ### Built-in sources
 
 These need no registration and can be named in any field: `tags`, `lists`, `companies`,
-`campaigns`, `automations`, `sequences`, `roles` and `grantable_roles` (roles that cannot run
-the site). `tags` and `lists` also let the person create a new one from the field.
+`campaigns`, `automations`, `sequences` and `roles` (WordPress roles). `tags` and `lists` also
+let the person create a new one from the field. Marker CRM Pro adds `grantable_roles`, the
+roles that cannot run the site.
 
 ## Required
 

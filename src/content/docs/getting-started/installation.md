@@ -1,88 +1,93 @@
 ---
-title: Installation
-description: What Marker CRM needs, how to install and activate it, and what activation sets up on your site.
+title: Install and set up
+description: Install Marker CRM, add your business details and sender, connect a mailer, and set up a server cron so email goes out on time.
 sidebar:
   order: 2
 ---
 
-Marker CRM is a regular WordPress plugin. You install it once, and everything it keeps —
-contacts, emails, automations — is stored in your own site's database.
+Do this once, when you add Marker CRM to a site. It takes about fifteen minutes, and most of
+it is the mailer and the cron job.
 
-## Requirements
+## What you need
 
-- **WordPress 6.4** or newer.
-- **PHP 8.0** or newer.
-- **A mailer plugin** to deliver email. Marker CRM sends through whatever WordPress is set
-  up to use, so a plugin that connects a real sending service (SendGrail, FluentSMTP,
-  WP Mail SMTP, Post SMTP or Easy WP SMTP) is what gets your mail into inboxes. Mail sent by
-  your web server on its own is usually blocked or marked as spam.
-- **A working scheduler.** Campaigns, automations and imports run in the background on
-  WordPress cron, every minute. See [Background work](#background-work) below.
+- **WordPress 6.4** or newer and **PHP 8.0** or newer.
+- **A mailer plugin** that connects a real sending service, such as SendGrail, FluentSMTP,
+  WP Mail SMTP, Post SMTP or Easy WP SMTP. Mail sent by your web server alone is usually
+  blocked or marked as spam.
+- **Access to your hosting panel**, to add a cron job.
 
-## Install and activate
+## Install Marker CRM
 
-1. In your WordPress admin, go to **Plugins → Add New Plugin**.
+1. In WordPress, go to **Plugins → Add New Plugin**.
 2. Choose **Upload Plugin**, select the Marker CRM `.zip` file and choose **Install Now**.
 3. Choose **Activate Plugin**.
+4. Open **Marker CRM** in the admin menu.
 
-On a multisite network you can activate it for one site, or **Network Activate** it. Each site
-gets its own CRM — its own tables and its own contacts. Sites added to the network later get
-their tables when they are created.
+To add Marker CRM Pro, install and activate its `.zip` the same way. Pro needs Marker CRM to
+be active first.
 
-## What activation sets up
+On a multisite network, each site gets its own CRM with its own tables and contacts.
 
-Activating the plugin:
+## Add your business details
 
-- Creates Marker CRM's own database tables (contacts, lists and tags, emails, automations
-  and so on). Nothing is written into your posts or users tables.
-- Schedules two background tasks: one that runs every minute to send email and work through
-  automations and imports, and a daily one that tidies old logs and files.
+Marketing email has to carry your business name and a real postal address.
 
-Deactivating the plugin stops those background tasks. Your data stays where it is.
+1. Go to **Settings → Business profile**.
+2. Fill in **Business name**, the address fields and, if you have one, the **Company logo**.
+3. Save.
 
-:::caution[Uninstalling]
-Deleting the plugin keeps your CRM data unless you have turned on **Delete all CRM data when
-the plugin is uninstalled** under **Settings → Privacy and data**. With that switch on,
-uninstalling removes every Marker CRM table for good.
-:::
+## Set your sender
 
-## Finding it in the admin
+1. Go to **Settings → Email settings**.
+2. Under **From and reply-to**, fill in **From name** and **From address**. Use an address on
+   your own domain that your mailer is set up to send from.
+3. Set a **Reply-to address** that someone reads.
 
-After activation a **Marker CRM** item appears in the WordPress admin menu, with
-**Dashboard**, **Contacts**, **Emails**, **Automations**, **Reports**, **Logs** and
-**Settings** beneath it.
+More: [Email settings](/settings/email/).
 
-![The WordPress admin menu with Marker CRM and its sub-items expanded](/images/placeholder.svg)
+## Connect a mailer
 
-The CRM opens full screen, covering the WordPress admin bar and menu so it has room to work.
-Use the **Exit fullscreen** button in the CRM's header to bring the WordPress menu back; your
-choice is remembered in that browser.
+1. Go to **Settings → SMTP settings**.
+2. If the **Mailer** card says **Recommended**, choose **Install**, then set up that plugin
+   with your sending service.
+3. When the card says **Connected**, choose **Configure** to check the plugin's own settings.
+4. Set **Emails per second** to the rate your sending service allows.
 
-Administrators can use every part of the CRM. To let other WordPress users in — a sales
-colleague, an editor — give them access under **Settings → Users and permissions**.
+![The SMTP settings screen, with the Mailer card showing a connected plugin and the sending speed fields](/images/placeholder.svg)
 
-## First run
+## Run the background jobs every minute
 
-The CRM starts empty. A **Getting started** panel sits on the Dashboard until each item is
-done:
+Campaigns, automations and imports run in the background. WordPress cron only runs when
+someone visits your site, so on a quiet site email goes out late. A server cron fixes this.
 
-- **Add your business details** — your business name and postal address, which go in the
-  footer of every marketing email.
-- **Connect a mailer** — the from name and address your email is sent as.
-- **Import your contacts**
-- **Create a list**
-- **Send your first campaign**
+1. Go to **Settings → Tools** and open the **Background jobs** tab.
+2. Choose the copy button beside **Server cron, every WordPress task**.
+3. In your hosting panel, add a cron job, set it to run **every minute**, and paste the
+   command you copied. The panel asks for the timing in its own fields, so paste the command
+   alone.
+4. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`.
+5. Wait a minute, reload **Background jobs**, and check that the status says
+   **Scheduled work is running**.
 
-Each unfinished item links to the screen that completes it. The panel disappears once all
-five are done. The [Quick start](/getting-started/quick-start/) walks through them in order.
+If you edit a crontab file instead, start the line with `* * * * *` and then the command.
+See [Background jobs and cron](/help/background-jobs/).
 
-![The Getting started panel on the Dashboard, with two of five steps ticked](/images/placeholder.svg)
+## Send a test email
 
-## Background work
+1. Go to **Emails → Campaigns** and choose **New campaign**.
+2. Write a line of text, then choose **Test email** at the top right.
+3. Enter your own address under **Send to** and choose **Send**.
+4. Check your inbox and the spam folder.
 
-WordPress cron only runs when someone visits your site. On a quiet site that means scheduled
-campaigns, automation delays and imports can run late. If the scheduler falls behind, the
-**Dashboard** shows a warning.
+If nothing arrives, see [Emails not sending](/help/emails-not-sending/).
 
-The fix is a real server cron job that calls WordPress every minute. The exact lines to paste
-into your host's cron settings are under **Settings → Tools**.
+## Good to know
+
+- The **Getting started** panel on the **Dashboard** ticks off each setup step as you finish
+  it, and disappears when all five are done.
+- Administrators can use every part of the CRM. Give other users access under
+  **Settings → Users and permissions**.
+- Deactivating the plugin stops its background jobs. Your data stays.
+- Deleting the plugin keeps your data unless **Delete all CRM data when the plugin is
+  uninstalled** is on under [Privacy and data](/settings/privacy/).
+- Deals need the PHP `bcmath` extension, which most hosts have on.

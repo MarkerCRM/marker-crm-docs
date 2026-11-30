@@ -1,103 +1,94 @@
 ---
-title: Email defaults
-description: The sender name and address, reply-to, footer, sending speed, open and click tracking, and bounce handling for every email.
+title: Email and SMTP
+description: The sender and reply-to, the footer, open and click tracking, the mailer plugin, sending speed and bounce handling.
 sidebar:
   order: 2
 ---
 
-Email defaults control how every email from the CRM is sent: who it comes from, where
-replies go, the footer at the bottom, how fast emails go out, what is tracked and what
-happens when an address bounces.
+These two screens control how every email from the CRM goes out. **Settings → Email settings**
+holds the sender, footer and tracking. **Settings → SMTP settings** holds the mailer, the sending
+speed and bounce handling.
 
-Open it from **Settings → Email defaults**.
+![The SMTP settings screen, with the connected mailer card, the sending speed fields and Bounce handling](/images/placeholder.svg)
 
-![The Email defaults screen, with From and reply-to, Footer, Mailer, Tracking and Bounce handling sections, and an email preview beside them](/images/placeholder.svg)
+## Set the sender and reply-to
 
-## From and reply-to
+1. Go to **Settings → Email settings**.
+2. Under **From and reply-to**, fill in the fields below.
+3. Click **Save changes** in the bar at the top.
 
 | Setting | What it does |
 |---|---|
-| **From name** | Required. The name recipients see as the sender. Usually your business name. |
-| **From address** | Required. The address emails are sent from. Use an address your mailer is set up to send from. |
-| **Reply-to name** | Optional. The name on the reply-to address. Empty, it uses the from name. |
-| **Reply-to address** | Optional. Where replies go. Use an inbox that someone reads. |
+| **From name** | Required. The sender name people see. Usually your business name. |
+| **From address** | Required. Use an address your mailer is set up to send from. |
+| **Reply-to name** | Optional. Empty, it uses the from name. |
+| **Reply-to address** | Optional. Where replies land. Use an inbox someone reads. |
 
-## Footer
+## Edit the footer
 
-The footer is added to the bottom of every campaign. Use the **{ }** button in the editor to
+The **Footer** is added to the bottom of every campaign. Use the **{ }** button in the editor to
 place the unsubscribe link, the manage-subscription link and your
 [business address](/settings/business-profile/).
 
 If you leave out the unsubscribe link or the address, they are added for you, because the law
-requires both. The default footer has your business name, your address, and links to
-**Unsubscribe** and **update your preferences**.
+requires both. In a campaign, **Show a footer** in the email settings panel lets you use this
+**Site footer**, write one for **This email only**, or turn it off.
 
-## Mailer
+## Turn tracking on or off
 
-Marker CRM doesn't deliver email itself. It sends through whatever WordPress is set up to use,
-and an SMTP plugin holds the connection and the login for your email service.
+| Setting | What it does |
+|---|---|
+| **Track opens** | On by default. Apple Mail opens every email it receives, so open rates read high. |
+| **Track clicks** | On by default. Links pass through your site first, then go on. The unsubscribe link is never tracked. |
 
-- If a supported mailer plugin is active (SendGrail, FluentSMTP, WP Mail SMTP, Post SMTP or
-  Easy WP SMTP), its name is shown as **Connected**. Use **Configure** to open its settings.
-- If none is active, the screen recommends SendGrail and offers **Install**. Without a mailer,
-  email goes out from your web server, where it is usually blocked or marked as spam.
+Results show in [email reports](/reports/email/).
 
-Use **Send a test email** to check that the from name, reply-to and footer arrive as you
-wrote them. The test goes through your mailer.
+## SMTP
+
+Marker CRM sends through whatever WordPress is set up to use. A mailer plugin holds the
+connection to your email service and its login. Open **Settings → SMTP settings**.
+
+- **A supported mailer is active** (SendGrail, FluentSMTP, WP Mail SMTP, Post SMTP or Easy WP
+  SMTP): its card says **Connected**. Click **Configure** to open its own settings.
+- **No mailer is active**: the card recommends SendGrail. Click **Install** to add it from the
+  WordPress plugin screen. Without a mailer, email goes out from your web server and is often
+  blocked or marked as spam.
 
 ### Sending speed
 
 | Setting | What it does |
 |---|---|
-| **Emails per second** | The rate your email service allows, from 1 to 200. Default 15. Amazon SES starts accounts at 14 — check your provider's limits. |
+| **Emails per second** | The rate your email service allows, from 1 to 200. Default 15. Amazon SES starts accounts at 14. |
 | **Emails per hour** | A cap per hour, up to 100,000. Leave it at **0** (no cap) unless your host limits outgoing email. |
 
-Campaigns are sent in batches by the background queue, about once a minute. Each batch is
-**Emails per second** × 60. If you set **Emails per hour**, each batch is made smaller so the
-total stays under that cap, and the campaign takes longer to finish.
+## Set up bounce handling
 
-:::tip[Set the hourly cap if you send through your host]
-If you send through your web host's own mail server instead of a service like SES or
-Mailgun, set **Emails per hour** to your host's limit. Going over it can get your hosting
-account suspended.
-:::
+Your email service can tell Marker CRM when an address bounces or someone marks your email as
+spam. That address is then not emailed again.
 
-## Tracking
-
-| Setting | What it does |
-|---|---|
-| **Track opens** | Counts opens. Both are on by default. Apple Mail opens every email it receives, so open rates read high. |
-| **Track clicks** | Links go through your site first so the click is counted, then on to their real address. The unsubscribe link is never tracked. |
-
-Open and click numbers appear in [email reports](/reports/email/).
-
-## Bounce handling
-
-Your email service can tell Marker CRM when an address bounces or someone reports your
-email as spam. Marker CRM then stops emailing that address.
-
-1. Choose your provider under **Email service provider**: Amazon SES, Mailgun, PepiPost,
-   Postmark, SendGrid, SparkPost, Elastic Email, Postal Server, SMTP2GO, Brevo (formerly
-   Sendinblue) or Resend.
+1. On **Settings → SMTP settings**, choose your provider under **Email service provider**.
 2. Copy the webhook URL that appears.
 3. Paste it into your provider's webhook settings and choose the bounce and spam complaint
-   events. For Amazon SES, add it as an HTTPS subscription to the Amazon SNS topic that
-   receives your SES bounces and complaints.
-
-What happens next:
-
-- **A hard bounce** (the address doesn't exist) stops email to that address straight away.
-- **A spam complaint** stops email to that address straight away.
-- **A soft bounce** (a full mailbox, a server that's temporarily down) only stops email after
-  three soft bounces in a row.
+   events. For Amazon SES, add it as an HTTPS subscription to the SNS topic that receives your
+   SES bounces and complaints.
+4. Click **Save changes**.
 
 :::caution[Keep the webhook URL private]
-The URL has a secret key built in. Anyone who has it can report bounces for your site, so
-only paste it into your email provider.
+The URL has a secret key in it. Anyone who has it can report bounces for your site.
 :::
 
-## Saving
+## Good to know
 
-Changes are kept when you click **Save changes** in the bar at the top. **Discard** undoes
-them. The **Preview** panel beside the form shows a sample email with your sender and footer,
-and **Send a test to** sends it to your own address.
+- A hard bounce or a spam complaint stops email to that address at once. Soft bounces (a full
+  mailbox, a server down for a while) stop it after three in a row.
+- If you send through your web host's own mail server, set **Emails per hour** to the host's
+  limit. Going over it can get your hosting account suspended.
+- To check how an email arrives, send a test from the campaign editor.
+- Your business name and address come from [Business profile](/settings/business-profile/).
+
+## If something goes wrong
+
+- **Emails go to spam or never arrive**: install and set up a mailer plugin, and use a **From
+  address** on a domain your email service has verified.
+- **Campaigns send slowly**: check **Emails per hour** and that
+  [background jobs](/settings/tools/) are running.

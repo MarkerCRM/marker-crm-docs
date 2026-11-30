@@ -1,46 +1,29 @@
 ---
 title: Custom fields
-description: Add your own fields to contacts and companies — the field types, groups, and everywhere a custom field shows up.
+description: Add your own fields to contacts, companies and deals, and see where they show up.
 sidebar:
-  order: 6
+  order: 8
 ---
 
-Custom fields hold whatever a contact has no built-in place for — a renewal date, a lead
-source, an account tier. Once you add one, it appears on every contact's record, in the
-contacts table, in segments, imports and exports, and in automations.
+Custom fields hold what a record has no built-in place for, such as a renewal date, a lead source or an account tier. Go to **Settings → Custom fields**.
 
-## The custom fields screen
+The tabs at the top choose whose fields you see: **Contacts**, plus **Companies** and **Deals** while those add-ons are on. Each has its own fields.
 
-Go to **Settings → Custom fields**, under **Team and data**. Each field shows its **Label**, **Slug**, **Group**,
-**Type** and when it was **Created**. A red asterisk marks a required field. Search with
-**Search fields…**.
+![The Custom fields screen with fields under group headings and a drag handle on each row](/images/placeholder.svg)
 
-The tabs at the top choose whose fields you are looking at: **Contacts**, and **Companies** and
-**Deals** while those add-ons are on. Each has its own set, and the tab you are on is part of the
-page's address, so a link can open it directly.
-
-![The Custom Fields screen with fields grouped as General, Marketing and Sales, and a drag handle on each row](/images/placeholder.svg)
-
-The order here is the order fields appear in on a record. Drag a row by its handle to move
-it, or use **Move up** and **Move down** in its menu.
-
-You can also manage fields without leaving a contact: choose **Configure** in the custom
-fields section of the contact's **Overview** tab.
-
-## Adding a field
+## Add a field
 
 1. Choose **New field**.
-2. Enter a **Label** — what people see, such as *Renewal date*.
-3. Check the **Slug**. It is made from the label and **cannot be changed after saving**. It
-   cannot be the name of a field the CRM already has, such as `first_name` or `email`.
-4. Choose a **Type** (below).
-5. Optionally choose a **Group** — pick an existing one, or type a new name and choose
-   **Create group**.
-6. Add **Help text** if the field needs explaining; it is shown under the field.
-7. For a type with choices, fill in the **Options** — one box per option, with
-   **Add option** for another.
-8. Tick **Required** to mark the field as required in the contact form.
+2. Enter a **Label**, the name people see, such as *Renewal date*.
+3. Check the **Slug**. It is made from the label and cannot be changed after saving.
+4. Choose a **Type** (see below).
+5. Choose a **Group** if you like. To make a new one, type its name and choose **Create group**.
+6. Add **Help text** if the field needs explaining. It shows under the field.
+7. For a type with choices, fill in the **Options**. Choose **Add option** for each one more. You need at least two.
+8. Tick **Required** if the field must be filled in.
 9. Choose **Add**.
+
+You can also manage contact fields from a contact's **Overview** tab: choose **configure** beside the custom fields.
 
 ## Field types
 
@@ -49,9 +32,9 @@ fields section of the contact's **Overview** tab.
 | **Single line text** | A short piece of text |
 | **Paragraph** | Longer text over several lines |
 | **Number** | A number |
-| **Date** | A date |
-| **Dropdown** | One choice from a list of options |
-| **Multi-select** | Several choices from a list of options |
+| **Date** | A date. You can type it or pick it on the calendar. |
+| **Dropdown** | One choice from a list |
+| **Multi-select** | Several choices from a list |
 | **Radio buttons** | One choice, shown as buttons |
 | **Checkboxes** | Several choices, shown as checkboxes |
 | **Yes / no** | A single tick box |
@@ -59,34 +42,32 @@ fields section of the contact's **Overview** tab.
 | **URL** | A web address |
 | **Phone** | A phone number |
 
-## Groups
+## Order and group fields
 
-Groups gather related fields under a heading — *Sales*, *Support* — on a contact's record and
-in the **New contact** form. A group exists while at least one field uses it; there is
-nothing else to create or delete.
+The order on this screen is the order fields appear on a record. Drag a row by its handle, or use **Move up** and **Move down** in its menu.
 
-## Where custom fields appear
+A group puts related fields under one heading on the record and in the contact form. A group exists while at least one field uses it.
 
-- **A contact's record** — in the **Overview** tab, under their group headings. Choose
-  **Edit** there to change the values in place.
-- **The New contact and Edit forms** — under **Add custom fields**.
-- **The contacts table** — add any custom field as a column with the column picker.
-- **Segments** — every custom field can be used as a rule, with comparisons that suit its
-  type. See [Segments](/contacts/segments/).
-- **Import** — map a CSV column to a custom field. See [Import](/contacts/import/).
-- **Export** — choose custom fields as columns. See [Export](/contacts/export/).
-- **Automations** — the **Update contact fields** step can set a custom field's value, and
-  a **Date** field can start the **A date on the contact** trigger, such as a renewal
-  reminder a few days before the date.
+## Where custom fields show up
 
-:::note
-Custom fields are not available as merge tags in emails today.
+- **A contact's record**, in the **Overview** tab, where you can change values in place.
+- **The contact form**, under **Add custom fields**.
+- **The contacts table**, as columns from the column picker.
+- **Bulk changes:** tick contacts and choose **Update custom field**.
+- **[Segments](/contacts/segments/)** <span class="pro-tag">Pro</span>, as conditions that suit the field's type.
+- **[Import](/contacts/import/)** and **[Export](/contacts/export/)**, as columns.
+- **Automations:** the **Update contact fields** step <span class="pro-tag">Pro</span> sets a value. A **Date** field can start the **A date on the contact** trigger <span class="pro-tag">Pro</span>, or end a **Wait** step.
+
+## Edit, duplicate or delete a field
+
+**Edit** changes everything except the slug. **Duplicate** makes a copy with *(copy)* added to the label.
+
+:::caution
+**Delete** removes the field and every value stored in it, from every record. It cannot be undone. Check any segment or automation that used the field first.
 :::
 
-## Editing, duplicating and deleting
+## Good to know
 
-**Edit** changes everything except the slug. **Duplicate** makes a copy with *(copy)* added
-to the label.
-
-**Delete** removes the field and every value stored against it, from all contacts. This
-cannot be undone. Check any segment or automation that used the field.
+- A slug cannot be the name of a field the CRM already has, such as `first_name` or `email`.
+- Custom fields are not merge tags in emails.
+- You need the permission to view fields to open this screen.

@@ -2,7 +2,7 @@
 title: Your first add-on
 description: Build a small WordPress plugin that adds one automation trigger and one automation action to Marker CRM.
 sidebar:
-  order: 1
+  order: 2
 ---
 
 This page builds **Acme Rewards**, a plugin that tells Marker CRM when a member reaches a
@@ -85,7 +85,7 @@ function acme_rewards_triggers(array $triggers): array
 ## 3. Fire the trigger
 
 When a member reaches a level in your own code, find their contact and fire the trigger by
-name through `marker_crm/trigger`:
+name through `marker_crm/fire_automation_trigger`:
 
 ```php
 function acme_rewards_level_reached(int $userId, string $level): void
@@ -99,14 +99,14 @@ function acme_rewards_level_reached(int $userId, string $level): void
     $contact = ContactService::matching([['channel' => 'email', 'address' => $user->user_email]]);
 
     if ($contact) {
-        do_action('marker_crm/trigger', 'acme_level_reached', $contact, ['level' => $level]);
+        do_action('marker_crm/fire_automation_trigger', 'acme_level_reached', $contact, ['level' => $level]);
     }
 }
 ```
 
 The `did_action()` check keeps the function safe to call while Marker CRM is inactive, when
-`ContactService` does not exist. `marker_crm/trigger` takes the trigger name, a `Contact` (or a contact id), and a **context**
-array. The context is stored on every run the trigger starts, so later steps and email merge
+`ContactService` does not exist. `marker_crm/fire_automation_trigger` takes the trigger name, a
+`Contact` (or a contact id), and a **context** array. The context is stored on every run the trigger starts, so later steps and email merge
 tags can read it. Keep it flat and scalar — strings, numbers, ids — never objects.
 
 :::note

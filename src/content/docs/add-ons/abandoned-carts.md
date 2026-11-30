@@ -1,0 +1,83 @@
+---
+title: Abandoned carts
+description: Remind shoppers who leave items in their WooCommerce or FluentCart cart, and see which carts you win back.
+sidebar:
+  order: 5
+  badge: {text: Pro, variant: note}
+---
+
+:::note[Marker CRM Pro]
+Abandoned carts comes with Marker CRM Pro. Without Pro, its card on the Add-ons page shows **Upgrade**.
+:::
+
+Abandoned carts follows shoppers who give their email at checkout and leave without buying. An automation reminds
+them, and stops the moment they order. It works with **WooCommerce** and **FluentCart**.
+
+## Turn it on
+
+1. Connect WooCommerce or FluentCart under [Integrations](/integrations/).
+2. Open **Add-ons** and turn on **Abandoned carts**.
+3. Click the gear icon (**Configure**) on its card.
+4. Check that **Keep abandoned carts for WooCommerce** (or FluentCart) is ticked on each store's card.
+5. Click **Save changes**.
+6. Build an automation that starts with the store's **Abandons a cart** trigger. See
+   [Triggers](/automations/triggers/).
+
+## How a cart is followed
+
+1. **Kept.** A cart is kept once the shopper is known: they are signed in, or they type their email at checkout.
+2. **Abandoned.** Left untouched for **A cart is abandoned after**, it counts as abandoned. The shopper becomes a
+   contact if they were not one, and the **Abandons a cart** trigger runs.
+3. **Recovered.** When they pay for an order, the automation stops, and the abandoned and lost lists and tags come
+   off. The order counts in **Carts won back** on the dashboard.
+4. **Lost.** Abandoned for **A cart is lost after** without an order, it can no longer be won back.
+
+In a reminder email, the **Restore the cart** link (`##cart_restore_url##`) puts the cart back as they left it and
+opens the checkout with their details filled in. `{{cart.items}}`, `{{cart.items_html}}` and `{{cart.total}}` show
+what was in it.
+
+![The Abandoned carts settings: a card per store, then Timing, Privacy, Leave out and Contacts](/images/placeholder.svg)
+
+## Settings
+
+On each store's card:
+
+| Setting | What it does |
+|---|---|
+| **Keep abandoned carts for…** | Keeps that store's carts. Off, its **Abandons a cart** trigger cannot start. |
+| **A cart is recovered when its order is** | The order statuses that win a cart back. Tick **On hold** if you take bank transfers, cheques or other offline payments. |
+
+Shared by every store:
+
+| Setting | What it does |
+|---|---|
+| **A cart is abandoned after** | Minutes a cart can sit untouched. 30 to begin with. |
+| **A cart is lost after** | Days an abandoned cart can still be won back. 10 to begin with. |
+| **Cool-off after an order** | Someone who ordered this recently is not reminded. 0 reminds everyone. |
+| **Tell shoppers at checkout, with a way to opt out** | A line under the checkout's email field, with a **No thanks** link. |
+| **Message** | The line's words. `{{opt_out label="No thanks"}}` places the opt-out link. |
+| **Signed-in users with these roles** | Their carts are never kept, such as your staff testing the store. |
+| **Status for new contacts** | **Transactional: cart reminders only** or **Subscribed**. |
+| **Add to these lists / Tag them when a cart is abandoned** and **… is lost** | Taken off again when they order. |
+
+:::caution[Leaving a cart is not consent]
+Keep **Status for new contacts** on **Transactional** unless shoppers agreed to marketing. Cart reminders still
+reach transactional contacts.
+:::
+
+## Good to know
+
+- A cart starts one automation. When several fit, the one with the highest **Priority** in its trigger runs. **Cart
+  total at least** limits a trigger to larger carts.
+- A shopper who opts out has that cart dropped, and no other cart is kept on that browser.
+- Someone who comes back with a fresh cart still wins the old cart back when they pay with the same email.
+- Carts from every store show together under **Reports → Abandoned carts**.
+- Contacts already in the CRM keep their status.
+
+## If something goes wrong
+
+- **The card says Needs a connected store**: click **Set it up** and connect WooCommerce or FluentCart.
+- **No carts are kept**: check that the store's **Keep abandoned carts** box is ticked, and that the shopper's role
+  is not left out.
+- **Reminders go to people who already paid offline**: tick **On hold** under **A cart is recovered when its order
+  is**.

@@ -18,8 +18,14 @@ never edit a file of ours or alter one of our tables.
 | Add a `{{token}}` to emails | `marker_crm/merge_tags` | [Merge tags](/developers/extending/merge-tags/) |
 | Add a new kind of named group beside tags and lists | `marker_crm/term_types` | [Term types](/developers/extending/term-types/) |
 | Add a rule to segments and automation conditions | `marker_crm/segment_fields` | [Segment fields](/developers/extending/segment-fields/) |
+| Add your own record kind to the header search | `marker_crm/search_kinds` | [Search](/developers/extending/search/) |
+| Add a page, tab or settings screen to the admin | `window.markerCRM.addons` | [Admin screens](/developers/start/admin-screens/) |
+| Add a dashboard panel or an alert | the `addons` API | [Dashboard panels and alerts](/developers/extending/dashboard/) |
+| Add a tab, panel or action to a contact's page | the `addons` API | [Contact record](/developers/extending/contact-record/) |
+| Connect another plugin, or import from another CRM | integrations and import sources | [Integrations and import](/developers/extending/integrations/) |
 | React to contacts, emails, campaigns and runs | actions such as `marker_crm/contact_created` | [Hooks](/developers/reference/hooks/) |
 | Read or write CRM data from JavaScript in the admin | the `markercrm/v2` REST API | [REST API](/developers/reference/rest-api/) |
+| Look up every method of the admin's JavaScript API | `window.markerCRM.addons` | [Admin JS API](/developers/reference/admin-api/) |
 
 Everything an add-on registers shows up next to the core features: a trigger you register is
 in the same picker as *Tag is added*, and its settings panel is drawn by the same renderer.
@@ -42,9 +48,9 @@ add_action('marker_crm/loaded', function ($app) {
   You need no `class_exists()` checks around your registrations.
 - Do not hook `plugins_loaded` yourself and assume Marker CRM is there. Plugin load order is
   not guaranteed.
-- Automation triggers are attached to their hooks at `init` (priority 20) and again at
-  `wp_loaded`, so a trigger registered a little late is still heard. A hook that fires
-  *during* `init` before priority 20 would be missed.
+- Automation triggers are attached to their hooks at `init` (priority 1) and again at
+  `wp_loaded`, so a trigger registered a little late is still heard. A hook that fires before
+  `init` priority 1 is missed.
 
 ### Checking the version
 
@@ -86,8 +92,8 @@ add_action('marker_crm/loaded', function () {
 
 ## Where to start
 
-1. [Your first add-on](/developers/start/first-add-on/) — a complete plugin with one trigger
-   and one action.
-2. [Concepts](/developers/start/concepts/) — contacts, subscriptions, tags and lists, runs and
+1. [Concepts](/developers/start/concepts/) — contacts, subscriptions, tags and lists, runs and
    the queue, as an add-on sees them.
+2. [Your first add-on](/developers/start/first-add-on/) — a complete plugin with one trigger
+   and one action.
 3. [Hooks](/developers/reference/hooks/) — every action and filter Marker CRM fires.

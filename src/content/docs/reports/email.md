@@ -1,59 +1,71 @@
 ---
 title: Email reports
-description: How much email went out in a period, how much was opened, clicked, bounced and unsubscribed, and where those numbers come from.
+description: How much email went out in a period, how much was delivered, opened and clicked, the best time to send, and every campaign side by side.
 sidebar:
+  badge: {text: Pro, variant: note}
   order: 2
 ---
 
-The email report adds up every email sent in a period: campaigns, sequences, automation emails
-and emails sent to a single contact. Open **Reports → Email**.
+:::note[Marker CRM Pro]
+Reports need Marker CRM Pro. Without it, **Reports** shows what they would add. Each campaign's own report stays
+free.
+:::
 
-![The email report, with rate cards, the email activity chart and the campaigns table](/images/placeholder.svg)
+The email report adds up the emails you sent to contacts in a period, and compares them with an earlier one. Open
+**Reports → Email**.
 
-Choose the period with the date range at the top right. It starts at the last 30 days. An email
-belongs to the day it was sent.
+![The email report, with six rate cards, the Email activity chart and the Campaigns table](/images/placeholder.svg)
 
-## The totals
+## Choose the period
 
-- **Sent** — every email sent in the period.
-- **Delivered** — the share your mailer accepted. This is not proof it reached the inbox; a
-  bounce reported later by your sending service moves it out.
-- **Open rate** — opened, out of the emails whose opens were tracked.
-- **Click rate** — clicked, out of the emails whose clicks were tracked.
-- **Bounce rate** — bounced, out of sent. It turns red above 2%.
-- **Unsubscribe rate** — unsubscribed, out of delivered. It turns red above 0.5%.
+1. Pick the dates with the date range at the top right. It starts at the last 30 days.
+2. Pick what to compare with: **Previous period**, **Same period last year** or **No comparison**.
+
+An email belongs to the day it was sent.
+
+## Read the cards
+
+| Card | What it shows |
+|---|---|
+| **Sent** | Emails sent to contacts in the period. |
+| **Delivered** | Accepted by your mailer, out of sent. |
+| **Open rate** | Opened, out of delivered emails with open tracking. |
+| **Click rate** | Clicked, out of delivered emails with click tracking. |
+| **Bounce rate** | Bounced, out of sent. |
+| **Unsubscribe rate** | Unsubscribed, out of delivered. |
+
+The change under each rate is in points against the compared period. When tracking was off for every email, the card
+says **Open tracking is off** or **Click tracking is off** instead of showing zero.
 
 :::caution[Opens are approximate]
-An open is recorded when the email's images load. Apple Mail and some security scanners load
-every email's images by themselves, which counts as an open, so open rates read high. Mail
-apps that block images never count an open at all. A click on a tracked email also counts it
-as opened. Clicks are the more reliable number.
+An open is recorded when the email's images load. Some mail apps and security scanners load every email's images by
+themselves, and others block them. A click also counts as an open. Clicks are the more reliable number.
 :::
 
-Emails sent while tracking was off in [Settings → Email defaults](/settings/email/) are left
-out of the open and click rates rather than counted as unopened.
+## See campaigns or automations alone
 
-## Email activity
+**Email activity** charts **Sent**, **Opened** and **Clicked** over the period. Choose **All email**, **Campaigns**
+or **Automations** to see one kind. The cards follow the same choice.
 
-**Email activity** charts **Sent**, **Opened**, **Clicked** and **Unsubscribed** over the
-period. Pick a campaign from **All campaigns** to see only that one.
+## Find the best time to send
 
-## Campaigns
+**Best time to send** shows when your contacts open, by weekday and hour, from opens in the last 90 days on your
+site's clock. Opens by mail scanners are left out. Point at a cell to see its count. Until there are enough opens,
+it says **Not enough opens yet to show a pattern.**
 
-The **Campaigns** table lists up to ten campaigns sent in the period, newest first, with how
-many were **Sent** and their **Opened**, **Clicked** and **Unsubscribed** rates. Click a name to
-open the campaign's own report. See [Campaigns](/emails/campaigns/#after-sending) for what the
-campaign report shows.
+## Compare campaigns
 
-## Where the numbers come from
+The **Campaigns** table lists the email campaigns sent in the period, with **Sent**, **Delivered**, **Open rate**,
+**Click rate** and **Unsubscribed**.
 
-Every email Marker CRM sends is one entry in its send log, the same one you see under
-[Logs](/logs/email/). Opens come from a tiny tracking image in the email; clicks come from
-links that pass through your site first. The report counts those entries, so a new open or
-click shows up at once.
+- Click a column heading to sort by it.
+- Use **Search campaigns…** to find one by name.
+- Click a name to open the campaign. See [Campaigns](/emails/campaigns/) for its own report.
 
-:::note[Older periods]
-Past the **Email history** period in [Settings → Privacy and data](/settings/privacy/) (two
-years by default), sent emails and their opens and clicks are deleted. A date range older than
-that comes back empty here. Each campaign keeps its own totals in its report.
-:::
+## Good to know
+
+- The report counts emails to contacts only. Emails to your team are not included.
+- Each email is one entry in [the email log](/emails/log/), so a new open or click shows at once.
+- Emails sent while tracking was off are left out of the open and click rates, not counted as unopened.
+- Past the **Email history** period in [Settings → Privacy and data](/settings/privacy/), sent emails are deleted,
+  and older periods come back empty. Each campaign keeps its own totals.

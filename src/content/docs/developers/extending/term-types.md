@@ -36,9 +36,9 @@ Once the type is registered:
 | REST | `GET terms?type=acme_tier` lists them and `POST terms` with `type` creates one; `PUT` and `DELETE terms/{id}` work on any term. An unregistered type is read as `tag`, and the success messages use the tag wording |
 | Contacts | `ContactService::createOrUpdate()` and the contacts REST endpoints accept `acme_tiers` (the type plus `s`): an array of term ids |
 | Contact responses | Each contact carries `acme_tiers`, the ids it holds, when its terms are loaded |
-| Segments and conditions | A rule field `acme_tiers` on the **Segmentation** tab, with *is any of*, *is none of*, *has all of*, *is set* and *is not set* |
+| Segments and conditions | A rule field `acme_tiers` on the **Segment** tab, with *is any of*, *is none of*, *has all of*, *is set* and *is not set* |
 | Admin boot data | The type's terms are sent to the admin with the tags and lists, up to the boot limit |
-| Events | `marker_crm/term_attached` and `marker_crm/term_detached` |
+| Events | `marker_crm/term_attached` and `marker_crm/term_detached`, and their bulk forms |
 
 ## Creating terms
 
@@ -75,7 +75,19 @@ For each term added and each removed, Marker CRM fires:
 | `marker_crm/term_detached` | `Model $object, Term $term` |
 
 `$object` is the contact. Check `$term->type` — these hooks fire for every add-on type, not
-only yours. Tags and lists fire their own names instead (`tag_added_to_contact`,
+only yours.
+
+To add or remove terms without replacing the set, use `TermRelationService::changeMany()`:
+
+```php
+use MarkerCRM\App\Services\Contact\TermRelationService;
+
+TermRelationService::changeMany([$contact], 'acme_tier', [$gold->id], true);   // false removes
+```
+
+It takes many contacts at once, writes in one pass, and fires `marker_crm/term_attached_many`
+(or `_detached_many`) once per term with `(int[] $contactIds, Term $term)`, then the
+per-contact hooks above. Tags and lists fire their own names instead (`tag_added_to_contact`,
 `contact_added_to_list` and the rest).
 
 ## Remembering who left
@@ -110,7 +122,7 @@ add_filter('marker_crm/segment_fields', function (array $fields) {
 ## Many terms
 
 Past 300 terms of a type, the admin is sent only the newest 300 and searches the server for
-the rest. `marker_crm/term_boot_limit` changes that number for every type.
+the rest. `marker_crm/term_preload_limit` changes that number for every type.
 
 ## What it does not do
 

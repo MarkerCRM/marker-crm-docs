@@ -1,0 +1,80 @@
+---
+title: FluentCart
+description: Bring FluentCart customers into the CRM with their orders and subscriptions, ask for consent at checkout, and start automations.
+sidebar:
+  order: 4
+  badge: {text: Pro, variant: note}
+---
+
+:::note[Marker CRM Pro]
+The FluentCart integration comes with Marker CRM Pro. Without Pro, its row shows **In Pro**.
+:::
+
+The FluentCart integration turns everyone who pays into a contact, keeps what they have spent, and starts
+automations on their orders and subscriptions. It starts on its own while FluentCart is active.
+
+## Set it up
+
+1. Open **Settings → Integrations** and click **Manage** on **FluentCart**.
+2. Under **Customers**, choose **Default lists**, **Default tags** and **Status for new contacts**: **Subscribed**,
+   **Transactional: order emails only**, **Pending: sent a double opt-in email** or **Unsubscribed**.
+3. Under **Checkout**, set up the consent box (below).
+4. Click **Save changes**.
+5. Click **Import now** to bring in past customers. Their past orders start no automations.
+
+Contacts already in the CRM keep their status and their name.
+
+![The FluentCart Manage page: Customers, Checkout and Customer stages](/images/placeholder.svg)
+
+## Ask for consent at checkout
+
+Tick **Ask for consent at checkout** and set its **Label**. Leave **Ticked to begin with** off. A customer who
+ticks the box is subscribed when the order is placed, or asked to confirm first when double opt-in is on.
+**Leave it out for customers already subscribed** hides it from people who already agreed. **Fill in checkout for
+people who came from an email** fills in name and email for a visitor who clicked one of your emails.
+
+## Lists and tags per product
+
+FluentCart edits products in its own screens, so lists and tags per product are set there.
+
+1. Open **FluentCart → Integrations → Add Integration → Marker CRM**, for every order or for one product.
+2. Choose **Add to lists**, **Add tags**, **Remove from lists** and **Remove tags**, and the **Event Trigger**.
+3. Tick **Take the added lists and tags off again on a refund or when a subscription's access ends** to undo them.
+4. Save the feed.
+
+:::caution[A purchase is not consent]
+**Subscribe the buyer to marketing emails** in the feed is off to begin with. Tick it only where buying is how
+people sign up, such as a free download.
+:::
+
+## What syncs
+
+- **Orders, lifetime value, and first and last order**, net of refunds and with renewals counted.
+- **The contact's Purchases tab** with their orders and FluentCart subscriptions. **Re-sync** works them out again.
+
+## Triggers and steps
+
+Triggers: **New order (paid)**, **Order refunded**, **Order cancelled**, **Order shipped**, **Order delivered**,
+**No order in a while**, **Lifetime value reached**, **Subscription started**, **Subscription renewal paid**,
+**Subscription cancelled**, **Subscription expired**, and **Abandons a cart** while
+[Abandoned carts](/add-ons/abandoned-carts/) is on for FluentCart. **New order (paid)** can be narrowed by **Who**,
+**Which orders**, products, categories and **Order total at least**.
+
+Steps: **Create a coupon**, a FluentCart coupon for each contact, and **Add order note**.
+
+## Segment rules and merge tags
+
+Segment rules, under **FluentCart**: **Is a customer**, **Number of orders**, **Total spent**, **Average order
+value**, **First order date**, **Last order date**, **Bought products**, **Bought from categories** and **Used
+coupons**. Ready segments: **FluentCart customers** and **FluentCart repeat customers**.
+
+Merge tags, under **Store**: `{{customer.total_spent}}`, `{{customer.order_count}}`,
+`{{customer.last_order_date}}`, `{{order.number}}`, `{{order.date}}`, `{{order.total}}`, `{{order.items}}`, and
+`{{coupon.code}}` after a **Create a coupon** step.
+
+## Good to know
+
+- An order event brings its buyer in as a contact when they are not one yet, with the status, lists and tags above.
+- Revenue from people who clicked an email is credited to that email on campaign and automation reports.
+- See the [FluentCart report](/reports/store/#fluentcart) for revenue and customer stages.
+- **Pause syncing** on the **Manage** page stops new orders coming in. What was synced stays.

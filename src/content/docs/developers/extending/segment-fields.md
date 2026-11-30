@@ -49,12 +49,12 @@ numbers and underscores, prefixed with your plugin's slug.
 | Key | | |
 |---|---|---|
 | `label` | | Shown in the field picker. Defaults to the key |
-| `group` | | The picker tab it sits on. The core tabs are *Contact*, *Segmentation*, *Sequences*, *WordPress* and *Company* (Marker CRM Pro adds *Email activity* and *Automations*); any other name adds a tab |
+| `group` | | The picker tab it sits on. The core tabs are *Contact*, *Segment* and *Custom fields* (Marker CRM Pro adds *Activity*, and its integrations one each); any other name adds a tab |
 | `section` | | A heading inside the tab |
 | `type` | | `text` (the default), `number`, `select`, `multiselect`, `date` or `boolean`. Decides the input and the default operators |
 | `options` | | `[['value' => …, 'label' => …], …]` for `select` and `multiselect` |
 | `operators` | | A subset of the type's operators, when not all of them make sense |
-| `source` | Required | Where the value is read from: `['type' => 'callback', 'resolve' => callable]`, or `['type' => 'meta', 'key' => …]` — see [below](#values-in-contact-meta) |
+| `source` | Required | Where the value is read from: `['type' => 'callback', 'resolve' => callable]`, or a key in contact meta or user meta — see [below](#values-in-meta) |
 
 ### Operators
 
@@ -93,12 +93,17 @@ audience, an **Only if** check on every entry. So the resolver must stay a query
 - Handle the negative operators (`!=`, `not_in`, `is_not_set`) so that a contact with no value
   is counted in, the way the core fields do.
 
-## Values in contact meta
+`MarkerCRM\App\Services\Segment\SegmentQueryBuilder::subquery($query, $operator, $sub, $column, $value, $field)`
+does that part for you: give it a subquery that selects `contact_id` from your table, and the
+column the value is in. It applies the operator to `$column` and the result to the contacts
+query, negative operators included.
 
-If the value is stored in the contact meta table (`{prefix}marker_crm_contact_meta`, model
-`Models\ContactMeta`) under one key, you need no resolver. The built-in `meta` source handles
-every operator of the field's type, including counting contacts with no value into the
-negative ones:
+## Values in meta
+
+If the value is stored under one key in the contact meta table
+(`{prefix}marker_crm_contact_meta`, model `Models\ContactMeta`), you need no resolver. The
+built-in `meta` source handles every operator of the field's type, including counting contacts
+with no value into the negative ones:
 
 ```php
 $fields['acme_level'] = [
@@ -109,6 +114,10 @@ $fields['acme_level'] = [
     'source'  => ['type' => 'meta', 'key' => 'acme_level'],
 ];
 ```
+
+A value your plugin keeps in WordPress user meta works the same way with
+`['type' => 'user_meta', 'key' => 'acme_level']`. It reads the meta of the contact's linked
+user, so a contact without a WordPress account counts as having no value.
 
 ## When it cannot answer
 
@@ -125,10 +134,12 @@ a callable `resolve` is treated the same way.
 
 ## Changing core fields
 
-The filter receives every core field, already built — contact columns, subscriptions,
-sequences, WordPress, company, tags, lists and custom fields — and, with Marker CRM Pro, email
-activity, automations and last login. You may relabel or
-`unset()` one, but a rule already saved with a removed field stops being answerable.
+The filter receives every core field, already built — contact columns, status and
+subscriptions, tags, lists and any [term type](/developers/extending/term-types/), WordPress
+role, company (while that module is on) and custom fields. Deals, Marker CRM Pro and its
+integrations add theirs on the same filter at priority 10; to see those, hook later. You may
+relabel or `unset()` a field, but a rule already saved with a removed field stops being
+answerable.
 
 The field list is built once per request. If you add fields after the first segment has been
 read in that request, call `MarkerCRM\App\Services\Segment\SegmentFieldRegistry::flush()`.

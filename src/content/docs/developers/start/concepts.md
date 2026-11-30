@@ -2,7 +2,7 @@
 title: Concepts
 description: Contacts, subscriptions and consent, tags and lists, automations, runs and the queue — what an add-on author needs to know.
 sidebar:
-  order: 2
+  order: 1
 ---
 
 This page covers only the parts of Marker CRM's model that an add-on touches. Class names are
@@ -42,6 +42,7 @@ $contact = ContactService::createOrUpdate([
   `false`, when a phone number will do). A missing one throws
   `MarkerCRM\App\Exceptions\ValidationException`.
 - `tags` and `lists` replace the whole set of that type. Leave the key out to leave them alone.
+  A list left out of `lists` is not forgotten: the contact is marked as having left it.
 - It fires `marker_crm/contact_created` or `marker_crm/contact_updated` once the write is
   done — which is what starts the **Contact is created** trigger and every listener on it.
 
@@ -60,7 +61,7 @@ add-on reads, keep your own table, keyed by `contact_id`.
 ## Subscriptions and consent
 
 Each contact has one subscription per channel (`Models\ContactSubscription`): `email`, and
-`sms`. A subscription holds the address, a status, and when and how consent was given
+`sms`. A new SMS subscription starts as `no_consent`. A subscription holds the address, a status, and when and how consent was given
 (`consent_at`, `consent_source`, `consent_ip`).
 
 | Email status | Meaning | Marketing email | Account email |
@@ -80,9 +81,11 @@ subscription an explicit `transactional` status unless the person really opted i
 leave `status` empty, a new contact gets the site's default — `subscribed`, or `pending` when
 double opt-in is on — which is wrong for a customer who only bought something.
 
-To change consent after the fact, use `ContactService::unsubscribe($contact, ['reason' => '…'])`
-and `ContactService::confirm($contact)`. Both fire their own events
-(`marker_crm/contact_unsubscribed`, `marker_crm/contact_confirmed`).
+To change consent after the fact, use `ContactService::unsubscribe($contact, ['reason' => 'acme_request'])`
+and `ContactService::confirm($contact)`. The channel is `email` unless you pass another — as
+`channel` in `unsubscribe()`'s array, or as `confirm()`'s second argument. Both fire their own events (`marker_crm/contact_unsubscribed`, `marker_crm/contact_confirmed`). A
+`reason` of `bounced` or `complained` sets that status and adds the address to the suppression
+list; any other reason is stored as a slug.
 
 ## Tags and lists
 
@@ -97,7 +100,7 @@ through term relations.
 Adding or removing a term fires `marker_crm/tag_added_to_contact`,
 `marker_crm/contact_added_to_list` and their opposites, with `($contact, $term)`. Bulk changes
 from the contacts table fire one plural hook per term instead, with an array of contact ids.
-See [Hooks](/developers/reference/hooks/#tags-and-lists).
+See [Hooks](/developers/reference/hooks/).
 
 You can add your own kind of term. See [Term types](/developers/extending/term-types/).
 
@@ -135,8 +138,9 @@ and wakes the queue; the queue then walks the run through its steps. That means:
 - If the queue is not running, nothing moves. **Settings → Tools** shows its state.
 
 The queue runs on WP-Cron every minute (`marker_crm/run_queue`), and Marker CRM fires
-`marker_crm/tick` on the same clock. A listener on `marker_crm/tick` is the place to check
-whether something of yours is due, rather than scheduling a cron event of your own.
+`marker_crm/every_minute` on the same clock, before the queue works. A listener on
+`marker_crm/every_minute` is the place to check whether something of yours is due, rather than
+scheduling a cron event of your own. Keep it cheap: it runs every minute on every site.
 
 ## Modules
 

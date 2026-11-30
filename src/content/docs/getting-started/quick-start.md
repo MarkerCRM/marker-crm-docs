@@ -1,82 +1,89 @@
 ---
 title: Quick start
-description: From a fresh install to your first campaign and a running automation, in five steps.
+description: Send your first campaign in about ten minutes, from an empty list to Slide to send.
 sidebar:
   order: 3
 ---
 
-This is the shortest path from an empty CRM to email going out. Each step links to the page
-that covers it in full. The same steps appear in the **Getting started** panel on the
-Dashboard, which ticks itself off as you go.
+This takes you from an empty CRM to your first campaign. Do [Install and set up](/getting-started/installation/)
+first, so your sender, mailer and cron are ready.
 
-## 1. Set your business details and sending defaults
+## 1. Create a list
 
-Every marketing email needs a real sender and a postal address in its footer.
+A list is something people subscribe to, such as your newsletter.
 
-1. Go to **Settings → Business profile** and fill in your business name and address.
-2. Go to **Settings → Email defaults** and set the **From name** and **From address**.
-   Use an address your mailer is set up to send from.
-3. Under **Mailer**, check that a mailer plugin is connected. If none is, install the
-   recommended one, then use **Send a test email** to see how your messages arrive.
-
-More: [Email defaults](/settings/email/).
+1. Go to **Contacts → Lists** and choose **New list**.
+2. Name it, for example *Newsletter*.
+3. Turn on **Show on the preference page** if people should be able to join or leave it
+   from the link in your emails.
+4. Save.
 
 ## 2. Add your contacts
 
 Choose one:
 
-- **Import a CSV.** Go to **Contacts → Import**, drop in your file, match its columns to
-  contact fields and start the import. It runs in the background. See
+- **Import a file.** Go to **Contacts** and choose **Import**. Upload a CSV, match its columns
+  to contact fields, add everyone to your list, and start the import. See
   [Import contacts](/contacts/import/).
-- **Add people by hand.** Go to **Contacts** and choose **New contact**. See
-  [Contacts](/contacts/).
+- **Add one person.** Go to **Contacts**, choose **New contact**, fill in **Email**, and add
+  your list under **Lists**.
 
 :::caution[Consent]
-Only import people as **Subscribed** if they agreed to receive your email. Everyone else
-should come in as **Transactional** or **Pending**.
+Import people as **Subscribed** only if they agreed to get your email. Campaigns go to
+Subscribed contacts only.
 :::
 
-## 3. Create a list
+## 3. Design the email
 
-Lists are what people subscribe to, and what an unsubscribe removes them from.
+1. Go to **Emails → Campaigns** and choose **New campaign**. The composer opens on the
+   **Design** step.
+2. Click the title at the top and give the campaign a name. Only you see it.
+3. Write the email in the editor. Use **Templates** to start from a design, and
+   **Variables** to insert merge tags such as the contact's first name.
+4. Choose **Test email**, enter your address, and choose **Send** to see it in your inbox.
+5. Choose **Next: Audience**.
 
-1. Go to **Contacts → Lists** and choose **New list**.
-2. Give it a name, such as *Newsletter*. Turn on **Show on the preference page** if
-   subscribers should be able to join or leave it themselves.
-3. Add contacts to it — during an import with **Add to lists**, or from the contacts table
-   with the bulk action **Add to lists**.
+The editor switches between **Blocks**, **Classic** and **HTML**. Your work saves as you go.
 
-More: [Lists](/contacts/lists/).
+![The campaign composer on the Design step, with the Design and Audience steps in the top bar](/images/placeholder.svg)
 
-![The Lists screen with one list, Newsletter, showing its contact count](/images/placeholder.svg)
+## 4. Choose the audience
 
-## 4. Send your first campaign
+On the **Audience** step:
 
-1. Go to **Campaigns → Campaigns** and choose **New campaign**.
-2. In **To**, choose the list you made. Only contacts whose status is **Subscribed** receive
-   a campaign; the composer shows how many can be emailed.
-3. Write a subject line and the email.
-4. Open **Review**, fix anything marked in red, then **Slide to send**. To send later, choose
-   **Schedule** first and pick a date and time.
+1. Check **From**. It uses your email settings unless you change it for this campaign.
+2. In **To**, choose your list. The number beside it shows how many people can be emailed.
+3. To leave people out, choose **+ Except** and pick a list or tag.
+4. Write the **Subject**. Add **Preview text** if you want a line inboxes show after it.
+5. Under **When**, keep **Send now**, or choose **Schedule** and pick a time under **Send at**.
+   The time is in your site's time zone.
 
-More: [Campaigns](/emails/campaigns/).
+## 5. Review and send
 
-## 5. Start an automation from a recipe
+1. Choose **Review & send** at the top right. For a scheduled campaign the button says
+   **Review & schedule**.
+2. Read the checks and fix anything in red. Choosing a check takes you to what needs it.
+3. Drag **Slide to send** (or **Slide to schedule**) to the end.
 
-Automations look after one contact at a time, unattended.
+The campaign goes out in batches in the background. Open it from **Emails → Campaigns** to
+follow opens and clicks.
 
-1. Go to **Automations** and choose **New automation**.
-2. Under **Or start from a recipe**, pick one — **Welcome series**, for example, sends three
-   emails over a week to everyone who joins a list.
-3. On the canvas, open the trigger and choose which list starts it. Read each email step and
-   make the words yours.
-4. **Slide to activate**. An automation with a required setting left empty will not turn on
-   until you fill it in.
+## Next steps
 
-More: [Automations](/automations/).
+- Welcome new subscribers with an [automation](/automations/). The **Welcome series** recipe
+  is a good first one.
+- Save your design as a [template](/emails/templates/) for the next campaign.
 
-:::tip[Nothing sending?]
-Campaigns and automations run on WordPress cron. On a quiet site that can run late — the
-**Dashboard** warns you when it does, and **Settings → Tools** has the server cron lines that
-fix it.
-:::
+## Good to know
+
+- Contacts who are unsubscribed, bounced or suppressed are left out on their own. The review
+  shows how many.
+- A campaign with no postal address in the footer is flagged in the review. Fill in your
+  [Business profile](/settings/business-profile/).
+- You cannot edit a scheduled campaign until you choose **Unschedule to edit**.
+
+## If something goes wrong
+
+- **The campaign is sending but nothing arrives**: check the [Email log](/emails/log/) and
+  [Background jobs](/help/background-jobs/).
+- **The test email never arrives**: see [Emails not sending](/help/emails-not-sending/).

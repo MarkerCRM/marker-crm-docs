@@ -12,8 +12,8 @@ also an event that goals, **Wait for an event** and **Leave when** can listen fo
 
 There are two kinds:
 
-- **Fired by name.** Your code calls `do_action('marker_crm/trigger', …)` when the event
-  happens. Simplest when the event is in your own plugin.
+- **Fired by name.** Your code calls `do_action('marker_crm/fire_automation_trigger', …)` when
+  the event happens. Simplest when the event is in your own plugin.
 - **Heard on a hook.** You name a WordPress action (yours or another plugin's) and say how to
   find the contact from its arguments. Marker CRM listens to it for you.
 
@@ -42,7 +42,7 @@ add_filter('marker_crm/automation_triggers', function (array $triggers) {
 Fire it with the trigger's name, the contact and a context array:
 
 ```php
-do_action('marker_crm/trigger', 'acme_level_reached', $contactOrId, ['level' => 'gold']);
+do_action('marker_crm/fire_automation_trigger', 'acme_level_reached', $contactOrId, ['level' => 'gold']);
 ```
 
 | Argument | Type | |
@@ -51,8 +51,9 @@ do_action('marker_crm/trigger', 'acme_level_reached', $contactOrId, ['level' => 
 | `$contact` | `Contact` or `int` | The contact, or its id. An id that does not exist does nothing |
 | `$context` | `array` | Stored on the run as `data.context`; read later by actions, merge tags and goals |
 
-Nothing happens if the trigger is not registered, is unavailable, or the request is an import
-running with automations turned off.
+Nothing happens if the trigger is not registered, is unavailable, or the write is one Marker CRM
+makes quietly — an import with automations turned off, or the per-contact events of a bulk change.
+Fire it after the event is saved, never before.
 
 ## Heard on a hook
 
@@ -110,6 +111,9 @@ explicit `transactional` status. A purchase is not consent to marketing email.
 | `bulk` | `string` | No | A second hook for the same event reaching many contacts at once |
 | `among` | `callable` | No | Narrows a bulk set to the contacts it applies to |
 | `create` | `callable` | No | Makes a contact when `contact` finds none |
+| `skipped` | `callable` | No | Told which automations did not start because `contact` found nobody. See [Nobody to run for](#nobody-to-run-for) |
+| `subject` | `string` | No | A context key ending in `_id`, such as `order_id`, naming the record a run is about. See [Runs about a record](#runs-about-a-record) |
+| `exclusive` | `bool` | No | `true` starts at most one automation per fire: the highest value in a field keyed `priority`, then the newest |
 
 ## Callable signatures
 
@@ -121,6 +125,7 @@ explicit `transactional` status. A purchase is not consent to marketing email.
 | `met` | `(Contact $contact, array $settings, string $since): bool` | When a run reaches a goal or a wait on this event: has it already happened since `$since` (UTC, `Y-m-d H:i:s`, when the run entered)? |
 | `among` | `(array $settings, int[] $ids): int[]` | On the bulk path only, after the **Only if** rules: the ids this automation's settings really apply to |
 | `create` | `(array $settings, array $hookArgs): ?Contact` | Per listening automation whose `matches` passed, only when `contact` returned `null` |
+| `skipped` | `(Automation[] $automations, array $hookArgs): void` | Once per fire, only when `contact` returned `null` and there is no `create` |
 
 `contact` and `context` are not called at all when no active automation starts on the trigger
 and none waits for it, so loading an order there costs nothing on a site that does not use the
@@ -171,6 +176,42 @@ and only then calls `create`, once per listening automation, so an event the set
 away never makes a contact. `create` gets that automation's settings, so it can honour a
 choice such as "new contacts join as".
 
+## Nobody to run for
+
+Some events concern a record that may have no contact — a deal with no person on it. When
+`contact` returns `null` and the trigger has no `create`, nothing starts. Give `skipped` to say
+so somewhere a person will see it:
+
+```php
+'skipped' => function (array $automations, array $args): void {
+    $titles = implode(', ', array_map(fn ($automation) => $automation->title, $automations));
+
+    /* translators: %s: automation names */
+    acme_log_on_order($args[0], sprintf(__('%s did not start: the order has no customer.', 'acme'), $titles));
+},
+```
+
+`$automations` holds the active automations that start on this trigger and whose `matches`
+passed for their settings; their **Only if** rules are not asked. It is never empty — with
+nobody listening, `skipped` is not called. `acme_log_on_order()` stands for your own note.
+
+## Runs about a record
+
+By default a run is about a contact and nothing else. A trigger whose event concerns one record
+among many — an order, a deal, a subscription — can say so with `subject`:
+
+```php
+'subject' => 'order_id',   // context: ['order_id' => 42, …]
+```
+
+Each run it starts stores that record (`object_type` `order`, `object_id` `42`). Then:
+
+- the automation's re-entry policy counts per record, so one contact can be in the
+  automation once for each order;
+- **Start them over** ends only that record's earlier run;
+- an event that carries the same key reaches that record's runs, and runs about no record, but
+  not the runs of the contact's other orders.
+
 ## Availability
 
 `available` says whether the trigger works right now — the plugin it needs is active, a setting
@@ -195,9 +236,9 @@ naming it, when:
 
 - its key is not lowercase letters, numbers, dashes and underscores;
 - it is not an array;
-- `contact`, `create`, `matches`, `among`, `met`, `context` or `sanitize` is given but not
-  callable;
-- `available` is neither a bool nor callable;
+- `contact`, `create`, `matches`, `among`, `met`, `context`, `sanitize` or `skipped` is given
+  but not callable;
+- `available` is neither a bool nor callable, or `capability` is not a string;
 - it has `hook` but no `contact`;
 - `bulk` is not a string, has no `hook`, or names the same hook.
 
@@ -210,9 +251,9 @@ and may change or `unset()` one like any other array entry.
 
 ## Icons
 
-`activity` `bell` `building` `cake` `calendar` `check-circle` `clock` `credit-card` `database`
-`edit` `eye` `file-text` `filter` `flag` `gift` `git-branch` `globe` `heart` `hourglass` `key`
-`link` `list` `list-checks` `log-in` `log-out` `mail` `mail-check` `mail-x` `mails` `message-square`
-`mouse-pointer-click` `package` `pencil` `phone` `play` `repeat` `send` `shield`
-`shopping-cart` `sliders-horizontal` `split` `star` `tag` `timer` `trash` `trophy` `user`
-`user-plus` `users` `webhook` `x-circle` `zap`
+`activity` `bell` `building` `building-2` `cake` `calendar` `check-circle` `clock` `credit-card`
+`database` `edit` `eye` `file-text` `filter` `flag` `gift` `git-branch` `globe` `handshake`
+`heart` `hourglass` `key` `link` `list` `list-checks` `log-in` `log-out` `mail` `mail-check`
+`mail-x` `mails` `message-square` `mouse-pointer-click` `package` `paperclip` `pencil` `phone`
+`play` `repeat` `send` `shield` `shopping-cart` `sliders-horizontal` `sparkles` `split` `star`
+`tag` `timer` `trash` `trophy` `user` `user-plus` `users` `webhook` `workflow` `x-circle` `zap`

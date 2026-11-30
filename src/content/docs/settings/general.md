@@ -1,103 +1,73 @@
 ---
 title: General
-description: How dates and amounts read in the CRM, and what a WordPress user account does to the contact that belongs to it.
+description: How dates and amounts read in the CRM, and what a WordPress user account does to its contact.
 sidebar:
   order: 3
 ---
 
-The General screen covers how dates and amounts read across the CRM, and how WordPress user
-accounts and contacts stay connected.
+The General screen sets how dates and amounts read across the CRM, and how WordPress user
+accounts and contacts stay linked. Open it from **Settings → General settings**.
 
-Open it from **Settings → General**.
+![The General settings screen, with Dates and times, Currency, WordPress users and Tags by role](/images/placeholder.svg)
 
-![The General screen, with Dates and times, Currency, WordPress users and Tags by role sections](/images/placeholder.svg)
-
-## Dates and times
-
-**Show dates as** decides how every date in the CRM reads. Each choice shows an example beside it:
-
-| Choice | Example |
-|---|---|
-| **Time since** (the default) | 3 days ago |
-| **M j, Y** | Mar 2, 2026 |
-| **M j, Y g:i a** | Mar 2, 2026 2:30 pm |
-| **F j, Y** | March 2, 2026 |
-| **F j, Y g:i a** | March 2, 2026 2:30 pm |
-| **Y-m-d** | 2026-03-02 |
-| **Y-m-d H:i** | 2026-03-02 14:30 |
-| **m/d/Y** | 03/02/2026 |
-| **d/m/Y** | 02/03/2026 |
-| **d.m.Y H:i** | 02.03.2026 14:30 |
-
-A choice without a time shows only the date in lists. Where a time matters, such as a scheduled
-send, it is added after the date. With **Time since**, those places use **M j, Y g:i a**. Month
-names come from the site's language.
-
-## Currency
-
-How amounts read in Deals: deal values, reports and emails.
+## Choose how dates read
 
 | Setting | What it does |
 |---|---|
-| **Currency** | The one currency the CRM uses, from a list of fifteen common ones (US dollar, euro, pound, yen, yuan, rupee, taka, and the Australian, Canadian, Singapore, Swiss, UAE, Saudi, Brazilian and South African currencies). A currency saved before that stays selectable. While none is chosen and WooCommerce is active, the store's currency is used. Changing it relabels every amount already recorded; nothing is converted, and the screen warns you before you save. |
+| **Date format** | **WordPress setting** (the default, from **Settings → General** in WordPress) or a fixed format such as `M j, Y`, `Y-m-d`, `d/m/Y` or `d.m.Y`. Each choice shows an example. |
+| **Time format** | **WordPress setting** (the default), **12-hour** or **24-hour**. |
+| **In lists, show** | **Date** (the default), **Date and time**, or **Time ago** (such as "3 days ago"). |
+
+Month and day names come from the site's language. Dates on screen change as soon as you pick a
+format, so you can see the result before you save.
+
+## Set your currency
+
+These settings control how amounts read in Deals: deal values, reports and emails.
+
+| Setting | What it does |
+|---|---|
+| **Currency** | The one currency the CRM uses. Default US dollar. |
 | **Symbol position** | **Left** ($100), **Right** (100$), **Left with space** ($ 100) or **Right with space** (100 $). |
-| **Thousand separator** | The character between thousands, such as `,` in 1,000. It can be a space, or left empty. |
+| **Thousand separator** | The character between thousands, such as `,` in 1,000. |
 | **Decimal separator** | The character before the decimals, such as `.` in 10.50. |
-| **Number of decimals** | How many decimals an amount shows, from 0 to 4. |
+| **Number of decimals** | From 0 to 4. Default 2. |
 
-A store's own amounts, such as WooCommerce orders and carts, always read in that store's currency
-and format, not these.
+:::caution[Changing the currency converts nothing]
+If amounts are already recorded, changing **Currency** relabels every one of them. The screen
+warns you before you save.
+:::
 
-## WordPress users
+## Link WordPress users and contacts
 
-These settings decide what happens to a contact when the WordPress user account linked to it
-changes. Changes only go one way: WordPress changes the contact, but editing a contact in the
-CRM never changes the user account.
+Changes go one way: WordPress changes the contact, but editing a contact never changes the user
+account. All switches are off by default.
 
 | Setting | What it does |
 |---|---|
-| **Create a contact when somebody registers** | Off by default. On, every new WordPress account gets a contact. |
-| **Add to lists** | Appears when the setting above is on. Puts new contacts on these lists. |
-| **Add tags** | Appears when the setting above is on. Adds these tags to new contacts. |
-| **Keep names and email in step** | Off by default. On, changes to a user's name or email in their WordPress profile are copied to their contact. |
-| **Delete the contact when the user is deleted** | Off by default. On, deleting a WordPress user also deletes their contact. |
+| **Create a contact when somebody registers** | Every new WordPress account gets a contact. This runs for every account the site creates, including ones an admin adds and store customer accounts. |
+| **Add to lists**, **Add tags** | Shown when the switch above is on. Puts new contacts on these lists and gives them these tags. |
+| **Keep names and email in step** | A change to a user's name or email in their profile is copied to their contact. |
+| **Delete the contact when the user is deleted** | Deleting a WordPress user also deletes their contact, with its timeline, custom fields and subscriptions. There is no undo. |
 
-:::note[Registering is not subscribing]
-A contact created when someone registers is **Transactional**, not subscribed. Adding them
-to a list does not send them anything until they subscribe. Tags are only labels, so they
-don't send anything either.
-:::
+A contact created at registration is not subscribed. Joining a list sends them nothing until they
+subscribe, and tags are only labels.
 
-:::caution[It runs for every account]
-**Create a contact when somebody registers** runs for every account the site creates — accounts
-an admin adds, WooCommerce customer accounts, and so on — not only people who sign up
-on your site.
-:::
+## Tag contacts by role
 
-:::danger[Deleting a user deletes the contact for good]
-With **Delete the contact when the user is deleted** on, the contact's timeline, custom field
-values and subscriptions are deleted too. You can't undo this.
-:::
-
-## Tags by role
-
-Give WordPress roles their own tags. The tags are added when somebody registers and again
-whenever their role changes. When the role changes, the old role's tags come off and the new
-role's tags go on. Tags you added by hand are left alone.
-
-This only affects users who have a contact — for example, ones created by **Create a
-contact when somebody registers**.
+Give a WordPress role its own tags. They are added when somebody registers and again when their
+role changes: the old role's tags come off and the new role's go on. Tags you added by hand stay.
 
 1. Choose a role from **Add a role**.
-2. In the row that appears, use **Add a tag** to pick up to six existing tags.
-3. Use the **×** button (**Remove this role**) to stop tagging that role.
+2. In its row, pick tags under **Choose tags**.
+3. Click **Save changes** in the bar at the top.
 
-If no role has a tag yet, the section says **No role carries a tag yet.**
+To stop tagging a role, click the **×** (**Remove this role**) on its row.
 
-This works well with [automations](/automations/): for example, tag everyone with the
-`customer` role and start a welcome flow when that tag is added.
+## Good to know
 
-## Saving
-
-Click **Save changes** in the bar at the top to keep your changes, or **Discard** to undo
-them.
+- Role tags only reach users who have a contact, for example ones made by **Create a contact
+  when somebody registers**.
+- Store amounts, such as WooCommerce orders, always show in the store's own currency and format.
+- Tag a role such as `customer`, then start an [automation](/automations/) when that tag is added.
+- **Discard** in the top bar undoes unsaved changes.

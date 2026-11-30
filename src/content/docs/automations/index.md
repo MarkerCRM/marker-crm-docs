@@ -1,128 +1,78 @@
 ---
 title: Automations
-description: What an automation is, how to start one from scratch or from a recipe, and how to manage them from the Automations list.
+description: What an automation is, how to start one from a recipe or from scratch, what Draft, Active and Paused mean, and what happens when someone triggers it twice.
 sidebar:
   order: 1
 ---
 
-An automation reacts to one contact at a time. Something happens — a tag is added, someone
-joins a list, a WordPress user signs up — and that contact starts down a flow of steps you
-drew: send an email, wait three days, check whether they clicked, tag them, and so on. Each
-contact moves through it on their own clock.
+An automation moves one contact at a time through steps you draw. Something happens to a contact (they join a list, sign up, buy), and they start the flow: send an email, wait three days, check what they did, tag them.
 
-Every automation has three parts:
+Each automation has one [trigger](/automations/triggers/), a flow of [steps](/automations/steps/), and settings for re-entry and leaving early. You draw it in [the builder](/automations/builder/).
 
-- **One trigger** — what starts it. See [Triggers](/automations/triggers/).
-- **Steps** — actions, waits, goals and paths, drawn top to bottom on a canvas. See
-  [Actions, waits and paths](/automations/steps/).
-- **Settings** — what happens if someone triggers it again, and what takes them out early.
+![The Automations list, with each automation's trigger under its name, its status, and how many contacts are in progress](/images/placeholder.svg)
 
-You build all three in [the builder](/automations/builder/).
+## Start an automation
 
-![The Automations list, with each automation's trigger, status and how many contacts are in progress](/images/placeholder.svg)
+1. Go to **Automations** and click **New automation**.
+2. Under **How do you want to start?**, click **Start from scratch**, or pick a card under **Or start from a recipe**.
+3. From scratch: choose a trigger in **What starts this automation?** Use the rail on the left or **Search triggers…** to find one.
+4. The builder opens on a new draft. Click the title at the top to rename it.
 
-## Start a new automation
+A recipe arrives with its steps and emails written. Anything only you can decide, like which list or tag, is left empty and shows in the builder's checklist as something to fix.
 
-Go to **Automations** and click **New automation**. The **New automation** page asks
-**How do you want to start?**
+| Recipe | What it does |
+|---|---|
+| **Welcome series** | Three emails over a week for everyone who joins a list. |
+| **Thanks for confirming** | A welcome the moment someone confirms their subscription. |
+| **New member onboarding** | Tags new WordPress users and welcomes them to their account. |
+| **Follow up on a tag** | Two emails a few days apart when a contact gets a tag. |
+| **Follow up on a click** <span class="pro-tag">Pro</span> | Tags contacts who click a link in an email, and follows up a day later. Needs click tracking on. |
+| **Birthday greeting** | An email on each contact's birthday. |
 
-### Start from scratch
-
-Click **Start from scratch** and choose a trigger in **What starts this automation?** The
-picker opens on **CRM** triggers; use the rail on the left to see **All**, **WordPress**, or
-any integration that adds its own triggers, or search with **Search triggers…**.
-
-The automation is created as a draft, named after the trigger and today's date, and the
-builder opens with the trigger selected so you can set it up. Click the title at the top to
-rename it.
-
-### Start from a recipe
-
-Under **Or start from a recipe**, pick a ready-made flow. Each card shows its trigger and
-how many steps it has. The recipe is created as a draft with its emails already written, and
-the builder opens on it. Anything only you can decide — which list, which tag — is left
-empty and shows up in the builder's checklist as something to fix.
-
-| Recipe | Group | What it does |
-|---|---|---|
-| **Welcome series** | Onboarding | Three emails over a week for everyone who joins a list. Trigger: **Added to a list**. Email, wait 2 days, email, wait 4 days, email. |
-| **Thanks for confirming** | Onboarding | A welcome the moment someone confirms their subscription. Trigger: **Confirms their subscription**. |
-| **New member onboarding** | Onboarding | Tag new WordPress users and welcome them to their account. Trigger: **New user signs up**. |
-| **Follow up on a tag** | Nurture | Two emails a few days apart when a contact gets a tag. Trigger: **Tag is added**. Email, wait 3 days, email. |
-| **Follow up on a click** | Nurture | Tag contacts who click a link in an email, and follow up a day later. Trigger: **Clicks a link in an email** (Marker CRM Pro; the recipe shows only with Pro). |
-| **Birthday greeting** | Engagement | An email on each contact's birthday. Trigger: **A date on the contact**, at 09:00. |
-
-A recipe only appears when everything it uses is available on your site. **Follow up on a
-click** needs click tracking on, for example — turn on **Track clicks** under
-[Settings → Email defaults](/settings/email/) if you don't see it.
-
-:::caution[Check the email kind on sign-up recipes]
-Recipe emails are **Marketing** emails, which only reach subscribed contacts. In **New member
-onboarding**, new users join as **Transactional** by default, so the welcome email would
-reach none of them. The checklist warns you; change the email to **Account** if it is about
-their account.
-:::
-
-:::tip[Birthday greetings run once by default]
-A new automation lets each contact through once. For a birthday greeting that should go out
-every year, open **Settings** in the builder and set **If someone triggers it again** to
-**Let them go through it again once they finish**.
-:::
+A recipe only shows when everything it uses is available on your site.
 
 ## Draft, Active and Paused
 
-An automation is always in one of three states. You change it from the state menu beside the
-title in the builder, or from the Automations list.
-
-| State | What it means |
+| Status | What it means |
 |---|---|
 | **Draft** | Still being built. Nobody starts it. |
 | **Active** | Contacts start it when the trigger fires. |
-| **Paused** | Nobody starts it; anyone inside waits where they are. |
+| **Paused** | Nobody starts it. Anyone inside waits where they are. |
 
-Only an **Active** automation moves contacts along. If you pause one, or set it back to
-draft, the people already inside stay on the step they reached and carry on when you turn it
-on again. Turning an automation on always goes through a check first — see
-[Going live and editing](/automations/going-live/).
+Turning an automation on always goes through a review first. See [Go live and edit safely](/automations/going-live/).
 
-## The Automations list
+## Manage the list
 
-**Automations** lists every automation with its trigger under its name. Click a row to open
-it: a draft opens in the builder, anything else opens its [report](/automations/reports/).
+**Automations** lists every automation with its trigger under its name.
 
-- **Status pills** — **All**, **Draft**, **Active** and **Paused**, each with a count.
-- **Search automations…** searches by name.
-- **Tags** and **Lists** filters find the automations that use a tag or list anywhere — in
-  the trigger, a step, a goal, or a rule.
-- **Columns** — **Name**, **Status**, **In progress**, **Completed** and **Last entry** are
-  shown by default. **Entered**, **Opened**, **Clicked** and **Updated** can be turned on
-  from the column picker.
+- Filter by **All**, **Draft**, **Active** or **Paused**, or search by name.
+- **Tags** and **Lists** find the automations that use a tag or list anywhere in them.
+- Click a row to open it. A draft opens in the builder; anything else opens its [report](/automations/reports/).
+- Each row's menu has **Edit**, **View report**, **Duplicate**, **Activate** or **Pause**, and **Delete**.
+- Tick several rows to activate, pause or delete them together.
 
-### Row actions
+To see every contact's run across all automations, open the **Activity** tab. See [Activity](/automations/activity/).
 
-The menu at the end of each row has **Edit**, **View report** (not for drafts),
-**Duplicate**, **Activate** or **Pause**, and **Delete**.
+## If someone triggers it again
 
-- **Duplicate** makes a draft copy named "… (copy)" with the same trigger, steps and settings,
-  and opens it in the builder.
-- **Activate** runs the same check the builder does. If something is unfinished, you see a
-  message naming it — for example *Finish setting these up before turning it on: Add a tag.*
-- **Delete** removes the steps and report. Anyone part-way through stops where they are and
-  never receives the rest. This cannot be undone.
+Open **Settings** in the builder header and choose **If someone triggers it again**:
 
-### Bulk actions
+| Option | What happens |
+|---|---|
+| **Skip them** | Each contact goes through once, ever. This is the default. |
+| **Let them go through it again once they finish** | They can enter again after their last run has ended. |
+| **Let them go through it again after** *N* **days** | They can enter again once that many days have passed and they have finished. |
+| **Start them over from the first step** | A run still going is ended and a fresh one starts at the top. |
 
-Tick several rows to **Activate**, **Pause** or delete them together. When activating, any
-automation that is not ready is left as it was, and the message says how many could not be
-activated and why.
+The setting also applies when another automation starts this one, or when you add contacts by hand.
 
-## Where to go next
+:::tip[Yearly emails need re-entry]
+A birthday automation fires every year, but with **Skip them** each contact only gets the first one. Choose **Let them go through it again once they finish**.
+:::
 
-- [The builder](/automations/builder/) — the canvas, the panels and the keyboard shortcuts.
-- [Triggers](/automations/triggers/) — every trigger, **Only if** rules, and re-entry.
-- [Actions, waits and paths](/automations/steps/) — every step you can add, and **Stop
-  early**.
-- [Going live and editing](/automations/going-live/) — the review, publishing changes to a
-  live automation, and what happens to contacts already inside.
-- [Reports and runs](/automations/reports/) — the numbers, each contact's history, and
-  adding contacts by hand.
+## Good to know
+
+- Deleting an automation removes its flow and history. Anyone part-way through stops where they are. This cannot be undone.
+- **Duplicate** makes a draft copy named "… (copy)" and opens it in the builder.
+- **Activate** from the list runs the same checks as the builder. If something is unfinished, the message names it.
+- An automation that uses a trigger or step from a deactivated plugin cannot be turned on until that plugin is back.

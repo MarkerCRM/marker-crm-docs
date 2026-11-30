@@ -77,10 +77,10 @@ When no active automation starts on your event and none waits for it, a fire cos
 
 ## Firing an event without starting anything
 
-There is no separate way to fire an event. `do_action('marker_crm/trigger', …)`, or your
-trigger's `hook`, both start automations that begin with the trigger *and* reach runs already
-waiting for it. An automation only starts for contacts when one of its triggers names your
-event and it is active.
+There is no separate way to fire an event. `do_action('marker_crm/fire_automation_trigger', …)`,
+or your trigger's `hook`, both start automations that begin with the trigger *and* reach runs
+already waiting for it. An automation only starts for contacts when one of its triggers names
+your event and it is active.
 
 ## Keep it honest
 

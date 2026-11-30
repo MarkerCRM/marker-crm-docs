@@ -1,101 +1,76 @@
 ---
 title: Companies
-description: Turn on the Companies add-on, keep the businesses your contacts work for, and link contacts to them.
+description: Turn on Companies, keep the businesses your contacts work for, and link contacts to them.
 sidebar:
-  order: 4
+  order: 7
 ---
 
-Companies keep the businesses your contacts work for, so you can see everyone at one of them
-together. It is optional, and off until you turn it on.
+Companies keep the businesses your contacts work for, so you can see everyone at one company together. It is an add-on, off until you turn it on.
 
-## Turning Companies on or off
+## Turn Companies on
 
-1. In the CRM's sidebar, open **Add-ons**.
-2. Switch on **Companies**. The page reloads, and **Companies** appears as a tab under
-   **Contacts**.
+1. Open **Add-ons** in the sidebar.
+2. Switch on **Companies**.
 
-Switching it off hides companies everywhere — the tab, the **Company** column and filter on
-contacts, company conditions in segments, the company field on imports. The data stays, and
-comes back when you switch it on again.
+**Companies** now shows as a tab under **Contacts**. Switching it off hides companies everywhere, but keeps the data for when you switch it on again.
 
-![The Add-ons screen with the Companies switch turned on](/images/placeholder.svg)
+On the **Companies** add-on page you can manage the **Types** and **Industries** your companies can have. Types start as Prospect, Customer, Partner, Vendor and Other.
 
-## The companies screen
+## Add a company
 
-Go to **Contacts → Companies**. Pills above the table filter by company type — **All**,
-**Prospect**, **Customer**, **Partner**, **Vendor**, **Other** — with a count for each.
+1. Go to **Contacts → Companies** and choose **New company**.
+2. Enter the **Name**. It is the only required field.
+3. Fill in what you know: **Logo**, **Website**, **Email**, **Phone** and an **Owner** from your WordPress users.
+4. Under **Business details**, set the **Industry**, **Type**, **Employees**, **Annual revenue** and **Description**.
+5. Open **Add address info**, **Add social profiles** or **Add custom fields** if you need them.
+6. Choose **Add**.
+
+The domain of the **Website** is stored with the company. It is what links new contacts to the company by their email.
+
+![The Companies screen: type pills above the table, and columns for Company, Owner, Industry, Type, Employees and Contacts](/images/placeholder.svg)
+
+## Find companies
 
 - **Search name or domain…** finds a company by either.
-- Filter buttons narrow by **Industry** and by number of **Employees**.
-- The default columns are **Company**, **Owner**, **Industry**, **Type**, **Employees** and
-  **Contacts**. The column picker adds **Added**, **Revenue**, **Email**, **Phone**,
-  **Website**, **Domain**, the address fields, **Description** and any company custom
-  fields.
-- Tick companies to **Set industry**, **Set type** or **Delete** them in bulk.
-- The download button exports companies; **Import** brings them in from a CSV.
+- The type pills show only companies of one type.
+- The filter buttons narrow by **Industry** and number of **Employees**.
+- The column picker adds columns such as **Revenue**, **Website**, **Domain**, the address fields and company custom fields.
+- Tick companies to **Set industry**, **Set type**, **Export** <span class="pro-tag">Pro</span> or delete them.
 
-## Adding a company
-
-Choose **New company** and fill in what you know:
-
-- **Basic information** — **Logo**, **Name** (required), **Website**, **Email**, **Phone**,
-  and an **Owner** from your WordPress users.
-- **Business details** — **Industry**, **Type** (what they are to you, not what they do),
-  **Employees**, **Annual revenue** and a **Description**.
-- **Add address info**, **Add social profiles** and **Add custom fields** open more fields.
-
-Choose **Add**. If you give a website, its domain is stored with the company — that domain
-is what links new contacts to it automatically.
-
-## A company's record
-
-Open a company to see its header — logo, name, **Type**, email, when it was **Added**, and
-how many **People** work there — and a **Company** panel with its industry, details,
-address and social links.
-
-The tabs are:
-
-- **People** — the contacts at this company. Search them, add with **Add existing** or
-  **New contact**, and use the bulk bar to tag them, add them to lists, change their status,
-  export them, **Remove from company** or delete them.
-- **Activity** — notes, calls and meetings logged against the company, added with **Add activity**, and **Manual only** to see just those. An entry can also be about one of the company's deals (**Also about**); it then shows on the deal too.
-
-## Linking contacts to companies
+## Link contacts to a company
 
 A contact can belong to more than one company. One of them is their **Primary** company.
 
-- **From the contact:** on the contact's record, the **Companies** panel lists their
-  companies. Choose **+** to add one, or **Create a company** from the same picker. Each
-  company's menu has **Edit**, **Open record**, **Make primary** and **Remove from
-  company**.
-- **From the company:** in its **People** tab, **Add existing** picks contacts who are not
-  there yet; **New contact** creates one already linked.
-- **In the contact form:** the **Company** field in **New contact** and **Edit**.
-- **Automatically, by email domain:** when a contact is created and their email domain
-  matches a company's domain, they are linked to it. Shared mailbox domains such as
-  gmail.com, outlook.com and icloud.com are never matched.
-- **On import:** map a CSV column to **Company**. A company with that name (matched without
-  regard to capitals) is used, or created if there is none.
+- **From the contact:** the **Companies** panel on their record lists their companies. Add one there, or choose **Create a company**. Each company's menu has **Make primary** and **Remove from company**.
+- **From the company:** in its **People** tab, choose **Add existing** or **New contact**.
+- **In bulk:** tick contacts on **Contacts** and choose **Add to company**.
+- **By email domain:** a new contact whose email domain matches a company's domain is linked to it.
+- **On import:** map a CSV column to **Company**. A company with that name is used, or created.
 
-Removing a contact from a company leaves both the contact and the company in place.
+## A company's record
 
-![A contact record's Companies panel listing two companies, one marked Primary](/images/placeholder.svg)
+The header shows the logo, name, **Type**, when it was added and how many **People** work there. The **Company** panel holds its details, address and social links.
 
-## Importing and exporting companies
+| Tab | What it shows |
+|---|---|
+| **People** | Its contacts. Add them, tag them, add them to lists, change their status, or **Remove from company**. |
+| **Activity** | Notes, calls and meetings logged against the company. **Add activity** logs a new one. |
+| **Deals** | Its deals, when the Deals add-on is on. |
+| **Files** | Its files, when the Files add-on is on. |
 
-**Import** on the companies screen opens the CSV import for companies. **Name** is required,
-and companies are matched by name, so an existing company is skipped or updated rather than
-duplicated. Two columns are special:
+## Import companies
 
-- **Owner email** sets the company's owner to the WordPress user with that address.
-- With **Add the owner as a contact** ticked, the owner email and **Owner name** also create
-  a contact linked to the company. They start as **Transactional** — a column in a file is
-  not consent to market to them.
+On **Contacts → Companies**, choose **Import**. It works like [importing contacts](/contacts/import/), with **Name** required. Companies are matched by name, so an existing company is skipped or updated, not duplicated.
 
-The rest works like [importing contacts](/contacts/import/). Exports work like
-[exporting contacts](/contacts/export/), with company columns.
+With **Add the owner as a contact** ticked, the owner email and name columns also create a contact linked to the company. These contacts start as **Transactional**, because a column in a file is not consent to market to them.
 
-## Deleting a company
+## Delete a company
 
-Delete from the row menu, the bulk bar, or **More actions → Delete company** on its record.
-The company is removed; its contacts stay, without a company. This cannot be undone.
+Delete from the row menu, the bulk bar, or **More actions → Delete company** on its record. The company is removed. Its contacts stay, without that company. Tasks and deals stay too, unlinked from it.
+
+## Good to know
+
+- Shared mailbox domains such as gmail.com and outlook.com never link a contact to a company.
+- Removing a contact from a company keeps both the contact and the company.
+- Deleting a company cannot be undone.
+- [Exporting companies](/contacts/export/#export-companies) needs Pro.

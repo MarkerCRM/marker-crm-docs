@@ -20,14 +20,30 @@ move or rename these without changing those links in the same release:
 
 `/` · `/contacts/` · `/contacts/tags/` · `/contacts/lists/` · `/contacts/companies/` ·
 `/contacts/segments/` · `/contacts/custom-fields/` · `/contacts/import/` · `/contacts/export/` ·
-`/emails/campaigns/` · `/emails/sequences/` · `/emails/templates/` · `/emails/patterns/` ·
-`/automations/` · `/tasks/` · `/files/` · `/reports/contacts/` · `/reports/email/` · `/reports/woocommerce/` · `/reports/edd/` · `/reports/fluentcart/` ·
-`/logs/email/` · `/logs/sms/` · `/add-ons/` · `/add-ons/#frontend-portal` · `/settings/business-profile/` · `/settings/email/` ·
-`/settings/general/` · `/settings/sms/` · `/settings/ai/` · `/settings/opt-in/` · `/settings/preference-page/` ·
-`/settings/action-links/` · `/settings/abandoned-carts/` · `/settings/integrations/` ·
-`/settings/webhooks/` · `/settings/permissions/` · `/settings/privacy/` · `/settings/tools/`
+`/emails/campaigns/` · `/emails/sequences/` · `/emails/templates/` · `/emails/patterns/` · `/emails/log/` ·
+`/automations/` · `/automations/activity/` · `/sales/deals/` (`#deal-settings`) · `/sales/tasks/` ·
+`/messaging/` · `/reports/contacts/` · `/reports/email/` · `/reports/deals/` ·
+`/reports/store/` (`#woocommerce`, `#easy-digital-downloads`, `#fluentcart`) ·
+`/integrations/` · `/integrations/woocommerce/` · `/integrations/edd/` · `/integrations/fluentcart/` ·
+`/integrations/surecart/` · `/integrations/voxel/` · `/integrations/forms/` (one anchor per form plugin) ·
+`/integrations/lms-membership/` (one anchor per plugin) · `/integrations/webhooks/` ·
+`/add-ons/` · `/add-ons/files/` · `/add-ons/portal/` · `/add-ons/ai/` · `/add-ons/abandoned-carts/` ·
+`/settings/business-profile/` · `/settings/email/` (`#smtp`) · `/settings/general/` · `/settings/opt-in/` ·
+`/settings/preference-page/` · `/settings/action-links/` · `/settings/permissions/` · `/settings/privacy/` ·
+`/settings/tools/`
+
+Old addresses that moved are kept working by `redirects` in `astro.config.mjs`; add one whenever a page moves.
 
 A section's landing page is its `index.md` (`contacts/index.md` → `/contacts/`).
+
+## Shape of a page
+
+- 300–700 words. A reader comes to do one job; cut what does not help with it.
+- One or two opening sentences: what this is and when you use it.
+- `##` sections named for the job ("Create a list"), numbered steps with one action each.
+- A table only for settings, options or statuses.
+- At most two asides, for consent, data loss or a surprise.
+- End with **Good to know** (a few bullets) and, where useful, **If something goes wrong** (symptom → fix).
 
 ## Voice
 

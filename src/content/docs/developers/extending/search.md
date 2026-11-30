@@ -36,14 +36,15 @@ passes through `sanitize_key`.
 | Key | |
 |---|---|
 | `label` | The group's name, translated |
-| `icon` | A [lucide](https://lucide.dev/icons) icon name the admin knows (`users`, `tag`, `file-text`, `handshake`, …); an unknown one shows a magnifier |
-| `cap` | A Marker CRM capability without its prefix (`view_contacts`); left out, anyone with CRM access may search it |
-| `module` | An add-on slug; the kind is searched only while it is on |
+| `icon` | A Lucide name from the [icon list](/developers/automations/triggers/#icons); an unknown one shows a magnifier |
+| `cap` | A Marker CRM capability without its `marker_crm_` prefix (`view_contacts`); left out, anyone with CRM access may search it |
+| `module` | A module slug, as `ModuleService::isEnabled()` reads it; the kind is searched only while that module is on. A slug no module has is never on, so leave it out unless you register one |
 | `find` | `callable(string $term, int $limit): array` returning items, best first |
 
 Each item is `id` (an integer), `title`, `subtitle` (optional) and `path`, the admin route it
 opens (`/contacts/7`, `/contacts?tags=3`). Return at most `$limit`: search asks for one more than it
-shows, to know whether there are more.
+shows — 5 per kind, or 20 when the person narrows to your kind — to know whether there are
+more.
 
 `$term` is what was typed, trimmed and at least two characters. Use bindings, never
 interpolation. `MarkerCRM\App\Services\SearchService::like($term)` returns the pattern for a
@@ -69,9 +70,10 @@ import {FilePlus} from 'lucide-vue-next';
 
 const {addons} = window.markerCRM;
 
-addons.searchAction({label: 'New invoice', path: '/acme/invoices?new=1', icon: FilePlus, cap: 'marker_crm_edit_contacts', module: 'acme'});
+addons.searchAction({label: 'New invoice', path: '/acme/invoices?new=1', icon: FilePlus, cap: 'edit_contacts'});
 ```
 
-`label` is looked up in the admin's strings, `icon` is a Vue component, `cap` is the full
-capability, with its `marker_crm_` prefix (unlike the PHP kind's), and `module` hides it while
-that add-on is off. Left without `cap`, everyone with CRM access sees it.
+`label` is looked up in the admin's strings, `icon` is a Vue component, `cap` is a capability
+named short, as in PHP (`edit_contacts`), and an optional `module` hides it while that module is off. Left
+without `cap`, everyone with CRM access sees it. Register it before the app starts — see
+[Admin JS API](/developers/reference/admin-api/).

@@ -42,7 +42,7 @@ add_filter('marker_crm/automation_actions', function (array $actions) {
 | `description` | `string` | No | One line in the picker: what the step does |
 | `group` | `string` | No (defaults to *Other*) | Heading inside your integration's section |
 | `integration` | `array` | No | `['key' => …, 'label' => …, 'logo' => …]`, as for [triggers](/developers/automations/triggers/#keys) |
-| `category` | `string` | No (defaults to `apps`) | Section of the **Actions** tab: `contact`, `email`, `sms`, `timing`, `automation`, `wordpress` or `apps`. In `apps`, steps are headed by their integration |
+| `category` | `string` | No (defaults to `apps`) | Section of the **Actions** tab: `contact`, `email`, `sms`, `timing`, `automation`, `wordpress`, `apps`, or [one of your own](#a-section-of-your-own). An unknown value becomes `apps`. In `apps`, steps are headed by their integration |
 | `icon` | `string` | No | A Lucide name from the [icon list](/developers/automations/triggers/#icons) |
 | `fields` | `array` | No | The settings panel. See [Settings fields](/developers/automations/fields/) |
 | `sanitize` | `callable(array $settings): array` | No | Cleans the settings on save. When given, it owns them outright |
@@ -52,6 +52,24 @@ add_filter('marker_crm/automation_actions', function (array $actions) {
 
 Leave out `category` and your action lands under **Apps**, headed by your integration's name
 and logo — which is usually what you want.
+
+### A section of your own
+
+When an add-on brings a whole area, such as deals, its steps can have a section beside
+**Contact** instead. Add the key on the server, and the section's name and place in your admin
+script:
+
+```php
+add_filter('marker_crm/automation_categories', fn (array $categories) => array_merge($categories, ['acme']));
+```
+
+```js
+window.markerCRM.addons.actionSection({key: 'acme', label: 'Rewards', after: 'contact'});
+```
+
+`after` names the section yours follows; without a match it goes last. `label` is looked up in
+the admin's strings. See [Admin JS API](/developers/reference/admin-api/) for when your script
+runs.
 
 ## Running
 
@@ -169,8 +187,9 @@ underscores, is skipped with a `_doing_it_wrong()` notice naming it. Every other
 loads.
 
 A new step naming an action nobody registers is dropped when the automation is saved. A step
-already saved keeps its settings while its add-on is away, and a run that reaches it fails
-rather than silently skipping a step nobody can see.
+already saved keeps its settings while its add-on is away. The automation is listed as
+unavailable, and a run that reaches the step waits there 15 minutes at a time, as for an
+unavailable action, rather than skipping a step nobody can see.
 
 ## Changing a core action
 

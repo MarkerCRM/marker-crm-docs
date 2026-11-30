@@ -7,6 +7,21 @@ import {sidebarTopics} from './src/lib/sections.mjs';
 export default defineConfig({
     site: 'https://docs.markercrm.com',
     prefetch: {prefetchAll: true, defaultStrategy: 'hover'},
+    // Pages that moved keep their old address working, as links in the plugin and around the web point to them.
+    redirects: {
+        '/logs/email': '/emails/log/',
+        '/logs/sms': '/messaging/log/',
+        '/tasks': '/sales/tasks/',
+        '/files': '/add-ons/files/',
+        '/settings/ai': '/add-ons/ai/',
+        '/settings/abandoned-carts': '/add-ons/abandoned-carts/',
+        '/settings/integrations': '/integrations/',
+        '/settings/webhooks': '/integrations/webhooks/',
+        '/getting-started/search': '/account/search/',
+        '/reports/woocommerce': '/reports/store/#woocommerce',
+        '/reports/edd': '/reports/store/#easy-digital-downloads',
+        '/reports/fluentcart': '/reports/store/#fluentcart',
+    },
     integrations: [
         starlight({
             title: 'Marker CRM Docs',
