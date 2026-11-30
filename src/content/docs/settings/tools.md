@@ -61,12 +61,12 @@ On the **Diagnostics** tab:
 
 ## Use the system log
 
-1. On the **System log** tab, turn on **Record what the CRM does**.
+1. On the **System log** tab, turn on **Recording**, at the right of the toolbar.
 2. Click **Save changes** in the bar at the top.
 3. Repeat the problem, then read the log. Filter by **All**, **Error**, **Warning** or **Info**,
    or use **Search the log…**.
 
-**Clear** deletes every entry. With logging off, the log stays empty.
+**Clear** deletes every entry. While **Recording** is off, nothing is added and the log says so.
 
 ## Good to know
 
