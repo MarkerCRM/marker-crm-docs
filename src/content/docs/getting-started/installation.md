@@ -61,7 +61,7 @@ Campaigns, automations and imports run in the background. WordPress cron only ru
 someone visits your site, so on a quiet site email goes out late. A server cron fixes this.
 
 1. Go to **Settings → Tools** and open the **Background jobs** tab.
-2. Choose the copy button beside **Server cron, every WordPress task**.
+2. Choose the copy button beside the command.
 3. In your hosting panel, add a cron job, set it to run **every minute**, and paste the
    command you copied. The panel asks for the timing in its own fields, so paste the command
    alone.

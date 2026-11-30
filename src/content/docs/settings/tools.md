@@ -27,9 +27,13 @@ waiting and nothing is running them**, or **Nothing has run the schedule recentl
 
 WordPress cron only runs when someone visits your site, so timed sends can go out late. To fix it:
 
-1. Click **Copy** beside one of the two commands. **Server cron, every WordPress task** is
-   recommended.
+1. Click **Copy** beside the command.
 2. In your hosting panel, add a cron job that runs every minute and paste the command.
+3. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`. If you can't, choose
+   **Can't edit wp-config.php?** and use the command it shows instead.
+
+Once a server cron runs the schedule, these steps fold away. **Show the cron command** brings
+them back.
 
 For the full steps, see [Background jobs](/help/background-jobs/).
 
