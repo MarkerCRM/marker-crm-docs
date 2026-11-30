@@ -43,7 +43,7 @@ Subscribed contacts only.
 4. Choose **Test email**, enter your address, and choose **Send** to see it in your inbox.
 5. Choose **Next: Audience**.
 
-The editor switches between **Blocks**, **Classic** and **HTML**. Your work saves as you go.
+The editor can switch between **Block editor**, **Text** and **Custom HTML** (**⋯ → Change editor…**). Your work saves as you go.
 
 ![The campaign composer on the Design step, with the Design and Audience steps in the top bar](/images/placeholder.svg)
 

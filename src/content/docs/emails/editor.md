@@ -8,19 +8,20 @@ sidebar:
 The email editor is where you write every email: campaigns, sequence and automation emails, templates, and emails to
 one contact. It has three modes, and the design, footer and merge tags work in all of them.
 
-![The block editor toolbar with Add, Undo, Redo, List view, the Blocks switch, Templates, Variables, device and Settings, above an email](/images/placeholder.svg)
+![The editor toolbar with Add, Undo, Redo, List view, Templates, Variables, device, Settings and the ⋯ menu, above an email](/images/placeholder.svg)
 
 ## Choose an editor
 
-Click the editor name in the middle of the toolbar and pick one:
+New emails start in the **Block editor**. To use another editor, open the **⋯** menu at the right of the toolbar, choose
+**Change editor…**, pick one and click **Switch**:
 
-- **Blocks** — WordPress's block editor, set up for email. New emails start here.
-- **Classic** — the classic WordPress editor, with a toolbar for text, links and images.
-- **HTML** — write the HTML yourself, with a live preview beside it.
+- **Block editor**: WordPress's block editor, to build with sections, images and buttons. New emails start here.
+- **Text**: write it like a document, with a toolbar for text, links and images.
+- **Custom HTML**: paste or write your own code, with a live preview beside it.
 
-Switching between **Classic** and **HTML**, or switching an empty email, keeps what you wrote. Any other switch asks
-first (**Switch editor?**), and the email starts blank in the new editor. Switch back before you leave the page to get
-your work back.
+Switching between **Text** and **Custom HTML**, or switching an empty email, keeps what you wrote, and the dialog says
+so. Leaving the **Block editor** with something written starts the other editor blank, and the dialog warns you first. Switch
+back before you leave the page to get your work back.
 
 ## Use the toolbar
 
@@ -48,8 +49,8 @@ Open **Settings** and the **Email** tab:
 - **Footer** — **Show a footer** turns it on or off. Choose **Site footer** (from [Email settings](/settings/email/))
   or **This email only**, then **Edit footer**.
 
-**Use the site design** clears your design changes. In **Classic** and **HTML**, the footer settings are behind the
-gear beside the editor name.
+**Use the site design** clears your design changes. In **Text** and **Custom HTML**, the footer settings are behind the
+gear in the toolbar.
 
 :::caution
 The unsubscribe link and your postal address are always added, even with **Show a footer** off or a footer that leaves
