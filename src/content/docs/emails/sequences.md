@@ -39,10 +39,11 @@ Each card shows its subject and the day it is sent. Its menu has **Move up**, **
 
 | Row | What it does |
 |---|---|
-| **When** | The wait before this email, and the day it lands on. |
+| **When** | The wait before this email, and the day it lands on. Sequence emails go to subscribed contacts only. |
 | **From** | Sent as [Email settings](/settings/email/) says, unless you tick **Use a different sender for this email**. |
-| **Send** | **As soon as it’s reached**, **Only within certain hours** (pick **Days**, **From** and **To**), or **On a specific date**. |
-| **UTM** | Tags the email's links for your analytics. |
+| **Subject** | The subject line. **+ Preview text** adds the line inboxes show after it. |
+| **Send** | **As soon as it’s reached**, or **Only on certain days and hours**: pick the days, then **All day** or **Between** two times, in the site's time zone (WordPress **Settings → General**). An email that falls outside them waits for the next day and hour allowed. |
+| **UTM** | Adds campaign source, medium, name, term and content to the email's links for your analytics. |
 
 A new email starts with the sender, hours and UTM of the one before it. Click **Test email** to try it, then **Done**.
 

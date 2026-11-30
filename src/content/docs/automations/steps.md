@@ -50,7 +50,7 @@ For **Send an email**, click **Write the email**. Choose **Kind of email**: **Ma
 |---|---|
 | **Wait** | Holds the contact for **A length of time**, until **A date and time**, until **The next day of the week**, or until **A date on the contact**. |
 | **Wait for an event** <span class="pro-tag">Pro</span> | Holds them until they do something, for at most **Give up after**. If it already happened since they entered, they move on at once. |
-| **Send** (in an email step) | **As soon as it's reached**, **Only within certain hours** (days and a time window), or **On a specific date**. For a date, choose **Send right away** or **Skip this email** if it has passed. |
+| **Send** (in an email step) | **As soon as it's reached**, **Only on certain days and hours** (the days, then **All day** or **Between** two times), or **On a specific date**. For a date, choose **Send right away** or **Skip this email** if it has passed. |
 
 Times are in your site's timezone. A contact whose date is missing or past does not wait.
 
