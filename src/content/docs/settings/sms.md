@@ -55,7 +55,7 @@ SMS and WhatsApp each have their own tab, switch and provider, so you can use on
 | **Phone number ID** | Meta: under **WhatsApp → API Setup** in your Meta app. |
 | **WhatsApp Business Account ID** | Meta: beside the phone number ID. Needed to send templates for review and bring approved ones in. |
 | **Access token** | Meta: a system user's permanent token. The temporary one expires within a day. |
-| **App secret** | Meta: under **App settings → Basic**. Proves a webhook came from Meta. |
+| **App secret** | Meta: under **App settings → Basic**. Proves a webhook came from Meta. Until it is saved, replies and delivery receipts from Meta are refused. |
 | **Verify token** | Meta: paste it beside the callback URL when you set up the webhook. |
 | **Account SID**, **Auth token**, **WhatsApp sender** | Twilio: your account and approved WhatsApp sender. To try it first, use the sandbox `+14155238886`. |
 | **Callback URL** | Meta: the webhook URL, subscribed to **messages**. Twilio: your sender's incoming message URL. |

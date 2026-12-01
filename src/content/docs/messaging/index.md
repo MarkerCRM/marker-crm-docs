@@ -68,6 +68,9 @@ write to a contact first.
 
 Outside WhatsApp's 24-hour window, the reply box offers **Send a template** instead of free text.
 
+Replying and starting a conversation need the **Send** permission under **Campaigns & templates**, as emailing a
+contact does. Without it the inbox is read-only.
+
 ## Good to know
 
 - A reply of **STOP** unsubscribes the contact from that channel. **START** subscribes them again.
