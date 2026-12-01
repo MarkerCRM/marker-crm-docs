@@ -7,6 +7,8 @@ sidebar:
 
 Import brings contacts in from a CSV file, from your own site (WordPress users, WooCommerce, FluentCRM, Jetpack CRM) or from another service (Mailchimp, Kit, MailerLite, ActiveCampaign). It runs in the background.
 
+**WordPress users** and **WooCommerce** are listed only for people WordPress lets see the site's users, such as administrators.
+
 ## Import a CSV file
 
 1. Go to **Contacts** and choose **Import**.

@@ -22,6 +22,10 @@ sends contact details to. Each request creates a contact, or updates the contact
 6. Click **Add**.
 7. Open the webhook again with **Edit** to see its URL and fields.
 
+A contact already here keeps what they have. A request fills only their empty fields, never moves them out of
+**Unsubscribed**, **Bounced** or **Complained**, and does not change a status they already have. Tags and lists are
+still added.
+
 :::caution[Choose the status carefully]
 Choose **Subscribed** only if the people the other system sends agreed to marketing email. Use **Transactional**
 for order or account details, or **Pending** to have new people confirm through

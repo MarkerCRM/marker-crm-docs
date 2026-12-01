@@ -39,8 +39,8 @@ For **Send an email**, click **Write the email**. Choose **Kind of email**: **Ma
 | **Start another automation** <span class="pro-tag">Pro</span> | Puts the contact into another automation at its first step. |
 | **Take them out of other automations** <span class="pro-tag">Pro</span> | Ends the contact's runs in the chosen automations. |
 | **End the automation** <span class="pro-tag">Pro</span> | Takes the contact out here. They count as **Completed**. |
-| WordPress actions <span class="pro-tag">Pro</span> | **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta**. Never touch an administrator. |
-| **Send a webhook** <span class="pro-tag">Pro</span> | Sends the contact's details to an address you choose. |
+| WordPress actions <span class="pro-tag">Pro</span> | **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta**. They act only on the WordPress account linked to the contact, never on one that just shares their email, and never touch an administrator. Adding them needs the WordPress right to manage users. |
+| **Send a webhook** <span class="pro-tag">Pro</span> | Sends the contact's details to an address you choose. Adding it needs the **Export** permission for **Contacts**. |
 | Deal actions <span class="pro-tag">Pro</span> | **Create a deal**, **Move the deal**, **Mark the deal won**, **Mark the deal lost**, **Update the deal value**, **Assign the deal**, **Set the next step**. |
 | Store, membership and course actions <span class="pro-tag">Pro</span> | Such as **Create a coupon**, **Add order note**, **Change order status**, **Give a membership level**, **Enrol in a course**. Shown while that plugin is active. |
 

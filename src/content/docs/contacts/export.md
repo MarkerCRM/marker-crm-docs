@@ -28,6 +28,8 @@ Export builds a file of your contacts for a spreadsheet, a backup or another too
 
 You can leave the page while the file is built. **Stop the export** cancels it and keeps nothing.
 
+The file is yours: other people can neither open nor delete it, except site administrators.
+
 ## Who to export
 
 | Choice | Who goes in |
