@@ -38,6 +38,23 @@ Import brings contacts in from a CSV file, from your own site (WordPress users, 
 
 A source shows **Not installed** when its plugin is not active on your site.
 
+### Move from FluentCRM
+
+With FluentCRM active, **FluentCRM** under **From this site** brings across:
+
+| On Configure | What comes across |
+|---|---|
+| **Tags**, **Lists**, **Custom fields** | As they are in FluentCRM. Custom fields not here yet are created. |
+| **Companies and who works where** | Whole, with their custom fields. A company here by the same name is kept. |
+| **Notes** | Notes written on contacts and companies, added once the contacts are in. Types FluentCRM shares with Marker CRM (note, call, meeting, email) keep theirs; any other becomes a note with its type in the title. FluentCRM's own activity log stays behind. |
+| **Email templates and draft campaigns** | Templates go under **Emails → Templates** in a **FluentCRM** category, drafts under **Campaigns**. Unsubscribe, preference and business tags are rewritten to ours. One here by the same name is kept. |
+| **Smart links** | FluentCRM Pro's smart links become [action links](/settings/action-links/) with the same slug, tags and lists. Links to them inside moved emails point here. Auto-login stays behind. |
+| **Incoming webhooks** | Those that create contacts, with their lists, tags and status. Each gets a new URL: paste it into whatever sends to it. |
+| **Settings** | Business details, sender, email footer, sending speed and adding new WordPress users as contacts. Only what you have not set here is filled. |
+
+Every contact comes across with their status. Automations, sequences, segments and campaigns already sent stay
+in FluentCRM: rebuild them here. Running the move again adds only notes written since the last time.
+
 ## Import options
 
 | Option | What it does |

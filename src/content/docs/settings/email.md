@@ -50,6 +50,9 @@ connection to your email service and its login. Open **Settings → SMTP setting
 
 - **A supported mailer is active** (SendGrail, FluentSMTP, WP Mail SMTP, Post SMTP or Easy WP
   SMTP): its card says **Connected**. Click **Configure** to open its own settings.
+- **FluentSMTP or WP Mail SMTP is active but still sends with PHP mail()**: the card says **Sends with
+  PHP mail()**. Connect a provider in that plugin's settings with **Configure**, or choose **Install
+  SendGrail**.
 - **No mailer is active**: the card recommends SendGrail. Click **Install** to add it from the
   WordPress plugin screen. Without a mailer, email goes out from your web server and is often
   blocked or marked as spam.

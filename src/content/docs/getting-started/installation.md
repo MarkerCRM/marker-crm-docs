@@ -33,11 +33,15 @@ On a multisite network, each site gets its own CRM with its own tables and conta
 The first time you open Marker CRM, a setup guide fills the screen. It takes about five minutes:
 
 1. **Welcome**: what Marker CRM does. Choose **Get started**.
-2. **Business**: business name, email address, postal address and logo, which go in your email footer.
-3. **Sending**: the **From name** and **From email** people see (they start as your business details), where
+2. **Move in**: shown only when FluentCRM or Jetpack CRM is on your site with contacts. Choose what comes
+   across and **Move and continue**. It runs in the background while you finish, and any business details and
+   sender it brings fill the next steps. **Not now** passes it by; [Import](/contacts/import/#move-from-fluentcrm)
+   does the same later.
+3. **Business**: business name, email address, postal address and logo, which go in your email footer.
+4. **Sending**: the **From name** and **From email** people see (they start as your business details), where
    replies go, and the mailer plugin WordPress sends through, with **Install** when there is none. To send a test
    email, use your mailer plugin's own settings.
-4. **Preferences**: date format, time format, currency and where its symbol goes, and **Add new WordPress users
+5. **Preferences**: date format, time format, currency and where its symbol goes, and **Add new WordPress users
    as contacts**. Your time zone comes from WordPress.
 
 **Finish** offers **Import your contacts**, **Send your first campaign** and **Welcome new contacts**, or
