@@ -279,7 +279,7 @@ curl -u "$AUTH" -X POST https://example.com/wp-json/markercrm/v2/contacts/bulk \
 
 `action` is one of `add_tags`, `remove_tags`, `add_lists`, `remove_lists` (`value`: term ids), `status` (an email
 status), `contact_type`, `company_id` (`0` unlinks), `remove_company` (a company id), or `custom_field`
-(`value`: `{key, value}`). The first 100 `ids` are used. Two requests tagging the same contacts at once can
+(`value`: `{key, value}`). Up to 500 `ids` are used, a full page of the largest size. Two requests tagging the same contacts at once can
 answer `409`; send it again.
 
 ### Fire an incoming webhook
@@ -354,7 +354,7 @@ Paths are relative to `/wp-json/markercrm/v2/`. `{id}` is a numeric id. A route 
 | `POST` | `contacts` | Create a contact; see [Create a contact](#create-a-contact) | `edit_contacts` |
 | `GET` | `contacts/counts` | Counts by status, under the same filters as the list | `view_contacts` |
 | `POST` | `contacts/bulk` | A bulk action; see [above](#add-tags-or-lists-to-many-contacts) | `edit_contacts` |
-| `POST` | `contacts/bulk-delete` | Delete up to 100 `ids` | `delete_contacts` |
+| `POST` | `contacts/bulk-delete` | Delete up to 500 `ids` | `delete_contacts` |
 | `GET` | `contacts/{id}` | One contact, with `engagement` | `view_contacts` |
 | `PUT` | `contacts/{id}` | Update a contact | `edit_contacts` |
 | `DELETE` | `contacts/{id}` | Delete a contact and everything it owns | `delete_contacts` |
@@ -419,7 +419,7 @@ Only while the companies module is on; otherwise `404`.
 | `GET` | `companies` | List companies | `view_companies` |
 | `GET` | `companies/counts` | Counts | `view_companies` |
 | `POST` | `companies` | Create a company | `edit_companies` |
-| `POST` | `companies/bulk` | A bulk action | `edit_companies`, or `delete_companies` to delete |
+| `POST` | `companies/bulk` | A bulk action on up to 500 `ids` | `edit_companies`, or `delete_companies` to delete |
 | `GET` · `PUT` · `DELETE` | `companies/{id}` | Read, update, delete | `view_` · `edit_` · `delete_companies` |
 | `GET` | `companies/{id}/contacts` | The company's contacts | `view_contacts` |
 | `GET` | `company-terms/{type}` | A company option list (industries, types); `used=1` adds counts for `manage_settings` | `view_companies` or `manage_settings` |
@@ -488,7 +488,7 @@ object_id, title, path}` for each one it is about, the title and path empty for 
 | `POST` | `tasks` | Create a task: `title` (required), `type`, `status`, `priority`, `due` (`Y-m-d` or `Y-m-d H:i`, site time), `assigned_to`, `details`, `links` (`[{object_type, object_id}]`, one of each kind) | `edit_tasks` |
 | `PUT` · `DELETE` | `tasks/{id}` | Update (`title`, `type`, `status`, `priority`, `due`, `assigned_to`, `details`, `links`, which replaces them) or delete | `edit_tasks` · `delete_tasks` |
 | `POST` | `tasks/{id}/complete` · `tasks/{id}/reopen` | Mark done, or open again | `edit_tasks` |
-| `POST` | `tasks/complete` · `tasks/delete` | Bulk, `ids` (the first 100 are used). `403` if any is one this user may not change. Answers `{completed: n}` · `{deleted: n}` | `edit_tasks` · `delete_tasks` |
+| `POST` | `tasks/complete` · `tasks/delete` | Bulk, `ids` (up to 500 are used). `403` if any is one this user may not change. Answers `{completed: n}` · `{deleted: n}` | `edit_tasks` · `delete_tasks` |
 | `GET` · `PUT` | `tasks/reminders` | The signed-in person's morning email: `{reminders: bool, hour: 8}`; `PUT` takes `reminders` | `view_tasks` |
 
 ### Files
@@ -598,7 +598,7 @@ value.
 | `GET` | `automations` | List automations | `view_automations` |
 | `GET` | `automations/counts` | Counts by status | `view_automations` |
 | `POST` | `automations` | Create an automation | `edit_automations` |
-| `POST` | `automations/bulk` | Activate, pause or delete many | `edit_automations`, or `delete_automations` to delete |
+| `POST` | `automations/bulk` | Activate, pause or delete up to 500, by `ids` | `edit_automations`, or `delete_automations` to delete |
 | `GET` | `automations/options/{source}` | Search an [option source](/developers/automations/fields/#option-sources) | `edit_automations` |
 | `GET` | `automations/activity` | Runs across every automation: `automation_id`, `status[]`, `search`, paged | `view_automations`, `view_contacts` |
 | `POST` | `automations/activity/cancel` | Take up to 500 active runs out, by `ids` | `edit_automations` |
@@ -654,7 +654,7 @@ value.
 | `POST` | `emails/footer` | Render the footer | writer |
 | `GET` | `emails/action-links` | Action links an email can use: `search`, up to 20 | writer |
 | `GET` · `POST` | `templates` | List (`channel`, `type`, `category`, `search`; `meta.counts`, `meta.categories`); create | writer |
-| `POST` | `templates/bulk` | `action: delete` on up to 100 `ids`. A template in use is refused | deleter |
+| `POST` | `templates/bulk` | `action: delete` on up to 500 `ids`. A template in use is refused | deleter |
 | `POST` | `templates/import` | Create one from an exported `template` | writer |
 | `GET` | `templates/categories` | The categories in use | writer |
 | `POST` | `templates/categories/rename` · `templates/categories/remove` | Rename `from` → `to`; take `name` off every template | writer |
@@ -664,7 +664,7 @@ value.
 | `PUT` · `DELETE` | `templates/{id}` | Save; delete (`422` while in use) | writer · deleter |
 | `GET` · `POST` | `email-patterns` | List, create | writer |
 | `GET` | `email-patterns/library` | Every pattern, built-in ones included | writer |
-| `POST` | `email-patterns/bulk` | `action: delete` on up to 100 `ids` | deleter |
+| `POST` | `email-patterns/bulk` | `action: delete` on up to 500 `ids` | deleter |
 | `GET` · `PUT` · `DELETE` | `email-patterns/{id}` | Read, save, delete | writer · writer · deleter |
 
 `{key}` is a saved template's id, or a built-in template's key.
@@ -673,7 +673,7 @@ value.
 
 | Method | Path | Does | Capability |
 |---|---|---|---|
-| `GET` | `sends` | Every email sent, from any source | `view_logs` |
+| `GET` | `sends` | Every email sent, from any source, with `meta.counts` by state and `meta.sources`. Past page one, send the `total` you were given and both counts come back `null`, as paging does not change them | `view_logs` |
 | `DELETE` | `sends` | Delete `ids` that have gone out | `delete_logs`, or `delete_automations` / `delete_campaigns` by what sent them |
 | `POST` | `sends/resend` · `sends/{id}/resend` | Send again | `edit_automations` or `send_campaigns`, by what sent them |
 | `GET` | `sends/{id}/preview` | The email as sent | `view_logs`, or `view_automations` / `view_campaigns` by what sent it |
@@ -690,7 +690,7 @@ value.
 | `GET` <span class="pro-tag">Pro</span> | `reports/email/campaigns` | Campaigns within the report's period | `view_reports` |
 | `GET` <span class="pro-tag">Pro</span> | `carts` | Abandoned carts: `status`, `search`, paged | `view_reports` |
 | `GET` <span class="pro-tag">Pro</span> | `carts/summary` | Cart totals for a period | `view_reports` |
-| `DELETE` <span class="pro-tag">Pro</span> | `carts` | Delete carts by `ids` | `edit_automations` |
+| `DELETE` <span class="pro-tag">Pro</span> | `carts` | Delete up to 500 carts by `ids` | `edit_automations` |
 
 #### Store reports
 

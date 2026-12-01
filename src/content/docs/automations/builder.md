@@ -23,7 +23,7 @@ See [Steps](/automations/steps/) for every step you can add.
 Paths are on the **Conditions** tab.
 
 - **If / else** <span class="pro-tag">Pro</span> checks the contact's data when they arrive. Those who match the first path's rules go one way. **Everyone else** goes the other. Rules work like [segment](/contacts/segments/) rules.
-- **A/B split** <span class="pro-tag">Pro</span> sends each contact down path A or path B at random, in the shares you set. Change one share and the other takes the rest, so they always add up to 100%. A contact stays on the path they drew.
+- **A/B split** <span class="pro-tag">Pro</span> sends each contact down path A or path B at random, in the shares you set. Change one share and the other takes the rest, so they always add up to 100%. A contact stays on the path they drew. To see which path does better, open the automation's report: **Performance** compares the two paths. With a goal, put a wait before it so contacts have time to reach it while still inside. See [Automation reports](/automations/reports/).
 
 Paths sit side by side and rejoin at a **+**. Anything you add after that **+** runs for everyone. A path with no steps is allowed: contacts on it go straight to whatever follows the split.
 

@@ -74,11 +74,11 @@ Open **Settings** in the builder header. Under **Stop early**:
 Contacts taken out this way count as **Left**.
 
 :::tip[Unsubscribing does not end the run]
-Emails to an unsubscribed contact are skipped, but the other steps still run. Add **Unsubscribes** under **Stop early** if they should leave altogether.
+A marketing email to a contact who is not subscribed (unsubscribed, bounced or not yet confirmed) is skipped, but the other steps still run. Add **Unsubscribes** under **Stop early** if they should leave altogether.
 :::
 
 ## Good to know
 
-- A step that cannot apply, such as adding a list someone left, is skipped with the reason in their history. It does not fail.
+- A step that cannot apply, such as adding a list someone left, is skipped. It does not fail: their history marks it **Passed without doing it**, the step's report counts it as skipped, and the [system log](/settings/tools/#use-the-system-log) keeps the reason while recording is on.
 - A step that fails three times in a row stops the run as **Failed**. Find these on [Activity](/automations/activity/).
 - Automations cannot send a contact round in a loop.
