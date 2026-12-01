@@ -28,6 +28,23 @@ be active first.
 
 On a multisite network, each site gets its own CRM with its own tables and contacts.
 
+## Use the setup guide
+
+The first time you open Marker CRM, a setup guide fills the screen. It takes about five minutes:
+
+1. **Welcome**: what Marker CRM does. Choose **Get started**.
+2. **Business**: business name, email address, postal address and logo, which go in your email footer.
+3. **Sending**: the **From name** and **From email** people see (they start as your business details), where
+   replies go, and the mailer plugin WordPress sends through, with **Install** when there is none. To send a test
+   email, use your mailer plugin's own settings.
+4. **Preferences**: date format, time format, currency and where its symbol goes, and **Add new WordPress users
+   as contacts**. Your time zone comes from WordPress.
+
+**Finish** offers **Import your contacts**, **Send your first campaign** and **Welcome new contacts**, or
+**Go to dashboard**. **Skip setup** closes the guide. Either way it does not open by itself again; the
+dashboard's **Getting started** panel has **Open the setup guide** for later. The guide sets the same settings as
+the sections below, so use either.
+
 ## Add your business details
 
 Marketing email has to carry your business name and a real postal address.

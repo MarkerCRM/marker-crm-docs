@@ -46,7 +46,8 @@ Until your setup is complete, a **Getting started** panel shows five steps and h
 4. **Create a list**
 5. **Send your first campaign**
 
-Click a step to go to its screen. The panel goes away when all five are done. The
+Click a step to go to its screen, or **Open the setup guide** to do the first ones in a few minutes. The panel
+goes away when all five are done. The
 [Quick start](/getting-started/quick-start/) walks through each one.
 
 ## Act on warnings
