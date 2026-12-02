@@ -68,6 +68,101 @@ ending with a suggested next step. **Write again** writes a fresh one, and the c
 The text you write with the AI, and a record's details for a summary, go to the provider you chose, under its terms.
 :::
 
+## Let an AI client work with your CRM (MCP)
+
+The MCP server lets an AI client work with Marker CRM. Ask Claude "how many contacts joined
+this month and who opened last week's newsletter?" or "tag everyone from Acme as VIP", and it
+answers from your CRM. MCP (Model Context Protocol) is the standard most AI clients use to
+connect to other tools.
+
+It is part of the AI Assistant, off until you turn it on, and it needs WordPress 6.9 or later.
+
+### What an AI client can do
+
+| It can | It cannot |
+|---|---|
+| Find contacts, read one, and count who is in a list or tag | Delete anything |
+| Create a contact and change their details | Send a campaign or any email |
+| Add or remove tags and lists on up to 100 contacts at once | Change settings or permissions |
+| Write a note, call, meeting or logged email on a contact | See a contact's private link key |
+| List campaigns and read a campaign's report | |
+| Write a campaign as a draft, for you to review and send | |
+| List automations and read an automation's report | |
+| Read the dashboard's numbers | |
+
+It signs in as a WordPress user and can only do what that user may do in the CRM. A user with
+**Contacts → View** only can look contacts up but not change them. See
+[Users and permissions](/settings/permissions/).
+
+### Turn it on
+
+1. Open **Add-ons**, turn on **AI Assistant** and click the gear icon (**Configure**) on its card.
+2. Under **MCP server**, turn on **Turn on the MCP server**, then click **Save changes**.
+
+Turned off, the server address answers nothing.
+
+### Connect an AI client
+
+A client signs in with an **access token**: a key that acts as you, so it can do only what you
+may do in the CRM. Make one token for each client, so you can stop one without the others.
+
+1. Under **Connect an AI client**, in step 2, **Create an access token**, click **Create token**, give it a name
+   such as "Claude on my laptop" and click **Create token** in the dialog.
+2. The dialog shows the token. Copy it straight away and click **Done**: it is not shown again,
+   and Marker CRM keeps only a fingerprint of it.
+3. In step 3, **Add it to your client**, choose your client and click **Copy**. The token is already
+   in what you copy, until you leave the page:
+   - **Claude Code**: run the command in a terminal.
+   - **Claude Desktop**: paste it into `claude_desktop_config.json` (**Settings → Developer →
+     Edit Config**) and restart Claude Desktop. It needs [Node.js](https://nodejs.org).
+   - **Cursor and others**: paste it into the client's MCP settings. This works for any client
+     that connects to a server address and lets you add an `Authorization` header.
+4. Marker CRM's tools appear in the client's tools list.
+
+Each token shows when it was created and last used. Click the bin icon beside it to **Revoke**
+it; any client using it is signed out at once. You can hold up to 10 tokens.
+
+A WordPress application password works too, for clients that only sign in with a username and
+password: create one under **Users → Profile → Application Passwords** and use it with your
+username.
+
+### Use it from your own code with the Claude API
+
+The Claude API can call the server for you with its MCP connector. Your site must be reachable
+from the internet.
+
+```bash
+curl https://api.anthropic.com/v1/messages \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-beta: mcp-client-2025-11-20" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-opus-5-5",
+    "max_tokens": 4096,
+    "mcp_servers": [{
+      "type": "url",
+      "url": "https://your-site.com/wp-json/markercrm/mcp",
+      "name": "marker-crm",
+      "authorization_token": "YOUR_ACCESS_TOKEN"
+    }],
+    "tools": [{"type": "mcp_toolset", "mcp_server_name": "marker-crm"}],
+    "messages": [{"role": "user", "content": "How many contacts joined this month?"}]
+  }'
+```
+
+`authorization_token` is the access token, without `Bearer`. Make a separate token for it, so
+revoking it does not sign out your other clients.
+
+### If something goes wrong
+
+- **"Needs WordPress 6.9 or later"**: update WordPress; the server is built on its Abilities API.
+- **The client says it cannot connect**: check the AI Assistant and its server are on and saved, and that the
+  token is copied whole and has not been revoked. A token signs in to the MCP server only, not
+  to the rest of the site.
+- **A tool says Marker CRM could not do that**: the reason is in **Settings → Tools → System
+  log**, while debug logging is on.
+
 ## Good to know
 
 - Each person can make 20 AI requests a minute.
