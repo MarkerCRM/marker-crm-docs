@@ -81,14 +81,34 @@ It is part of the AI Assistant, off until you turn it on, and it needs WordPress
 
 | It can | It cannot |
 |---|---|
-| Find contacts, read one, and count who is in a list or tag | Delete anything |
-| Create a contact and change their details | Send a campaign or any email |
-| Add or remove tags and lists on up to 100 contacts at once | Change settings or permissions |
-| Write a note, call, meeting or logged email on a contact | See a contact's private link key |
-| List campaigns and read a campaign's report | |
-| Write a campaign as a draft, for you to review and send | |
+| Find contacts, read one with their emails and notes, and count who is in a list or tag | Delete a contact |
+| Create a contact and change their details | Change settings or permissions |
+| Add or remove tags and lists on contacts it picks by search, tag, list or status: first counting them and naming the automations that would start, then 2,000 at a time | See a contact's private link key |
+| Make a tag or list, or rename one | |
+| Write a note, call, meeting or logged email on a contact | |
+| Find companies and the people at them, when **Companies** is on | |
+| List campaigns, read a campaign's report, and preview it as a contact sees it | |
+| Send you a test of a campaign, to your own address only | |
+| Write a campaign as a draft | |
+| **Send or schedule a campaign** ✋ | |
+| **Email one contact** ✋ | |
+| **Delete tags or lists, or a campaign** ✋ | |
 | List automations and read an automation's report | |
 | Read the dashboard's numbers | |
+
+Your AI client also offers four ready-made tasks (MCP prompts), usually from a **+** or **/**
+menu: **Weekly CRM report**, **Review a campaign**, **Explain an automation** and **Brief me
+before a meeting**. Each one only reads.
+
+✋ **Asks you first.** Before it deletes anything, sends a campaign or emails a contact, the AI
+client shows you what will happen, such as "Delete the list Newsletter: 4,812 contacts lose it, 2
+automations use it", and waits for your yes. Marker CRM enforces this itself: the change only
+goes through with a one-time code from that preview, valid for 10 minutes, for exactly that
+request. So the AI cannot skip asking you, even if a contact's note tries to trick it.
+
+Creating a contact, adding a tag or list, or subscribing someone can start your automations,
+and an automation may send email. Marker CRM tells the AI client so, and most clients then ask
+you before running those tools. Read what the client says it is about to do before you allow it.
 
 It signs in as a WordPress user and can only do what that user may do in the CRM. A user with
 **Contacts → View** only can look contacts up but not change them. See
@@ -101,10 +121,28 @@ It signs in as a WordPress user and can only do what that user may do in the CRM
 
 Turned off, the server address answers nothing.
 
-### Connect an AI client
+### Connect Claude.ai or ChatGPT
 
-A client signs in with an **access token**: a key that acts as you, so it can do only what you
-may do in the CRM. Make one token for each client, so you can stop one without the others.
+Claude.ai (and the Claude desktop and mobile apps) and ChatGPT connect by signing in, with no
+token to copy. Your site must be reachable from the internet, and its permalinks must be other
+than **Plain** (**Settings → Permalinks**).
+
+1. Under **Connect an AI client**, copy the **Server address**.
+2. In your AI client, add a custom connector and paste the address. In Claude it is under
+   **Settings → Connectors → Add custom connector**. ChatGPT keeps it with its apps and connectors
+   settings, and the menu names change, so look there for adding a custom MCP server.
+3. The client opens your site. Sign in to WordPress if asked, read what it may do, and click
+   **Allow**.
+4. You are taken back to the client, and Marker CRM's tools are ready.
+
+The client then shows in your token list as a **Connected app**, under its own name. Revoke it
+there to sign it out. Connecting the same client again replaces its old entry.
+
+### Connect another client with an access token
+
+Claude Code, Claude Desktop, Cursor and other clients sign in with an **access token**: a key
+that acts as you, so it can do only what you may do in the CRM. Make one token for each client,
+so you can stop one without the others.
 
 1. Under **Connect an AI client**, in step 2, **Create an access token**, click **Create token**, give it a name
    such as "Claude on my laptop" and click **Create token** in the dialog.
@@ -112,7 +150,8 @@ may do in the CRM. Make one token for each client, so you can stop one without t
    and Marker CRM keeps only a fingerprint of it.
 3. In step 3, **Add it to your client**, choose your client and click **Copy**. The token is already
    in what you copy, until you leave the page:
-   - **Claude Code**: run the command in a terminal.
+   - **Claude Code**: run the command in a terminal. Claude Code can also sign in like Claude.ai:
+     add the server without the header and it opens your site to **Allow** it.
    - **Claude Desktop**: paste it into `claude_desktop_config.json` (**Settings → Developer →
      Edit Config**) and restart Claude Desktop. It needs [Node.js](https://nodejs.org).
    - **Cursor and others**: paste it into the client's MCP settings. This works for any client
@@ -160,6 +199,17 @@ revoking it does not sign out your other clients.
 - **The client says it cannot connect**: check the AI Assistant and its server are on and saved, and that the
   token is copied whole and has not been revoked. A token signs in to the MCP server only, not
   to the rest of the site.
+- **Claude.ai or ChatGPT cannot reach the site or never shows the Allow page**: the site must be
+  public, with permalinks other than **Plain**. A security plugin or firewall that blocks
+  `/wp-json/` or `/.well-known/` addresses stops the sign-in too.
+- **Claude says you signed in but it then refused Claude's request**: something in front of the
+  site is blocking AI agents after the sign-in, most often Cloudflare's **Block AI bots** setting
+  or a bot-blocking rule in a security plugin. Allow requests to `/wp-json/markercrm/mcp` from AI
+  agents, then reconnect.
+- **"This connection request is not valid"**: start connecting again from the AI client.
+- **The setup shows "This site is local"**: Claude.ai and ChatGPT cannot reach a site on your own
+  computer or network. Claude Desktop's setup accepts the site's self-signed certificate; remove
+  that line on a live site.
 - **A tool says Marker CRM could not do that**: the reason is in **Settings → Tools → System
   log**, while debug logging is on.
 
