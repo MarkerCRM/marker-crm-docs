@@ -68,11 +68,19 @@ Two business tags show your logo from [Business profile](/settings/business-prof
 - `{{business.logo}}` — the logo's URL. Put it in an Image block's URL.
 - `{{business.logo_html}}` — the logo as a ready image. With no logo set, it shows your business name.
 
-When a contact has no value, the tag shows its fallback. Set your own after a `|`:
+When a contact has no value, the tag shows its fallback. Some tags have one already, such as
+"there" for the first name. Set your own after a `|`, with or without spaces:
 
 ```
 Hi {{contact.first_name|friend}},
+Hi {{ contact.first_name | friend }},
 ```
+
+In the **Variables** picker, a variable that has a fallback of its own shows and goes in with it,
+such as `{{contact.first_name|there}}`: change the part after `|` to your own. Fallbacks work
+wherever variables do: the email body, subject and preview
+text, templates, automation emails, emails sent to one contact and text messages. Links such as
+the unsubscribe link always have a value, so they take no fallback.
 
 ## Show a block to some contacts only
 
