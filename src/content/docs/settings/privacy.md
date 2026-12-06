@@ -9,7 +9,7 @@ This screen controls the extra personal data the CRM keeps, how long history is 
 the CRM answers WordPress data requests, and what is removed when you delete the plugin. Open it
 from **Settings → Privacy and data**.
 
-![The Privacy and data screen, with Data collection, Data retention, Data requests and the uninstall switch](/images/placeholder.svg)
+![Settings → Privacy and data: Data collection with Store only part of the IP address and Show contact photos from Gravatar, Data retention with its five periods, Data requests with Include CRM data in exports and Erase CRM data on request, and the red Delete all CRM data when the plugin is uninstalled switch](/images/settings/privacy.png)
 
 ## Choose what is collected
 
@@ -61,6 +61,6 @@ are not touched.
 
 ## Good to know
 
-- Click **Save changes** in the bar at the top to keep your changes.
+- Click **Save changes** in the bar at the bottom of the screen to keep your changes.
 - To run the clean-up now, use **Run now** on **Maintenance** in [Tools](/settings/tools/).
 - Export your contacts before you turn on the uninstall switch if you might need them.

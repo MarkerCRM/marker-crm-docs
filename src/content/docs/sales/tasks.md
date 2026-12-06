@@ -8,7 +8,7 @@ sidebar:
 A task is something that still has to happen, such as *call Ada back on Thursday*. Tasks is a free add-on. Turn it
 on under **Add-ons** (see [Add-ons](/add-ons/)).
 
-![The Tasks page, with the Status filter set to All above a list of open and done tasks](/images/placeholder.svg)
+![The Tasks page listing Northwind's tasks, with the New task button pointed out](/images/sales/tasks-list.png)
 
 ## Add a task
 
@@ -18,6 +18,8 @@ on under **Add-ons** (see [Add-ons](/add-ons/)).
 4. Change any of the fields below, then click **Create task**.
 
 You can also click **New task** on the **Tasks** page.
+
+![The New task form, with the title filled in, Associate with, the task fields and Description](/images/sales/tasks-new.png)
 
 | Field | What it does | If you leave it |
 |---|---|---|
@@ -30,6 +32,8 @@ You can also click **New task** on the **Tasks** page.
 | **Description** | Anything else. | Empty |
 
 A record shows its open tasks above its activity, soonest first. **Show all** lists the rest.
+
+![Noah Smith's Activity tab, with two open tasks above the timeline](/images/sales/tasks-record.png)
 
 ## Mark a task done
 

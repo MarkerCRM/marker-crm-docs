@@ -9,13 +9,13 @@ These two screens control how every email from the CRM goes out. **Settings → 
 holds the sender, footer and tracking. **Settings → SMTP settings** holds the mailer, the sending
 speed and bounce handling.
 
-![The SMTP settings screen, with the connected mailer card, the sending speed fields and Bounce handling](/images/placeholder.svg)
-
 ## Set the sender and reply-to
 
 1. Go to **Settings → Email settings**.
 2. Under **From and reply-to**, fill in the fields below.
-3. Click **Save changes** in the bar at the top.
+3. Click **Save changes** in the bar at the bottom of the screen. **Discard** undoes your changes.
+
+![Settings → Email settings with Email settings selected in the menu: From and reply-to filled in for Northwind Coffee Roasters, the Footer editor below, and Save changes pointed out in the unsaved changes bar](/images/settings/email-sender.png)
 
 | Setting | What it does |
 |---|---|
@@ -30,7 +30,10 @@ The **Footer** is added to the bottom of every campaign. Use the **{ }** button 
 place the unsubscribe link, the manage-subscription link and your
 [business address](/settings/business-profile/).
 
-If you leave out the unsubscribe link or the address, they are added for you, because the law
+![The Footer card: the Visual and Code switch, the editor toolbar with the { } button pointed out, and the default footer with the business name, address, Unsubscribe and update your preferences](/images/settings/email-footer.png)
+
+**Visual** edits it as text; **Code** shows its HTML. If you leave out the unsubscribe link or the address, they are
+added for you, because the law
 requires both. In a campaign, **Show a footer** in the email settings panel lets you use this
 **Site footer**, write one for **This email only**, or turn it off.
 
@@ -40,6 +43,8 @@ requires both. In a campaign, **Show a footer** in the email settings panel lets
 |---|---|
 | **Track opens** | On by default. Apple Mail opens every email it receives, so open rates read high. |
 | **Track clicks** | On by default. Links pass through your site first, then go on. The unsubscribe link is never tracked. |
+
+![The Tracking card with the Track opens and Track clicks switches, both on](/images/settings/email-tracking.png)
 
 Results show in [email reports](/reports/email/).
 
@@ -57,6 +62,12 @@ connection to your email service and its login. Open **Settings → SMTP setting
   WordPress plugin screen. Without a mailer, email goes out from your web server and is often
   blocked or marked as spam.
 
+![The Mailer card on SMTP settings: SendGrail marked Connected with Configure pointed out, then Emails per second and Emails per hour](/images/settings/smtp-mailer.png)
+
+The mailer plugin's own settings, and your email service's dashboard, are outside Marker CRM:
+
+![The mailer plugin's settings screen, where the email service and its credentials are entered](/images/placeholder.svg)
+
 ### Sending speed
 
 | Setting | What it does |
@@ -70,10 +81,16 @@ Your email service can tell Marker CRM when an address bounces or someone marks 
 spam. That address is then not emailed again.
 
 1. On **Settings → SMTP settings**, choose your provider under **Email service provider**.
-2. Copy the webhook URL that appears.
+2. Copy the webhook URL that appears, with the copy button at its end.
+
+   ![The Bounce handling card: 1 Email service provider set to Mailgun, 2 the copy button beside the Mailgun webhook URL](/images/settings/smtp-bounce.png)
+
 3. Paste it into your provider's webhook settings and choose the bounce and spam complaint
    events. For Amazon SES, add it as an HTTPS subscription to the SNS topic that receives your
    SES bounces and complaints.
+
+   ![The email service's webhook settings, where the URL is pasted and the bounce and complaint events are chosen](/images/placeholder.svg)
+
 4. Click **Save changes**.
 
 :::caution[Keep the webhook URL private]

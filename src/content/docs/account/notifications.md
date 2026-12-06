@@ -14,10 +14,15 @@ your choices do not change anyone else's.
 1. Click your name at the bottom left of the sidebar.
 2. Choose **Notifications**.
 
+![The user menu open above your name, with Profile, Notifications, Settings and Sign out, and Notifications marked](/images/account/user-menu.png)
+
 A panel opens with one section for each part of the CRM that sends notifications. The top of
 the panel shows the address they go to: the email address on your WordPress account.
 
-![The Notifications panel, with a Deals section and a Tasks section, each with its switches](/images/placeholder.svg)
+![The Notifications panel with A deal is assigned to me and Morning summary under Deals, and Morning task list under Tasks, all switched on](/images/account/notifications.png)
+
+The same menu has **Profile** (your WordPress profile), **Settings** (for people who can manage them) and
+**Sign out**.
 
 ## Turn a notification on or off
 

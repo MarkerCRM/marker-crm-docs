@@ -9,7 +9,7 @@ This screen decides how people join your list and how they leave it. It also hol
 contact sees when they confirm, unsubscribe or choose their lists. Open it from
 **Settings → Opt-in & unsubscribe**.
 
-![The Opt-in & unsubscribe screen, with New contacts start as, the confirmation email row and the unsubscribe choices](/images/placeholder.svg)
+![Settings → Opt-in & unsubscribe, numbered: 1 Edit on the Confirm your subscription row, 2 Contacts who never confirm, 3 Customize pages; with New contacts start as, When someone clicks Unsubscribe and One-click unsubscribe marked Always on](/images/settings/opt-in.png)
 
 ## Choose how new contacts start
 
@@ -31,7 +31,10 @@ link alone confirms nothing, so a mail scanner cannot sign someone up. The time 
 3. Keep the **Confirm button** or **Confirm link** in the body. Insert them from the variables
    menu. Without one, nobody can confirm.
 4. Preview it to see **What recipients see**, then click **Done**.
-5. Click **Save changes** in the bar at the top.
+
+![The Confirm your subscription drawer: Subject, Preview text, and What it says in the editor with the {{confirm_button}} variable, then Cancel and Done](/images/settings/opt-in-email.png)
+
+5. Click **Save changes** in the bar at the bottom of the screen.
 
 **Reset to default** brings back the original email. A list can have its own confirmation email,
 set under [Contacts → Lists](/contacts/lists/).
@@ -66,6 +69,8 @@ Under **Pages people see**, click **Customize pages**. The editor lists six page
 4. Under **Style for all pages**, click a part of the preview (page, card, title, text or button)
    to change its colours, size and alignment. These styles apply to every page.
 5. Click **Save**.
+
+![The page editor on Subscription confirmed, numbered: 1 the page in the list on the left, 2 Afterwards set to Send them to a page of your own with its Page address, 3 the parts under Style for all pages; with Reset page and Save at the top](/images/settings/pages-editor.png)
 
 **Reset page** brings back a page's default words. **Reset style** resets the part you selected.
 

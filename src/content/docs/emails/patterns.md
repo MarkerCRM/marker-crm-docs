@@ -2,16 +2,16 @@
 title: Patterns
 description: Blocks you save once and reuse in any email, copied in or synced so one change updates every email that holds them.
 sidebar:
-  order: 4
+  order: 3
 ---
 
 A pattern is a few blocks you save once and reuse: a sign-off, a social links row, an offer box, a header. A
 [template](/emails/templates/) is a whole email to start from; a pattern is a piece you drop into one. Patterns live
 under **Emails → Patterns**.
 
-![The patterns list, with each pattern's name, category, whether it is synced, and when it was last modified](/images/placeholder.svg)
+![The Patterns list with three Northwind patterns, their category, whether each is Synced or Copied, and the New pattern button](/images/emails/patterns-list.png)
 
-The list shows each pattern's **Name**, **Category**, **Synced** state and **Last modified** date. Marker CRM ships no
+The list shows each pattern's **Name**, **Category**, whether it is **Synced** or **Copied**, and its **Last modified** date. Marker CRM ships no
 built-in patterns.
 
 ## Copied or synced
@@ -34,18 +34,22 @@ pattern. Check where it is used before you change it.
 ## Make a pattern
 
 1. Click **New pattern**.
-2. Click **Untitled pattern** in the top bar and type a name.
-3. Choose or type a **Category**. Typing a new one creates it.
+2. Click the pencil beside **Untitled pattern** at the top and type a name.
+3. Choose or type a **Category** in the toolbar. Typing a new one creates it.
 4. Tick **Synced** if it should stay linked.
 5. Build it with blocks and click **Save pattern**.
+
+![A pattern open for editing, with the Category box, the Synced box and Save pattern pointed out](/images/emails/pattern-editor.png)
 
 A pattern has no design or footer of its own. It takes on the design of the email it is put in.
 
 ## Use a pattern
 
 1. In the block editor, click **+** (**Add a block**).
-2. Open the **Patterns** tab. Patterns are grouped by category; those without one are under **Uncategorized**.
-3. Click a pattern to insert it.
+2. Open the **Patterns** tab. Patterns are grouped by category; those without one are under **Uncategorized**. **Search** finds one by name.
+3. Click a pattern to insert it, or drag it into the email.
+
+![The block library open on Patterns, with the Products category showing the Product card pattern](/images/emails/patterns-inserter.png)
 
 A synced pattern in an email shows its current content but cannot be edited there. Select it to see
 **Synced pattern** in the side panel, with **Edit pattern** to open the pattern itself. You can still set

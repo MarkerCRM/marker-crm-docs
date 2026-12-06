@@ -13,8 +13,8 @@ export const sections = [
             {label: 'Automations', directory: 'automations'},
             {label: 'Sales', directory: 'sales'},
             {label: 'SMS & WhatsApp', directory: 'messaging'},
-            {label: 'Reports', directory: 'reports'},
             {label: 'Integrations', directory: 'integrations'},
+            {label: 'Reports', directory: 'reports'},
             {label: 'Add-ons', directory: 'add-ons'},
             {label: 'Settings', directory: 'settings'},
             {label: 'Your account', directory: 'account'},
@@ -43,7 +43,8 @@ export const sidebarTopics = () => sections.map(({id, label, link, groups, links
     label,
     link,
     items: [
-        ...groups.map(group => ({label: group.label, items: [{autogenerate: {directory: group.directory}}]})),
+        // Only the first group opens by default; the one holding the current page opens itself.
+        ...groups.map((group, index) => ({label: group.label, collapsed: index > 0, items: [{autogenerate: {directory: group.directory}}]})),
         ...links,
     ],
 }));

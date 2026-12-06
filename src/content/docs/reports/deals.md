@@ -2,7 +2,6 @@
 title: Deal reports
 description: Your forecast, win rate, why deals are lost, how deals move through each stage, and who is closing them.
 sidebar:
-  badge: {text: Pro, variant: note}
   order: 3
 ---
 
@@ -13,7 +12,7 @@ Deal reports need Marker CRM Pro and the [Deals](/sales/deals/) add-on. Without 
 
 The deal report shows where your sales stand. Open **Reports → Deals**.
 
-![The deal report, with five cards above the forecast and won and lost charts](/images/placeholder.svg)
+![The deal report for the Wholesale accounts pipeline: five cards, the forecast and won and lost charts, lost reasons, win rate, and the stage cards](/images/reports/deals-report.png)
 
 ## Choose what to read
 

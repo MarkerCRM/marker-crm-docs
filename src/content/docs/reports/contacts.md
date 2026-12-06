@@ -2,7 +2,6 @@
 title: Contact reports
 description: How fast your list grows and shrinks, where new contacts come from, and how engaged your list is.
 sidebar:
-  badge: {text: Pro, variant: note}
   order: 1
 ---
 
@@ -14,7 +13,7 @@ own report stay free.
 The contact report shows whether your list is growing and how engaged it is. Open **Reports**. The **Contacts** tab
 opens first.
 
-![The contact report, with the growth cards, the List growth chart and the engagement groups](/images/placeholder.svg)
+![The contact report for the last 30 days: the four growth cards, the List growth chart, and where new contacts came from and their countries](/images/reports/contacts-report.png)
 
 ## Choose the period
 
@@ -39,7 +38,7 @@ Each card then shows the change from the compared period.
 - **Where new contacts came from** groups the period's new contacts by their source, such as a form or a store.
 - **Countries of new contacts** groups them by country.
 
-Contacts with no source or country are not counted.
+Contacts with no source or country are not counted. When a card has more rows than it shows, **Details** opens the full list.
 
 ## See how engaged your list is
 
@@ -51,6 +50,8 @@ Contacts with no source or country are not counted.
 | **Cooling** | Last opened 30 to 90 days ago. |
 | **Cold** | No open in 90 days. |
 | **Never opened** | Sent to, never opened. |
+
+![How engaged your list is, with the Engaged, Cooling, Cold and Never opened groups and a Make a segment link under each](/images/reports/contacts-engagement.png)
 
 Click **Make a segment** under a group to open those contacts as a segment you can email. You need permission to
 edit segments.

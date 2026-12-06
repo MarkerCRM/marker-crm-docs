@@ -8,18 +8,18 @@ sidebar:
 The business profile says who your email is from. Your name, logo and address appear in email
 footers, in the opt-in confirmation email and in merge tags. Fill it in before you send anything.
 
-![The Business profile screen, with the logo picker, business details and the address fields](/images/placeholder.svg)
+![Settings → Business profile, with Business profile selected in the settings menu: the Northwind Coffee Roasters logo with Remove logo, Business name, Email address, Phone and Website, then the Address card](/images/settings/business-profile.png)
 
 ## Fill in your business details
 
 1. Go to **Settings → Business profile**.
 2. Under **Business profile**, add your **Company logo**, **Business name** and **Email address**.
 3. Under **Address**, fill in your postal address.
-4. Click **Save changes** in the bar at the top.
+4. Click **Save changes** in the bar at the bottom of the screen.
 
 | Setting | What it does |
 |---|---|
-| **Company logo** | Your logo. Use a square PNG or JPG, 512×512px. |
+| **Company logo** | Your logo. Use a square PNG or JPG, 512×512px. **Remove logo** takes it off. |
 | **Business name** | Required. Used by `{{business.name}}` and the default footer. |
 | **Email address** | Required. Your public business email. The sender address is set separately in [Email and SMTP](/settings/email/). |
 | **Phone** | Optional. The dialling code follows the **Country** you pick. |

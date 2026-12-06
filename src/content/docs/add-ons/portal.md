@@ -10,7 +10,6 @@ CRM, with the same data and permissions, on a page of its own: no WordPress menu
 team who only need the CRM, or when your site keeps some people out of the WordPress dashboard, as many stores and
 membership sites do. It is free.
 
-![The Frontend portal settings: the Address field, and the full portal address with Copy and open buttons](/images/placeholder.svg)
 
 ## Turn the portal on
 
@@ -20,9 +19,13 @@ membership sites do. It is free.
 4. Under **Address**, type what comes after your site's address, or leave it empty to use `markercrm`.
 5. Click **Save changes** in the bar at the bottom.
 
-**Portal address** then shows the full address under **Open the portal at**. Use **Copy** to put it on your
-clipboard, or **Open the frontend portal** to open it in a new tab. Save a new address before you open it: until
-then the page says **Save to use this address.**
+![The Frontend portal settings: the switch, then Portal address with markers on the Address field and the Copy and open buttons beside Open the portal at](/images/add-ons/portal-settings.png)
+
+1. **Address** is what comes after your site's address.
+2. **Copy** puts the full address on your clipboard.
+3. The open button, or **Open the frontend portal** under it, opens the portal in a new tab.
+
+Save a new address before you open it: until then the page says **Save to use this address.**
 
 ## Give your team access
 

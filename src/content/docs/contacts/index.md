@@ -2,52 +2,70 @@
 title: Contacts
 description: Find, add, edit and delete contacts, read a contact's record, and see what each email status allows.
 sidebar:
-  order: 1
+  order: 4
 ---
 
 A contact is one person, known by their email address. Open **Contacts** in the sidebar to find, add and manage them.
 
 ## Find contacts
 
-![The Contacts table with status pills, a search box, filter buttons and columns for Email, Tags, Lists, Status and Added](/images/placeholder.svg)
+Open **Contacts** in the sidebar. The table lists everyone, newest first, and **New contact** adds one.
 
-- **Search name or email…** matches names and addresses.
-- The status pills (**All**, **Subscribed**, **Pending** and the rest) show only contacts with that status.
-- The filter buttons narrow the table by **Type**, **Tags**, **Lists** and, when [Companies](/contacts/companies/) is on, **Company**.
-- **Advanced filter** <span class="pro-tag">Pro</span> swaps the quick filters for the condition builder that [segments](/contacts/segments/) use. Choose **Apply** to see who matches, or **Save as segment** to keep the conditions.
-- The column picker adds columns such as **Name**, **Phone**, **Company**, the address fields and your [custom fields](/contacts/custom-fields/).
+![The Contacts screen, with Contacts selected in the sidebar and the New contact button pointed out](/images/contacts/contacts-list.png)
 
-Filters are kept in the page address, so you can bookmark a filtered view.
+The bar above the table finds and shapes what you see:
+
+![The Contacts toolbar with numbered markers on the search box, the filter buttons, the Advanced filter switch and the three table buttons](/images/contacts/contacts-toolbar.png)
+
+1. **Search name or email…** matches names and addresses as you type.
+2. **Status** shows only contacts with the statuses you tick, such as **Subscribed** or **Pending**.
+3. **Tags** shows contacts with any of the tags you choose.
+4. **Lists** shows contacts in any of the lists you choose.
+5. **More filters** adds **Type** (lead or customer) and, when [Companies](/contacts/companies/) is on, **Company**.
+6. **Advanced filter** <span class="pro-tag">Pro</span> swaps these filters for the condition builder that [segments](/contacts/segments/) use. Choose **Apply** to see who matches, or **Save as segment** to keep the conditions.
+7. **Columns** adds or hides columns such as **Name**, **Phone**, **Company**, the address fields and your [custom fields](/contacts/custom-fields/).
+8. **Compact rows** fits more contacts on the screen.
+9. **Export contacts** <span class="pro-tag">Pro</span> downloads the contacts you are looking at. See [Export contacts](/contacts/export/).
+
+Filters are kept in the page address, so you can bookmark a filtered view. **Clear filters** shows everyone again.
 
 ## Change many contacts at once
 
-Tick contacts to open the bulk bar. You can:
+Tick the contacts you want, or the box in the header for the whole page. The bulk bar opens at the bottom of the screen.
 
-- add or remove **Tags** and **Lists**
-- **Change status** or **Change contact type**
-- **Add to company** or **Remove from company**, when Companies is on
-- **Update custom field**
-- **Add to automation** or **Add to email sequence** <span class="pro-tag">Pro</span>
-- **Export** <span class="pro-tag">Pro</span> the selected contacts, or delete them
+![Three contacts ticked and the bulk bar open at the bottom, with Tags, Lists, Status, Export, More and Delete selected](/images/contacts/contacts-bulk.png)
+
+- **Tags** (or press **T**) adds or removes tags.
+- **Lists** (or press **L**) adds or removes lists.
+- **Status** (or press **S**) changes their email status.
+- **Export** <span class="pro-tag">Pro</span> downloads the selected contacts.
+- **More** has **Change contact type**, **Add to company** and **Remove from company** (when Companies is on), **Update custom field**, **Add to automation** <span class="pro-tag">Pro</span> and **Add to email sequence** <span class="pro-tag">Pro</span>.
+- **Delete selected** deletes them, after you confirm.
+
+The **×** at the left of the bar clears the selection.
 
 ## Add a contact
 
-1. Choose **New contact**.
+1. Choose **New contact**. The form opens at the side of the screen.
 2. Enter the **Email**. It is the only required field.
 3. Fill in what else you know: **Prefix**, **First name**, **Last name**, **Phone**, **Date of birth**, and **Company** when Companies is on.
-4. Under **Segmentation**, set the **Status** and add **Tags** and **Lists**. Type a new name to create a tag or list on the spot.
-5. Open **Add address info** or **Add custom fields** if you need them.
-6. Choose **Add**.
+4. Under **Segmentation**, set the **Status** and choose **Tags** and **Lists**. Type a new name to create a tag or list on the spot.
+5. Tick **Add address info** or **Add custom fields** to show those fields.
+6. Choose **Add**, or press **⌘/Ctrl + Enter**.
+
+![The New contact form, with Basic information, Segmentation, and the Add address info and Add custom fields boxes](/images/contacts/contact-new.png)
 
 You can type a date instead of picking it: 05/14/1990, 14.05.1990 and May 14, 1990 all work. In 05/04/1990, day or month comes first to match your site's date format.
 
-If the email already belongs to a contact, that contact is updated instead. To edit a contact later, choose **Edit** on their record or in the row menu, then **Save**.
+If the email already belongs to a contact, that contact is updated instead. To edit a contact later, choose **Edit** on their record or in the row menu (**⋮**), then **Save**.
 
 ## The contact's record
 
 Choose a contact's email in the table to open their record. The arrows in the header move to the previous and next contact in the table you came from.
 
-The header shows the **Email status** and **Contact type**, which you can change in place, plus their tags, lists and how many emails they **received**, **opened** and **clicked**.
+![A contact's record: the header with status, type, tags and lists, and the tabs from Overview to Automations](/images/contacts/contact-record.png)
+
+The header shows the **Email status** and **Contact type**, which you can change in place, their **Tags** and **Lists** (choose **+** to add one, **×** to remove it), and buttons for **AI summary** (with the [AI Assistant](/add-ons/ai/)), **Edit** and more actions (**⋯**). **Additional information** at the side lists their companies and, with add-ons, their deals, tasks and files.
 
 | Tab | What it shows |
 |---|---|

@@ -62,7 +62,8 @@ their own clock. See [Campaigns](/emails/campaigns/), [Sequences](/emails/sequen
 
 Every date and time in the CRM is your **site time**: the time zone set in WordPress under
 **Settings → General**. A campaign scheduled for 09:00 goes out at 09:00 in that zone, wherever
-you or your server are. The scheduler shows the zone beside **Send at**.
+you or your server are. When you pick a send time, a note under it names the site's time zone and the
+time there now.
 
 Check that zone before you schedule anything. If it is wrong, sends and morning emails arrive
 at the wrong hour.

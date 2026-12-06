@@ -6,38 +6,63 @@ sidebar:
 ---
 
 Files keeps the documents that belong to a record with it: a proposal on a deal, a signed contract on a company, a
-screenshot on a contact. It is a free add-on. Turn on **Files** in [Add-ons](/add-ons/), and **Files** appears in the
+label design on a contact. It is a free add-on. Turn on **Files** in [Add-ons](/add-ons/), and **Files** appears in the
 menu and as a tab on each contact, company and deal.
 
-![The Files page, listing every file with the record it is on, its size, who added it and when](/images/placeholder.svg)
+## Find a file
 
-## Add a file to a record
+Open **Files** in the sidebar. The table lists every file you may see, newest first, with the records it is on, its
+size, who added it and when.
 
-1. Open a contact, company or deal and click its **Files** tab.
-2. Click **Upload**.
-3. Under **Associate with**, the record you are on is filled in. Add a **Contact**, **Company** or **Deal** too if
+![The Files page, with Files selected in the sidebar and the Add files button pointed out](/images/add-ons/files-list.png)
+
+- **Search files…** matches file names.
+- **Type** shows only images, documents, spreadsheets and the other kinds you tick.
+- **Related to** shows only files on contacts, companies or deals.
+- A link icon beside a name means the file is shared by link.
+
+Tick files and choose **Delete selected** in the bar at the bottom to delete several at once.
+
+## Add a file
+
+1. Open a contact, company or deal and choose its **Files** tab, then **Upload**. From the **Files** page, choose
+   **Add files** instead.
+2. Under **Associate with**, the record you are on is filled in. Add a **Contact**, **Company** or **Deal** too if
    the file belongs on them.
-4. Drop the files in, or click **Browse files**.
+3. Drop the files in, or choose **Browse files**.
 
-One file can be on a contact, a company and a deal at once. It is stored once and shows on each.
+![A contact's Files tab, with the tab and the Upload button pointed out](/images/add-ons/files-tab.png)
 
-To attach files to an activity, click **Attach files** in **Add activity**. They show on the timeline, and on the
+![The Add files panel: Associate with, with Contact, Company and Deal, and the drop area with Browse files](/images/add-ons/files-add.png)
+
+On a record's tab you can also drop files straight onto the table. One file can be on a contact, a company and a deal
+at once. It is stored once and shows on each.
+
+To attach files to an activity, choose **Attach files** in **Add activity**. They show on the timeline, and on the
 **Files** tab marked **On an activity**. Deleting the activity deletes them too.
 
 ## Preview, rename or delete a file
 
-Click a file's name to open the preview. Images, PDFs, video and audio show in place; plain text and CSV show their
+Choose a file's name to open the preview. Images, PDFs, video and audio show in place; plain text and CSV show their
 first 100 KB. Other files, such as Word or Excel, show **No preview for this kind of file** and a **Download** button.
 
-- **Related to** lists the records the file is on. Click **Change** to add or remove one, then **Save**.
-- The row menu (⋮) on the **Files** page has **Preview**, **Rename**, **Download** and **Delete**.
-- **Delete** removes the file from every record and from storage. There is no undo.
+![A file's preview with the image shown, its type, size and who added it, and markers on Change and the Share link switch](/images/add-ons/files-preview.png)
+
+1. **Related to** lists the records the file is on. Choose **Change** to add or remove one, then **Save**.
+2. **Share link** makes a link anyone can open. See below.
+
+**Download** and **Delete** sit at the bottom of the preview. The row menu (**⋮**) in the table has **Preview**,
+**Rename**, **Download** and **Delete**.
+
+![The row menu open on a file, with Preview, Rename, Download and Delete](/images/add-ons/files-row-menu.png)
+
+**Delete** removes the file from every record and from storage, and its share link stops working. There is no undo.
 
 ## Share a file by link
 
 1. Open the file's preview.
 2. Turn on **Share link**.
-3. Click the copy button at the end of the link.
+3. Choose the copy button at the end of the link.
 
 Anyone with the link can open the file without signing in. A new link expires in 7 days. The menu beside it sets
 **Never expires**, **1 day**, **7 days** or **30 days**, from today. Turn **Share link** off to stop the link at
@@ -45,18 +70,23 @@ once. Turning it on again makes a new link.
 
 ## Files settings
 
-Turn the add-on on, then click the gear icon (**Configure**) on its card in **Add-ons**.
+Turn the add-on on, then choose the gear (**Configure**) on its card in **Add-ons**.
+
+![The Files settings: the Storage card with Uploads folder, Amazon S3 and Cloudflare R2 and Test connection, then Allowed types and Largest file](/images/add-ons/files-settings.png)
 
 | Setting | What it does |
 |---|---|
 | **Storage** | Where new files go: **Uploads folder**, **Amazon S3** or **Cloudflare R2**. Files already added stay where they are. |
 | **Amazon S3** | **Region**, **Bucket**, **Access key ID** and **Secret access key** of a user who may put, get and delete objects in the bucket. |
 | **Cloudflare R2** | **Account ID**, **Bucket**, and the **Access key ID** and **Secret access key** of an R2 API token with Object Read & Write. |
-| **Allowed types** | The kinds of file people may add. HTML, SVG and scripts are never allowed. |
+| **Allowed types** | **Images**, **Documents**, **Spreadsheets**, **Presentations**, **Archives**, **Audio** and **Video**, each listing its extensions. HTML, SVG and scripts are never allowed. |
 | **Largest file** | In MB. Your server's own limit, shown under the field, still applies. |
 
-With S3 or R2, click **Test connection** before you save. It writes, reads and deletes a small file, then says
-**Connected. Files can be stored there.** or gives the storage's own reason.
+With S3 or R2, choose **Test connection** before you save. It writes, reads and deletes a small file, then says
+**Connected. Files can be stored there.** or gives the storage's own reason. Save with **Save changes** in the bar at
+the bottom.
+
+![The Amazon S3 or Cloudflare R2 console, where the bucket and its access keys are made](/images/placeholder.svg)
 
 :::caution[Keep the storage credentials]
 If you remove the credentials of a storage that still holds files, those files cannot be opened until you add them
@@ -79,4 +109,6 @@ who uses the CRM.
 
 - **This type of file is not allowed.**: tick its type under **Allowed types**.
 - **Files can be up to 10 MB.** (or your limit): the file is larger than **Largest file**.
+- **No longer in storage** under a file's name: it was removed from the server outside Marker CRM. Delete it here, or
+  add it again.
 - **This link has expired**: the link ran out or was switched off. Turn **Share link** on again for a new one.

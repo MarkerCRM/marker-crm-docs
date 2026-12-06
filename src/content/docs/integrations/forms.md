@@ -3,7 +3,6 @@ title: Form plugins
 description: Turn submissions from Contact Form 7, WPForms, Ninja Forms, Fluent Forms and Kadence Blocks into contacts, with consent read from the form.
 sidebar:
   order: 6
-  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -16,18 +15,28 @@ no one.
 
 ## Connect a form
 
-1. Open **Settings → Integrations** and click **Manage** on your form plugin.
-2. Under **Forms**, find the form. Use **Search forms** if you have many.
-3. Click **Map fields** in the row's menu.
+1. Open **Settings → Integrations** and click **Manage** on your form plugin. Choose **Forms** in the category menu
+   to see only form plugins.
+
+   ![Settings → Integrations filtered to Forms: Contact Form 7, WPForms, Ninja Forms, Fluent Forms and Kadence Blocks, each Active with a Manage button](/images/integrations/integrations-forms.png)
+
+2. Under **Forms**, find the form. Use **Search forms** if you have many, and **Show more** at the bottom for the
+   rest.
+3. Click the form's name, or **Map fields** in the row's menu (**⋮**).
+
+   ![The Fluent Forms Manage page: the Forms table with each form Not connected, and the row menu open with Map fields pointed out](/images/integrations/forms-list.png)
+
 4. Turn on **Add submitters to the CRM**.
 5. Under **Fields**, choose where each form field goes. The email field is required; the rest are up to you.
 6. Choose the **Status for new contacts** and, if the form has one, the consent box under **Only if they tick**.
 7. Click **Save**.
 
-The row then shows **Connected**. Fields are guessed from their labels the first time, so check them before you
-save. A lone "Name" field fills **Full name**, which is split into first and last name.
+![The form drawer for Contact Form Demo: Add submitters to the CRM, the Fields mapping with Email, First Name and Last Name matched and Other fields (8) folded, Status for new contacts, Only if they tick, Update existing contacts and the Use in emails tags](/images/integrations/form-connection.png)
 
-![The form connection drawer: Add submitters to the CRM, the field mapping, Status for new contacts and Only if they tick](/images/placeholder.svg)
+The row then shows **Connected**, and its menu says **Edit mapping**. Fields are guessed from their labels the
+first time, so check them before you save. Mapped fields come first; the rest wait under **Other fields**, and a
+field set to **Not saved** is left out. A lone "Name" field fills **Full name**, which is split into first and last
+name.
 
 ## Consent and status
 

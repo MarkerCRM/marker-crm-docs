@@ -1,10 +1,66 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
 import {ClientRouter} from 'astro:transitions';
+import {getEntry} from 'astro:content';
+import Lightbox from './Lightbox.astro';
+import {breadcrumbFor, sections} from '../lib/sections.mjs';
+import {markdownPath} from '../lib/markdown';
+
+const {entry, lastUpdated, siteTitle} = Astro.locals.starlightRoute;
+const site = Astro.site.href.replace(/\/$/, '');
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const isHome = Astro.url.pathname === '/';
+const isMissing = /^\/404\/?$/.test(Astro.url.pathname);
+const product = {'@type': 'SoftwareApplication', name: 'Marker CRM', applicationCategory: 'BusinessApplication', operatingSystem: 'WordPress', url: 'https://markercrm.com'};
+const publisher = {'@type': 'Organization', name: 'Marker CRM', url: 'https://markercrm.com', logo: `${site}/brand/marker-crm-mark-512.png`};
+
+const crumbs = breadcrumbFor(Astro.url.pathname);
+const section = sections.find(entry => entry.label === crumbs[0]) || sections[0];
+// A group is a crumb only where it has a landing page to link to.
+const group = section.groups.find(entry => entry.label === crumbs[1]);
+const groupPage = group && await getEntry('docs', group.directory);
+const crumbLinks = [
+    {name: section.label, item: `${site}${section.link}`},
+    ...(groupPage ? [{name: group.label, item: `${site}/${group.directory}/`}] : []),
+    {name: entry.data.title, item: url},
+].filter((crumb, index, list) => list.findIndex(other => other.item === crumb.item) === index);
+
+const schema = isHome
+    ? [
+        {'@context': 'https://schema.org', '@type': 'WebSite', name: siteTitle, url: `${site}/`, description: entry.data.description, publisher},
+        {'@context': 'https://schema.org', ...product},
+    ]
+    : [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'TechArticle',
+            headline: entry.data.title,
+            description: entry.data.description,
+            url,
+            inLanguage: 'en',
+            ...(lastUpdated && {dateModified: lastUpdated.toISOString()}),
+            about: product,
+            isPartOf: {'@type': 'WebSite', name: siteTitle, url: `${site}/`},
+            publisher,
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: crumbLinks.map((crumb, index) => ({'@type': 'ListItem', position: index + 1, ...crumb})),
+        },
+    ];
 ---
 
 <Default/>
+<meta name="robots" content={isMissing ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'}/>
+<meta name="twitter:title" content={entry.data.title}/>
+{entry.data.description && <meta name="twitter:description" content={entry.data.description}/>}
+{lastUpdated && <meta property="article:modified_time" content={lastUpdated.toISOString()}/>}
+{!isHome && entry.body && <link rel="alternate" type="text/markdown" title="This page as Markdown" href={markdownPath(Astro.url.pathname)}/>}
+<link rel="alternate" type="text/plain" title="Index for LLMs" href="/llms.txt"/>
+{!isMissing && schema.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)}/>)}
 <ClientRouter/>
+<Lightbox/>
 
 <script is:inline>
     // A swapped-in page brings the theme it was built with; put the reader's choice back before it paints.

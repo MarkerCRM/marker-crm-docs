@@ -2,7 +2,6 @@
 title: Store reports
 description: Revenue, orders, customers, customer stages and what your emails sold, from WooCommerce, Easy Digital Downloads or FluentCart.
 sidebar:
-  badge: {text: Pro, variant: note}
   order: 4
 ---
 

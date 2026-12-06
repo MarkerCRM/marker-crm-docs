@@ -22,31 +22,36 @@ Pro. It starts on its own while WooCommerce is active.
 ## Set it up with Pro
 
 1. Open **Settings → Integrations** and click **Manage** on **WooCommerce**.
-2. Under **Customers**, choose **Default lists**, **Default tags** and **Status for new contacts**.
-3. Tick **Include guest checkouts** to bring in customers without an account, matched by billing email.
-4. Under **Checkout**, set up the consent box (below).
-5. Click **Save changes**.
-6. Click **Import now** to bring in past customers.
+2. Under **Customers**, choose **Default lists**, **Default tags** and **Status for new contacts**: **Subscribed**,
+   **Transactional: order emails only**, **Pending: sent a double opt-in email** or **Unsubscribed**.
+3. Turn on **Include guest checkouts** to bring in customers without an account, matched by billing email.
+4. Under **Checkout**, choose whether to ask for consent (below).
+5. Click **Save changes** in the bar at the bottom of the screen.
+6. If the page says past customers are not imported yet, click **Import now**.
 
-From then on, a customer becomes a contact the first time an order of theirs is paid. Contacts already in the CRM
-keep their status.
+![The WooCommerce Manage page: the Active badge, the Pause syncing button pointed out, and the Customers settings with Default lists, Default tags, Status for new contacts and Include guest checkouts](/images/integrations/woocommerce-customers.png)
 
-![The WooCommerce Manage page: Customers, Checkout and Customer stages settings](/images/placeholder.svg)
+From then on, a customer becomes a contact the first time an order of theirs is paid. Default lists and tags are
+added to every customer, contacts already in the CRM included. Those contacts keep their status.
+
+Further down the page:
+
+![The lower part of the WooCommerce Manage page, numbered: 1 Checkout, 2 Customer stages with At risk after, Lapsed after and Top customers, 3 Add-ons that use it with the Abandoned carts switch](/images/integrations/woocommerce-checkout.png)
+
+1. **Checkout**: the consent box and pre-filling, below.
+2. **Customer stages**: **At risk after** and **Lapsed after** (days without an order) and **Top customers** (the
+   share who spent most) decide where the [WooCommerce report](/reports/store/#woocommerce) puts each customer.
+3. **Add-ons that use it**: turn [Abandoned carts](/add-ons/abandoned-carts/) on or off from here.
 
 ## Ask for consent at checkout
 
 | Setting | What it does |
 |---|---|
-| **Ask for consent at checkout** | Adds a box to the classic and block checkout. |
-| **Label** | The box's words, such as "Email me news and offers". |
-| **Ticked to begin with** | Leave it off. |
-| **Leave it out for customers already subscribed** | Hides the box from people who already agreed. |
-| **Add them to these lists** / **Add these tags** | Applied when they tick the box. |
-| **Fill in checkout for people who came from an email** | Fills in name and email for a visitor who clicked one of your emails. |
+| **Ask for consent at checkout** | Adds a box to the classic and block checkout, labelled "Email me news and offers". A customer who ticks it is subscribed, or asked to confirm by email first unless new contacts start subscribed. The box starts unticked, and customers already subscribed do not see it. |
+| **Fill in checkout for people who came from an email** | Fills in name and email for a visitor who is not signed in and clicked a link in one of your emails. Anyone the email was forwarded to would see them too. |
 
 :::caution[A purchase is not consent]
-A customer who ticks the box is subscribed, or asked to confirm first when double opt-in is on. One who leaves it
-unticked is not subscribed. In much of the world the box must start unticked.
+A customer who leaves the box unticked is not subscribed. In much of the world the box must start unticked.
 :::
 
 ## Triggers and steps
@@ -78,7 +83,6 @@ the link `##order_url##`. The **Products** block shows the newest, best-selling,
   its subscription fails, is cancelled or expires.
 - Revenue from people who clicked an email is credited to that email, on campaign and automation reports and the
   dashboard.
-- See the [WooCommerce report](/reports/store/#woocommerce) for revenue and customer stages. **At risk after**,
-  **Lapsed after** and **Top customers** on the **Manage** page set those stages.
+- See the [WooCommerce report](/reports/store/#woocommerce) for revenue and customer stages.
 - **Pause syncing** stops new orders coming in. What was synced stays.
 - A failure in Marker CRM never stops a checkout. It is written to the integration's log.

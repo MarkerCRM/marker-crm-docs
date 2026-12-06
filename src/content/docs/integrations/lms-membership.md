@@ -3,7 +3,6 @@ title: LMS and membership
 description: Bring students and members into the CRM, and start automations when they enrol, make progress, join, renew or lapse.
 sidebar:
   order: 7
-  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -15,12 +14,19 @@ its own while its plugin is active. A contact needs a WordPress account to study
 
 ## Set it up
 
-1. Open **Settings → Integrations** and click **Manage** on the plugin.
+1. Open **Settings → Integrations** and choose **LMS** or **Membership** in the category menu. Click **Manage** on
+   the plugin. Its row shows **Not active** or **Not installed** until the plugin is on.
+
+   ![Settings → Integrations filtered to LMS: Tutor LMS, LearnPress, LearnDash, LifterLMS, MasterStudy LMS and FluentCommunity](/images/integrations/integrations-lms.png)
+
 2. Under **Students** (or **Members**), choose **Default lists** and **Default tags**.
 3. Choose **Status for new contacts**. It starts at **Transactional**: account and course (or membership) emails
    only.
-4. Click **Save changes**.
-5. Click **Import now** to bring in current students or members, in the background.
+4. Click **Save changes** in the bar at the bottom of the screen.
+5. If the page says students or members are not imported yet, click **Import now** to bring them in, in the
+   background.
+
+![Settings → Integrations filtered to Membership: MemberPress, Paid Memberships Pro, Restrict Content Pro and SureMembers, each Not installed](/images/integrations/integrations-membership.png)
 
 :::caution[Enrolling or joining is not consent]
 Keep new contacts **Transactional** unless they agreed to marketing. Course and membership reminders still reach

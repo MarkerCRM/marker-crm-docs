@@ -9,7 +9,7 @@ The preference page lets a contact choose which of your lists they are on and fi
 details. Every email footer links to it, and the unsubscribe page can offer it too. Each link is
 personal, so the contact does not need to log in.
 
-![The page editor with the Preferences page selected, showing list checkboxes in the preview and What it offers on the right](/images/placeholder.svg)
+![The page editor with Preferences selected: the preview shows Brewing tips, Events, Newsletter and Product launches with Save preferences, and What it offers is pointed out on the right with Lists they can choose and Details they can fix](/images/settings/preference-page.png)
 
 ## Open the preference page settings
 
@@ -29,7 +29,7 @@ Under **What it offers**:
 | **Lists they can choose** | The lists contacts can join or leave on the page. Every other list stays private: contacts never see it, and only you can add people to it. |
 | **Details they can fix** | Fields shown above the lists: **Prefix**, **First name**, **Last name**, **Job title**, **Address line 1**, **Address line 2**, **City**, **State or region**, **Postcode** and **Date of birth**. Leave it empty to show lists only. |
 
-Click **Save** in the top bar.
+Click **Save** at the top of the editor. It is greyed out until you change something.
 
 :::tip
 Offer a few clear lists, such as "Product news", "Monthly newsletter" and "Events". People who can

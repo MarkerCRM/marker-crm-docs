@@ -1,7 +1,7 @@
 ---
 import Search from './Search.astro';
-import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import {sections} from '../lib/sections.mjs';
 
 const topics = Astro.locals.starlightSidebarTopics?.topics ?? [];
@@ -20,13 +20,20 @@ const glyphOf = label => sections.find(section => section.label === label)?.glyp
                 {topic.label}
             </a>
         ))}
+        <a href="/changelog/" class:list={['tab', {current: Astro.url.pathname.startsWith('/changelog')}]} aria-current={Astro.url.pathname.startsWith('/changelog') ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4"/><path d="M3 16v-5h5"/></svg>
+            Changelog
+        </a>
     </nav>
 
-    <div class="search sl-flex print:hidden">
-        <Search/>
-    </div>
-
-    <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="right-group sl-flex print:hidden">
+        <a href="https://markercrm.com" class="tab website" target="_blank" rel="noopener">
+            Website
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+        <div class="search sl-flex">
+            <Search/>
+        </div>
         <ThemeToggle/>
     </div>
 </div>
@@ -70,16 +77,17 @@ const glyphOf = label => sections.find(section => section.label === label)?.glyp
 
     .tab.current { color: var(--sl-color-white); }
 
-    .search { margin-inline-start: auto; }
-
-    .right-group { margin-inline-start: auto; }
-
     .right-group {
-        gap: 1rem;
+        gap: 0.75rem;
         align-items: center;
+        margin-inline-start: auto;
     }
 
+    .website { display: none; }
+
+    .website svg { width: 0.9rem; height: 0.9rem; }
+
     @media (min-width: 50rem) {
-        .tabs { display: flex; }
+        .tabs, .website { display: inline-flex; }
     }
 </style>

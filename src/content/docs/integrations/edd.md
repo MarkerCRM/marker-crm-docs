@@ -3,7 +3,6 @@ title: Easy Digital Downloads
 description: Bring Easy Digital Downloads customers into the CRM with their orders, tags per download and automation triggers.
 sidebar:
   order: 3
-  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -17,9 +16,13 @@ automations on their orders, renewals and licenses. It starts on its own while E
 
 1. Open **Settings → Integrations** and click **Manage** on **Easy Digital Downloads**.
 2. Under **Customers**, choose **Default lists**, **Default tags** and **Status for new contacts**.
-3. Click **Save changes**.
-4. Click **Import now** to bring in past customers. It runs in the background and starts no automations for their
-   past orders.
+3. Under **Customer stages**, set **At risk after**, **Lapsed after** and **Top customers** for the
+   [Easy Digital Downloads report](/reports/store/#easy-digital-downloads).
+4. Click **Save changes** in the bar at the bottom of the screen.
+5. If the page says past customers are not imported yet, click **Import now**. It runs in the background and starts
+   no automations for their past orders.
+
+![Settings → Integrations filtered to E-commerce, listing WooCommerce, Easy Digital Downloads, FluentCart, SureCart and Voxel with their status](/images/integrations/integrations-ecommerce.png)
 
 From then on, everyone whose order is completed becomes a contact.
 
@@ -77,3 +80,10 @@ Merge tags, under **Store**: `{{customer.total_spent}}`, `{{customer.order_count
 - The renewal and license triggers appear only while their Easy Digital Downloads add-on is active.
 - See the [Easy Digital Downloads report](/reports/store/#easy-digital-downloads) for revenue and customer stages.
 - **Pause syncing** on the **Manage** page stops new orders coming in. What was synced stays.
+
+## If something goes wrong
+
+- **The row says Not active and there is no Manage button**: activate Easy Digital Downloads under **Plugins**. Until then its
+  **Manage** page says so, and the integration starts on its own once the plugin is on.
+
+![The Easy Digital Downloads Manage page while the plugin is switched off: Not active, and "Install and activate it, and this integration starts on its own."](/images/integrations/edd-not-active.png)

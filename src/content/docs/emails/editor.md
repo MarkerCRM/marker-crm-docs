@@ -2,55 +2,59 @@
 title: Email editor
 description: Write an email with blocks, the classic editor or HTML, set its design and footer, add merge tags, and preview or test it.
 sidebar:
-  order: 2
+  order: 1
 ---
 
 The email editor is where you write every email: campaigns, sequence and automation emails, templates, and emails to
 one contact. It has three modes, and the design, footer and merge tags work in all of them.
 
-![The editor toolbar with Add, Undo, Redo, List view, Templates, Variables, device, Settings and the ⋯ menu, above an email](/images/placeholder.svg)
+## Use the toolbar
+
+![The block editor toolbar with numbered markers from the Add a block button to the ⋮ menu](/images/emails/editor-toolbar.png)
+
+| # | Tool | What it does |
+|---|---|---|
+| 1 | **+** (**Add a block**) | Opens the block library, with **Blocks**, **Patterns** (your [patterns](/emails/patterns/)) and **Media**. **Undo** and **Redo** sit beside it. |
+| 2 | **List view** | Lists the blocks. Its **Outline** tab lists headings with **Characters**, **Words** and **Minutes to read**. |
+| 3 | **Templates** | Opens **Start from a template**. **Use this template** replaces what is written; the subject, audience and schedule stay. |
+| 4 | **{ }** (**Insert a variable**) | Inserts a merge tag where the cursor is. |
+| 5 | **Preview width** | **Desktop** (the email's full width), **Tablet** (a 768 pixel window) or **Mobile** (a 375 pixel window). The email itself does not change. |
+| 6 | **Settings** | Shows or hides the side panel, with the **Email** and **Block** tabs. **Full screen** beside it hides the WordPress menus. |
+| 7 | **Preview** (the eye) | Shows the email as it will be sent. |
+| 8 | **⋮** | **Top toolbar**, **Spotlight mode**, **Code editor**, **Copy all blocks**, **Save as template** and **Change editor…**, then the campaign's own **Duplicate** and **Delete campaign**. |
+
+![The Preview width menu open, with Desktop, Tablet and Mobile](/images/emails/editor-widths.png)
 
 ## Choose an editor
 
-New emails start in the **Block editor**. To use another editor, open the **⋯** menu at the right of the toolbar, choose
-**Change editor…**, pick one and click **Switch**:
+New emails start in the **Block editor**. To use another, open **⋮**, choose **Change editor…**, pick one and click **Switch**:
 
-- **Block editor**: WordPress's block editor, to build with sections, images and buttons. New emails start here.
+![The ⋮ menu of a campaign's editor open, with Change editor… pointed out](/images/emails/editor-menu.png)
+
+![The Change editor dialog with Block editor, Text and Custom HTML](/images/emails/editor-change.png)
+
+- **Block editor**: build with sections, images and buttons.
 - **Text**: write it like a document, with a toolbar for text, links and images.
 - **Custom HTML**: paste or write your own code, with a live preview beside it.
 
 Switching between **Text** and **Custom HTML**, or switching an empty email, keeps what you wrote, and the dialog says
-so. Leaving the **Block editor** with something written starts the other editor blank, and the dialog warns you first. Switch
-back before you leave the page to get your work back.
-
-## Use the toolbar
-
-In the block editor, the toolbar has:
-
-| Tool | What it does |
-|---|---|
-| **+** (**Add a block**) | Opens the block library, with a **Patterns** tab for your [patterns](/emails/patterns/). |
-| **Undo**, **Redo** | Steps back or forward. |
-| **List view** | Lists the blocks. Its **Outline** tab lists headings with **Characters**, **Words** and **Minutes to read**. |
-| **Templates** | Opens **Start from a template**. **Use this template** replaces what is written; the subject, audience and schedule stay. |
-| **Variables** | Inserts a merge tag where the cursor is. |
-| Preview width | **Desktop**, **Tablet** (768 px) or **Mobile** (375 px). The email itself does not change. |
-| **Settings** | Opens the side panel, with the **Email** and **Block** tabs. |
-
-The **⋮** menu holds **Top toolbar**, **Spotlight mode**, **Code editor**, **Copy all blocks** and **Save as template**.
+so. Leaving the **Block editor** with something written starts the other editor blank, and the dialog warns you first.
+Switch back before you leave the page to get your work back.
 
 ## Set the email's design and footer
 
 Open **Settings** and the **Email** tab:
 
-- **Layout** — **Boxed** (a card on a background), **Plain** or **Full width**.
-- **Colors** — **Page background**, **Content background**, **Headings**, **Text** and **Links**.
-- **Size and spacing** — **Content width**, **Corner radius** and **Padding**.
-- **Footer** — **Show a footer** turns it on or off. Choose **Site footer** (from [Email settings](/settings/email/))
-  or **This email only**, then **Edit footer**.
+![A template open in the block editor with the Email tab of the side panel showing Layout, Colors and Size and spacing](/images/emails/editor-design.png)
 
-**Use the site design** clears your design changes. In **Text** and **Custom HTML**, the footer settings are behind the
-gear in the toolbar.
+- **Layout**: **Boxed** (a card on a background), **Plain** or **Full width**.
+- **Colors**: **Page background** (Boxed only), **Content background**, **Headings**, **Text** and **Links**.
+- **Size and spacing**: **Content width** (Boxed and Plain), **Corner radius** and **Padding**.
+- **Footer**: **Show a footer** turns it on or off. Choose **Site footer** (from [Email settings](/settings/email/))
+  or **This email only**; a footer of its own has **Edit footer**.
+
+Once you change the design, **Use the site design** appears at the bottom of the panel to clear your changes. In **Text** and
+**Custom HTML**, the footer settings are behind the gear in the toolbar.
 
 :::caution
 The unsubscribe link and your postal address are always added, even with **Show a footer** off or a footer that leaves
@@ -59,14 +63,18 @@ them out. The law asks for both.
 
 ## Add merge tags
 
-Merge tags put each contact's details into the email. Type `{{` in any text, or click **Variables**, then pick one.
-The groups are **Contact**, **Company**, **Your business**, **Dates** and **Links** (**Unsubscribe**,
-**Manage preferences**). Add-ons can add more.
+Merge tags put each contact's details into the email. Type `{{` in any text, or click **{ }**, then pick one.
+
+![The variables picker open on Contact, with First name showing its token and fallback, {{contact.first_name|there}}](/images/emails/editor-variables.png)
+
+The groups are **Contact**, **Company**, **Deals**, **Your business**, **Dates**, **Links** (**Unsubscribe**,
+**Manage preferences**), **Store** and **Form**, and **All** lists every one. **Search variables…** finds one by name.
+Add-ons can add more.
 
 Two business tags show your logo from [Business profile](/settings/business-profile/):
 
-- `{{business.logo}}` — the logo's URL. Put it in an Image block's URL.
-- `{{business.logo_html}}` — the logo as a ready image. With no logo set, it shows your business name.
+- `{{business.logo}}`: the logo's URL. Put it in an Image block's URL.
+- `{{business.logo_html}}`: the logo as a ready image. With no logo set, it shows your business name.
 
 When a contact has no value, the tag shows its fallback. Some tags have one already, such as
 "there" for the first name. Set your own after a `|`, with or without spaces:
@@ -76,11 +84,10 @@ Hi {{contact.first_name|friend}},
 Hi {{ contact.first_name | friend }},
 ```
 
-In the **Variables** picker, a variable that has a fallback of its own shows and goes in with it,
-such as `{{contact.first_name|there}}`: change the part after `|` to your own. Fallbacks work
-wherever variables do: the email body, subject and preview
-text, templates, automation emails, emails sent to one contact and text messages. Links such as
-the unsubscribe link always have a value, so they take no fallback.
+In the picker, a variable that has a fallback of its own shows and goes in with it, such as
+`{{contact.first_name|there}}`: change the part after `|` to your own. Fallbacks work wherever variables do: the
+email body, subject and preview text, templates, automation emails, emails sent to one contact and text messages.
+Links such as the unsubscribe link always have a value, so they take no fallback.
 
 ## Show a block to some contacts only
 
@@ -91,8 +98,12 @@ To put several blocks under one rule, use a **Conditional section** block.
 ## Preview and test
 
 Click **Preview** (the eye) to see the email as it will be sent. In a campaign, merge tags are filled with the first
-contact in the audience. Click **Test email**, type an address in **Send to** and click **Send** to check it in a real
-inbox.
+contact in the audience; with nobody in the audience yet, they show their fallbacks.
+
+Click **Test email**, type an address in **Send to** and click **Send** to check it in a real inbox. The test is what
+is on screen now; it is not counted against the campaign, and its links are left alone so you can follow them.
+
+![The Send a test email drawer with the Send to address filled in](/images/emails/editor-test.png)
 
 ## Good to know
 

@@ -11,10 +11,10 @@ checks in order. Most problems are found in the first two.
 ## 1. Find the email in the Email log
 
 1. Go to **Emails → Email log**.
-2. Search for the recipient's name or address.
-3. Read the **Status** of their row.
+2. Search for the recipient's name or address (1). Use one name at a time, such as *Evelyn*.
+3. Read the **Status** (2) of their rows.
 
-![The Email log filtered to one contact, with the status of each email and the reason under a failed one](/images/placeholder.svg)
+![The Email log searched for Evelyn, with the search box (1) and the Status column (2) marked, every row Delivered](/images/help/email-log.png)
 
 | Status | What it means | What to do |
 |---|---|---|
@@ -22,8 +22,10 @@ checks in order. Most problems are found in the first two.
 | **Queued** | It is waiting for the background jobs to send it. | If it stays Queued for more than a few minutes, go to step 2. |
 | **Failed** | It could not be sent. The reason is under the status. | Read the reason, then go to step 3. |
 | **Sent** | Your mailer accepted it. | The problem is after your site. Go to step 4. |
+| **Delivered** | Your email service confirmed it reached the receiving server. Shown only when [bounce handling](/settings/email/#smtp) is set up. | Ask the recipient to check their spam folder. Go to step 4. |
 | **Bounced** | The receiving server refused it. | The address is wrong or closed. The contact is now **Bounced**. |
 | **Cancelled** | Its campaign was cancelled. | Nothing was sent. |
+| **Received** | A reply that came in, not an email you sent. | Nothing. |
 
 No row at all means the CRM never tried to send it. Go to step 5.
 
@@ -42,8 +44,12 @@ Email goes out in the background, every minute.
 1. Go to **Settings → SMTP settings**.
 2. If the **Mailer** card says **Recommended**, no mailer plugin is installed. Install one and
    connect it to a sending service.
-3. If it says **Connected**, choose **Configure** and use that plugin's own test and log to
+3. If it says **Sends with PHP mail()**, the plugin is installed but sends through your web server. Connect a
+   provider in its settings.
+4. If it says **Connected**, choose **Configure** and use that plugin's own test and log to
    see why it refused the email.
+
+![SMTP settings with the Mailer card showing SendGrail connected and its Configure button](/images/getting-started/smtp-settings.png)
 
 ## 4. Check the From address
 

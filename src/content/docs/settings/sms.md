@@ -2,19 +2,16 @@
 title: SMS settings
 description: Connect Twilio, Amazon or the WhatsApp Business API so you can text contacts and hear back from them.
 sidebar:
-  order: 10
-  badge: {text: Pro, variant: note}
+  order: 9
 ---
 
 :::note[Marker CRM Pro]
 SMS and WhatsApp come with the **SMS & WhatsApp** add-on in Marker CRM Pro. Without Pro, the
-add-on card shows **Upgrade**.
+add-on card shows the **Pro** tag and no switch.
 :::
 
 Connect a provider here before you send texts from campaigns, automations or a contact's page.
 SMS and WhatsApp each have their own tab, switch and provider, so you can use one or both.
-
-![The SMS & WhatsApp add-on settings, with the SMS tab open showing Send SMS, Provider and the Incoming messages URL](/images/placeholder.svg)
 
 ## Open the settings
 
@@ -27,9 +24,15 @@ SMS and WhatsApp each have their own tab, switch and provider, so you can use on
 1. On the **SMS** tab, turn on **Send SMS**.
 2. Choose a **Provider** and fill in its fields (below).
 3. Click **Test connection**. It checks the details as typed and sends nothing.
-4. Click **Save changes**.
-5. Copy the **Incoming messages URL** into your provider, so replies, STOP and delivery receipts
-   come back.
+4. Click **Save changes** in the bar at the bottom of the screen.
+5. Copy the **Incoming messages URL** with the copy button beside it, and paste it into your provider, so replies,
+   STOP and delivery receipts come back.
+
+![The SMS & WhatsApp add-on page on its SMS tab: Send SMS turned on, Test connection pointed out, Provider set to Twilio, Account SID, Auth token, From number and the Incoming messages URL with its copy button](/images/settings/sms.png)
+
+Your provider's own console, where the number and keys come from, is outside Marker CRM:
+
+![The SMS provider's console, such as Twilio or AWS End User Messaging, where the number, keys and incoming message webhook are set](/images/placeholder.svg)
 
 | Setting | What it does |
 |---|---|
@@ -48,6 +51,10 @@ SMS and WhatsApp each have their own tab, switch and provider, so you can use on
 2. Choose a **Provider** and fill in its fields.
 3. Click **Test connection**, then **Save changes**.
 4. Paste the **Callback URL** into your provider's webhook settings.
+
+![The WhatsApp tab: Send WhatsApp messages turned on with Test connection, Provider set to WhatsApp Business (Meta Cloud API), Phone number ID, WhatsApp Business Account ID, Access token, App secret, Verify token and Callback URL](/images/settings/whatsapp.png)
+
+![The Meta app's WhatsApp webhook settings, where the callback URL and verify token are pasted and messages is subscribed](/images/placeholder.svg)
 
 | Setting | What it does |
 |---|---|

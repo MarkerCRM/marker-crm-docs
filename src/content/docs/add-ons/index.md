@@ -8,7 +8,12 @@ sidebar:
 Add-ons are optional parts of Marker CRM. Turn on the ones your team uses, so the menus show only what you need.
 Every add-on is off on a new site. Open **Add-ons** in the Marker CRM menu. You need permission to manage settings.
 
-![The Add-ons page: a card for each add-on with its icon, name, a short description and a switch](/images/placeholder.svg)
+![The Add-ons page with Add-ons selected in the sidebar, and numbered markers on the search box, a card's switch, its Configure gear and a Runs on line](/images/add-ons/addons-list.png)
+
+1. **Search add-ons…** narrows the cards by name and description.
+2. The switch turns the add-on on or off.
+3. The gear (**Configure**) opens the add-on's settings. It shows only while the add-on is on, and only on add-ons that have settings.
+4. **Runs on** names the integrations an add-on uses.
 
 ## What you can turn on
 
@@ -27,7 +32,7 @@ Every add-on is off on a new site. Open **Add-ons** in the Marker CRM menu. You 
 
 1. Open **Add-ons**.
 2. Find the card. Type in **Search add-ons…** to narrow the list.
-3. Click the switch on the card.
+3. Click the switch on the card. A message confirms the change.
 
 Turning an add-on on adds its menus, tabs and screens. Some add-ons reload the page first. Turning one off hides
 all of it again.
@@ -44,12 +49,14 @@ An add-on with settings shows a gear icon (**Configure**) on its card while it i
 2. Click the gear icon on its card.
 3. Change the settings and click **Save changes** in the bar at the bottom.
 
-The settings page opens under **Add-ons**, with the add-on's name as its title. **Settings** also has an
-**Add-ons** group, with **Manage add-ons** to come back to this page.
+The settings page opens under **Add-ons**, with the add-on's name as its title. Its switch sits at the top
+of the page too, so you can turn the add-on off from there. **Settings** also has an **Add-ons** group, with
+**Manage add-ons** to come back to this page.
 
 ## Pro add-ons and add-ons that need a store
 
-- A Pro add-on shows the **Pro** tag and an **Upgrade** button until Marker CRM Pro is active.
+- Until Marker CRM Pro is active, a Pro add-on shows the **Pro** tag and no switch. Its own page offers
+  **Upgrade to Pro**.
 - An add-on that needs another plugin, such as Abandoned carts, shows **Needs** and what it is waiting for. Click
   **Set it up** to open [Integrations](/integrations/) and connect a store first.
 - Once it runs, the card says **Runs on** and names the integrations it uses.
@@ -65,4 +72,5 @@ The settings page opens under **Add-ons**, with the add-on's name as its title. 
 ## If something goes wrong
 
 - **The add-ons could not be read**: click **Try again**. If it keeps failing, check that you are still signed in.
+- **No add-ons match**: clear **Search add-ons…**.
 - **The switch is greyed out**: the add-on needs something first. Read the **Needs** line on its card.

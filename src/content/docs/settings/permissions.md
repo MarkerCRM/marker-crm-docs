@@ -8,7 +8,9 @@ sidebar:
 Marker CRM does not use WordPress roles to decide who can do what. You give each WordPress user
 access here and tick the permissions they need. Open it from **Settings → Users and permissions**.
 
-![The Users and permissions list, with each user's name, email and permissions, and the Add user button](/images/placeholder.svg)
+![The Users and permissions list searched for northwindcoffee: Elena Ortiz, Marcus Bell and Priya Raman with their WordPress role, email and a summary of their permissions, and Add user pointed out](/images/settings/permissions.png)
+
+Search by name or email to find someone. The **Permissions** column shows the first group and how many more.
 
 ## Give someone access
 
@@ -17,6 +19,8 @@ access here and tick the permissions they need. Open it from **Settings → User
 3. Tick their permissions. **Check all** ticks everything. The box beside a group ticks the whole
    group.
 4. Click **Add**.
+
+![The Edit permissions drawer for priya@northwindcoffee.co: Check all, then each group with its boxes, such as Dashboard Manage, Contacts View and Export, and Tags, lists & segments View and Edit](/images/settings/permissions-edit.png)
 
 They need a WordPress account first. Create one under **Users → Add New** in WordPress. The
 **Subscriber** role is enough. Once they have a permission, **Marker CRM** appears in their admin

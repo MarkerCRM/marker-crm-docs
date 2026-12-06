@@ -3,9 +3,12 @@ import {defineConfig} from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import {sidebarTopics} from './src/lib/sections.mjs';
+import {satteri} from '@astrojs/markdown-satteri';
+import {screenshots} from './src/lib/screenshots.mjs';
 
 export default defineConfig({
     site: 'https://docs.markercrm.com',
+    markdown: {processor: satteri({hastPlugins: [screenshots()]})},
     prefetch: {prefetchAll: true, defaultStrategy: 'hover'},
     // Pages that moved keep their old address working, as links in the plugin and around the web point to them.
     redirects: {
@@ -42,10 +45,11 @@ export default defineConfig({
                 PageTitle: './src/components/PageTitle.astro',
                 Footer: './src/components/Footer.astro',
                 Search: './src/components/Search.astro',
+                Sidebar: './src/components/Sidebar.astro',
                 Head: './src/components/Head.astro',
             },
             plugins: [
-                starlightSidebarTopics(sidebarTopics(), {exclude: ['/'], topics: {developers: ['/developers/']}}),
+                starlightSidebarTopics(sidebarTopics(), {exclude: ['/', '/changelog'], topics: {developers: ['/developers/']}}),
             ],
         }),
     ],

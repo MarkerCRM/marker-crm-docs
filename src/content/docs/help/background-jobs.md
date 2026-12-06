@@ -27,15 +27,18 @@ not anyone visits. Use one on every live site.
 
 ## Add a server cron
 
-1. Go to **Settings → Tools** and open the **Background jobs** tab.
-2. Choose the copy button beside the command. It runs all of WordPress's scheduled tasks,
+1. Go to **Settings → Tools** and open the **Background jobs** tab. If the command is hidden, choose
+   **Show the cron command**.
+2. Choose the copy button (2) beside the command. It runs all of WordPress's scheduled tasks,
    Marker CRM's included.
 3. In your hosting panel (cPanel, Plesk and similar), open **Cron Jobs** and add a new one.
 4. Set it to run **every minute**. The panel asks for the timing in its own fields.
 5. Paste the copied command as the command, on its own.
 6. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`.
 
-If you can't edit `wp-config.php`, choose **Can't edit wp-config.php?** and use the command it
+![The Background jobs tab: the status (1), the copy button (2), Can't edit wp-config.php? (3) and Run now (4) marked, with the Queues table below](/images/help/background-jobs.png)
+
+If you can't edit `wp-config.php`, choose **Can't edit wp-config.php?** (3) and use the command it
 shows instead, then skip step 6. That command runs only Marker CRM, so WP-Cron stays on for
 other plugins.
 
@@ -45,11 +48,10 @@ If you edit a crontab file instead, put the timing in front of the command:
 * * * * * <the command you copied>
 ```
 
-![The Background jobs tab, with the status at the top and the two setup steps under it](/images/placeholder.svg)
 
 ## Read the status
 
-The top of **Background jobs** says how things are:
+The top of **Background jobs** (1) says how things are:
 
 | Status | What it means |
 |---|---|
@@ -60,9 +62,13 @@ The top of **Background jobs** says how things are:
 Below it:
 
 - **Scheduled work** lists **Background jobs** and **Maintenance**, with when each runs next.
-  **Run now** runs one straight away.
+  **Run now** (4) runs one straight away.
 - **Queues** shows, for each queue, how many jobs are **Waiting**, **Running** and **Failed**,
   and when the **Oldest** was added.
+
+Above the tabs, four cards sum it up: **Scheduled tasks** (running or not, and the last run), **Sending queue**
+(how many emails wait, and whether any failed), **Delivery** (your mailer and whether it is connected) and
+**Server** (PHP and WordPress versions, and memory).
 
 The **Dashboard** also warns you when nothing is running your scheduled work.
 

@@ -2,10 +2,7 @@
 title: Segments
 description: Save a set of conditions as a segment that keeps itself up to date, and use it for filtering, campaigns and exports.
 sidebar:
-  order: 6
-  badge:
-    text: Pro
-    variant: note
+  order: 7
 ---
 
 :::note[Marker CRM Pro]
@@ -14,27 +11,34 @@ Segments and the advanced filter need Marker CRM Pro. Without Pro, **Contacts �
 
 A segment is a filter you save once and reuse. It holds rules, not people: anyone who matches is in, and anyone who stops matching drops out. Use a segment when facts about the contact decide who is in, such as *subscribed customers in Germany who opened an email in the last 30 days*. Use a [tag](/contacts/tags/) or [list](/contacts/lists/) when you decide.
 
-Go to **Contacts → Segments**. Each segment shows how many **Contacts** match it now, how many **Rules** it has, and when it was **Updated**.
+Go to **Contacts → Segments**. Each segment shows how many **Contacts** match it now, how many **Rules** it has, and when it was **Updated**. **Search segments…** finds one by name, and the contact count opens those contacts.
+
+![The Segments screen listing five segments, such as Coffee club members in Oregon and Wholesale leads, with the New segment button pointed out](/images/contacts/segments-list.png)
 
 ## Build a segment
 
 1. Choose **New segment**.
-2. Name it in the title at the top. It starts as *Untitled segment*.
+2. Name it in the title at the top: choose the pencil and type. It starts as *Untitled segment*, and it cannot be saved until it has a name.
 3. Add rules with **Add condition** (see below).
-4. In the **Matching contacts** panel, choose **Preview** to see how many match and who they are. Choose **Refresh** after you change a rule.
-5. Choose **Save segment**.
+4. In the **Matching contacts** panel, choose **Preview** to see how many match and the first few of them. Choose **Refresh** after you change a rule. **View all in Contacts** opens the full list once the segment is saved.
+5. Choose **Save segment**, or press **⌘/Ctrl + Enter**. **Cancel** leaves without saving.
 
-![The segment builder with two conditions joined by "and" and a nested group matching any of two countries](/images/placeholder.svg)
+![The segment builder for Wholesale leads: (1) the All / Any switch, (2) a group matching Any of two rules, (3) Add condition and Add group, (4) Refresh in the Matching contacts panel showing 117 contacts, (5) Save segment](/images/contacts/segment-builder.png)
 
 ### Rules
 
-Each rule reads as a sentence: a field, a comparison and a value, such as *Country is Germany*. The comparisons depend on the field:
+Each rule reads as a sentence: a field, a comparison and a value, such as *Country is Germany*. Choose the field from the picker, which groups fields by kind and has a search box. The **×** at the end of a rule removes it.
+
+![The field picker open on a rule, with groups such as Contact, Segment, Custom fields and Activity on the left and the Segment fields listed on the right](/images/contacts/segment-fields.png)
+
+The comparisons depend on the field:
 
 | Field kind | Comparisons |
 |---|---|
 | Text | **is**, **is not**, **contains**, **does not contain**, **starts with**, **ends with** |
 | Number | **is**, **is not**, **is greater than**, **is less than**, **is between** |
-| Choice | **is any of**, **is none of**; for tags, lists and multi-choice fields also **is all of** |
+| Choice | **is**, **is not**, **is any of**, **is none of** |
+| Tags, lists, multi-choice | **is any of**, **is none of**, **is all of** |
 | Date | **is before**, **is after**, **is between**, **is within the last**, **is older than** |
 
 Most fields also offer **is empty** and **is not empty**.
@@ -53,6 +57,7 @@ To mix them, choose **Add group**. A group has its own **Match All / Any** switc
 - **Automations and sequences:** entered, in now, completed, or ended early.
 - **WordPress role** and **Last login**, for contacts who are site users.
 - **Company:** name, domain, industry, type, country and custom fields, when [Companies](/contacts/companies/) is on.
+- **Deals**, and store fields such as orders and products bought, when those add-ons or integrations are on.
 
 ## Save a filter from the contacts table
 
@@ -69,7 +74,7 @@ A segment is worked out when it is used. A campaign sent to it reaches whoever m
 
 ## Edit, duplicate or delete
 
-**Edit** reopens the builder. **Duplicate** makes a copy to change without touching the original. **Delete** removes the segment. The contacts it matched stay.
+The row menu (**⋮**) has **View contacts**, **Edit**, **Duplicate** and **Delete**. **Edit** reopens the builder. **Duplicate** makes a copy to change without touching the original. **Delete** removes the segment, after you confirm. The contacts it matched stay.
 
 ## If something goes wrong
 

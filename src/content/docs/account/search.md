@@ -13,14 +13,14 @@ campaign, or start a new record without going through the menu.
 - Click the magnifier at the top right of any screen, or
 - press **⌘K** on a Mac, or **Ctrl+K** on Windows and Linux.
 
-![The search panel open, with Recent, Create and Pages listed before anything is typed](/images/placeholder.svg)
+![The search panel before anything is typed, with four Recent records, Clear all marked, and the Create list](/images/account/search-open.png)
 
 ## Before you type
 
 - **Recent**: the last six records you opened from search, kept in this browser. Hover one and
-  choose **×** to remove it, or **Clear all** to empty the list.
-- **Create**: **New contact**, **New campaign**, **New automation**, and **New company** or
-  **New task** when those add-ons are on. You see only what you may create.
+  choose **×** to remove it (or press **Delete** on the highlighted one), or **Clear all** to empty the list.
+- **Create**: quick shortcuts to start a record. **New contact**, **New campaign**, **New automation**, and
+  **New company** or **New task** when those add-ons are on. You see only what you may create.
 - **Pages**: screens of the CRM. Type to find any screen by name.
 
 ## Search for a record
@@ -32,9 +32,11 @@ campaign, or start a new record without going through the menu.
    You see up to twenty.
 4. Press **Enter**, or click, to open a result.
 
+![Results for "wholesale" grouped by kind, with the row of kinds and their counts marked (1)](/images/account/search-results.png)
+
 | Kind | Matches |
 |---|---|
-| Contacts | First name, last name, email address or phone number |
+| Contacts | First name, last name, email address or phone number. Search one of them at a time: *Noah* or *Smith* finds Noah Smith, *Noah Smith* does not. |
 | Companies | Name or domain |
 | Deals | Title, company name or the primary contact's name |
 | Campaigns | Title or subject |
@@ -56,6 +58,17 @@ Names and titles that start with what you typed come first.
 | **Tab** / **Shift+Tab** | Search the next or previous kind alone |
 | **Backspace** in an empty field | Go back to **All** |
 | **Esc** | Close search |
+
+## Other shortcuts
+
+| Where | Key | What it does |
+|---|---|---|
+| Any form or dialog | **⌘/Ctrl + Enter** | Saves it, the same as its main button. |
+| Any form or dialog | **Esc** | Closes it without saving. |
+| Settings with unsaved changes | **⌘/Ctrl + Enter** / **Esc** | **Save changes** or **Discard**, in the bar at the foot of the screen. |
+| Page and add-on editors | **⌘/Ctrl + S** | Saves, instead of the browser's Save page. |
+| A table with rows ticked | **T**, **L**, **S** | Opens **Tags**, **Lists** or **Status** in the bulk bar. |
+| A full-screen editor | **Esc** | Leaves full screen. |
 
 ## Good to know
 

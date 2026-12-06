@@ -1,0 +1,35 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import TopicsSidebar from 'starlight-sidebar-topics/components/Sidebar.astro';
+---
+
+<TopicsSidebar/>
+<Default/>
+
+<script>
+    // An open group stays open across pages until the reader closes it; the group holding this page always opens.
+    const KEY = 'mc-sidebar-open';
+
+    document.addEventListener('astro:page-load', () => {
+        const groups = [...document.querySelectorAll<HTMLDetailsElement>('.sidebar-content .top-level > li > details')];
+        if (!groups.length) return;
+        const current = groups.find(group => group.querySelector('[aria-current="page"]')) ?? groups[0];
+        const label = (group: HTMLDetailsElement) => group.querySelector('summary')?.textContent?.trim() ?? '';
+        let open: string[] = [];
+        try {
+            open = JSON.parse(sessionStorage.getItem(KEY) || '[]');
+        } catch {}
+
+        const save = () => {
+            try {
+                sessionStorage.setItem(KEY, JSON.stringify(groups.filter(group => group.open).map(label)));
+            } catch {}
+        };
+
+        groups.forEach((group) => {
+            group.open = group === current || open.includes(label(group));
+            group.addEventListener('toggle', save);
+        });
+        save();
+    });
+</script>

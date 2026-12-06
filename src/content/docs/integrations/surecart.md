@@ -3,7 +3,6 @@ title: SureCart
 description: Bring SureCart buyers into the CRM and start automations when they buy or lose access.
 sidebar:
   order: 5
-  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -20,7 +19,9 @@ SureCart takes a purchase back. It starts on its own while SureCart is active.
    already in the CRM included.
 3. Choose **Status for new contacts**: **Subscribed**, **Transactional: order emails only**, **Pending: sent a
    double opt-in email** or **Unsubscribed**.
-4. Click **Save changes**.
+4. Click **Save changes** in the bar at the bottom of the screen.
+
+![Settings → Integrations filtered to E-commerce, listing WooCommerce, Easy Digital Downloads, FluentCart, SureCart and Voxel with their status](/images/integrations/integrations-ecommerce.png)
 
 :::caution[A purchase is not consent]
 Choose **Subscribed** only if buying from you means agreeing to marketing email. Contacts already in the CRM keep

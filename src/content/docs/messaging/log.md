@@ -3,9 +3,6 @@ title: SMS log
 description: Every SMS and WhatsApp message sent to or received from a contact, with its status and what it said.
 sidebar:
   order: 2
-  badge:
-    text: Pro
-    variant: note
 ---
 
 :::note[Marker CRM Pro]
@@ -16,7 +13,9 @@ up.
 The SMS log lists every text message sent to a contact, and every reply they sent, one row per message. Use it to check
 whether a text arrived, read what it said, or send it again. Open **Messaging → Activity**.
 
-![The SMS log, with the contact, message, channel, source, status and time of each text](/images/placeholder.svg)
+![The Activity tab before any text has gone out, with the search, Status, Source and Channel filters and the date range](/images/messaging/sms-log.png)
+
+Until a text goes out, the log says **Nothing went out**.
 
 ## Find a message
 

@@ -1,0 +1,63 @@
+<script>
+    const MARGIN = 32;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current: {button: HTMLButtonElement; image: HTMLImageElement; clone: HTMLImageElement; overlay: HTMLElement} | null = null;
+
+    const close = () => {
+        if (!current) return;
+        const {button, image, clone, overlay} = current;
+        current = null;
+
+        const done = () => {
+            overlay.remove();
+            clone.remove();
+            image.style.visibility = '';
+            button.focus({preventScroll: true});
+        };
+
+        overlay.classList.remove('is-open');
+        clone.style.transform = '';
+        if (reduced.matches) done(); else clone.addEventListener('transitionend', done, {once: true});
+    };
+
+    const open = (button: HTMLButtonElement) => {
+        const image = button.querySelector('img');
+        if (!image) return;
+
+        const rect = image.getBoundingClientRect();
+        const scale = Math.min(
+            (innerWidth - MARGIN * 2) / rect.width,
+            (innerHeight - MARGIN * 2) / rect.height,
+            Math.max(1, image.naturalWidth / rect.width),
+        );
+        const dx = innerWidth / 2 - (rect.left + rect.width / 2);
+        const dy = innerHeight / 2 - (rect.top + rect.height / 2);
+
+        const overlay = document.createElement('div');
+        overlay.className = 'lightbox-overlay';
+
+        const clone = image.cloneNode() as HTMLImageElement;
+        clone.removeAttribute('loading');
+        clone.className = 'lightbox-image';
+        Object.assign(clone.style, {top: `${rect.top}px`, left: `${rect.left}px`, width: `${rect.width}px`, height: `${rect.height}px`});
+
+        document.body.append(overlay, clone);
+        image.style.visibility = 'hidden';
+        current = {button, image, clone, overlay};
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            overlay.classList.add('is-open');
+            clone.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+        }));
+    };
+
+    document.addEventListener('click', (event) => {
+        if (current) return close();
+        const button = (event.target as Element).closest<HTMLButtonElement>('.sl-markdown-content .zoomable');
+        if (button) open(button);
+    });
+    document.addEventListener('keydown', event => event.key === 'Escape' && close());
+    addEventListener('scroll', close, {passive: true});
+    addEventListener('resize', close);
+    document.addEventListener('astro:before-swap', close);
+</script>

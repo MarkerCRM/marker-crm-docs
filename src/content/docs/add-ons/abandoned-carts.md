@@ -3,11 +3,10 @@ title: Abandoned carts
 description: Remind shoppers who leave items in their WooCommerce or FluentCart cart, and see which carts you win back.
 sidebar:
   order: 5
-  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
-Abandoned carts comes with Marker CRM Pro. Without Pro, its card on the Add-ons page shows **Upgrade**.
+Abandoned carts comes with Marker CRM Pro. Without Pro, its card on the Add-ons page shows the **Pro** tag and no switch.
 :::
 
 Abandoned carts follows shoppers who give their email at checkout and leave without buying. An automation reminds
@@ -19,9 +18,15 @@ them, and stops the moment they order. It works with **WooCommerce** and **Fluen
 2. Open **Add-ons** and turn on **Abandoned carts**.
 3. Click the gear icon (**Configure**) on its card.
 4. Check that **Keep abandoned carts for WooCommerce** (or FluentCart) is ticked on each store's card.
-5. Click **Save changes**.
-6. Build an automation that starts with the store's **Abandons a cart** trigger. See
+5. Click **Save changes** in the bar at the bottom of the screen.
+6. Set up a reminder. Open **Reports → Abandoned carts**: while no automation reminds shoppers, it says **No reminder
+   is set up for abandoned carts**. Click **Use the ready-made reminder** (with two stores, one button per store), or
+   **Build your own** to start an automation with the store's **Abandons a cart** trigger. See
    [Triggers](/automations/triggers/).
+
+![The notice No reminder is set up for abandoned carts, with Use the ready-made reminder and Build your own pointed out](/images/add-ons/carts-reminder.png)
+
+If no store is keeping carts, the report says **No store is keeping carts** instead, with **Open settings**.
 
 ## How a cart is followed
 
@@ -36,9 +41,9 @@ In a reminder email, the **Restore the cart** link (`##cart_restore_url##`) puts
 opens the checkout with their details filled in. `{{cart.items}}`, `{{cart.items_html}}` and `{{cart.total}}` show
 what was in it.
 
-![The Abandoned carts settings: a card per store, then Timing, Privacy, Leave out and Contacts](/images/placeholder.svg)
-
 ## Settings
+
+![The top of the Abandoned carts settings: the add-on switch, the WooCommerce card with Keep abandoned carts for WooCommerce and A cart is recovered when its order is, then Timing](/images/add-ons/carts-settings.png)
 
 On each store's card:
 
@@ -48,6 +53,8 @@ On each store's card:
 | **A cart is recovered when its order is** | The order statuses that win a cart back. Tick **On hold** if you take bank transfers, cheques or other offline payments. |
 
 Shared by every store:
+
+![The lower Abandoned carts settings: Privacy with Tell shoppers at checkout and its Message, Leave out with Signed-in users with these roles, and Contacts with Status for new contacts and the lists and tags for abandoned and lost carts](/images/add-ons/carts-contacts.png)
 
 | Setting | What it does |
 |---|---|

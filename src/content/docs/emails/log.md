@@ -8,7 +8,7 @@ sidebar:
 The email log lists every email Marker CRM sends, one row per person. Use it to answer "did this person get that
 email?", to see exactly what went out, and to send something again. Open **Emails → Email log**.
 
-![The email log, with the contact, message, source, status and time of each email, and the status and source filters](/images/placeholder.svg)
+![The Email log filtered to campaign emails, with numbered markers on the Status filter, the Source filter and the date range](/images/emails/log-list.png)
 
 ## Find an email
 
@@ -18,9 +18,13 @@ and the **Time**. Turn on **Engagement** in the column picker to see opens and c
 
 To narrow the list:
 
-- **Search name or address…** finds a contact.
-- The status filter shows one status, with a count for each.
-- **Source** shows one kind of sender.
+1. **Status** shows one status, with a count for each.
+2. **Source** shows one kind of sender. Only the sources with emails in the range are offered.
+3. The date range at the top right picks the period.
+
+**Search name or address…** finds a contact.
+
+![The Source filter open, with Any source, Campaign, Automation and System and a count beside each](/images/emails/log-sources.png)
 
 | Source | What sent it |
 |---|---|
@@ -46,9 +50,13 @@ A message that fails for a temporary reason is tried again before it is marked *
 
 ## See what was sent
 
-Click the eye (**See what we sent**) on a row. The email opens as that contact got it, with its merge tags filled, even
-if the campaign has changed since. Beside it you see the status, opens and the links clicked. Queued and scheduled
-emails have nothing to show yet.
+Click the eye (**See what we sent**) on a row. **Email preview** opens the email as that contact got it, with its merge
+tags filled, even if the campaign has changed since. Above it you see the **Status**, what **Sent by** it, and the
+**Engagement** (opens, clicks and when it was first opened). **Preview**, **Plain text** and **HTML** switch the view,
+and the checks under them show the HTML size, images, links and whether a plain-text version was included. Queued and
+scheduled emails have nothing to show yet.
+
+![The Email preview drawer for one campaign email: Delivered, sent by December brewing tips, 3 opens, and the email itself](/images/emails/log-email.png)
 
 ## Send an email again
 

@@ -51,6 +51,66 @@
     border-radius: 0.75rem;
 }
 
+.sl-markdown-content .zoomable {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    line-height: 0;
+    cursor: zoom-in;
+}
+
+.zoomable-icon {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.6rem;
+    background: rgb(23 23 23 / 0.8);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.zoomable-icon svg { width: 1.1rem; height: 1.1rem; }
+
+.zoomable:hover .zoomable-icon, .zoomable:focus-visible .zoomable-icon { opacity: 1; }
+
+.zoomable:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; border-radius: 0.75rem; }
+
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--sl-color-bg);
+    opacity: 0;
+    cursor: zoom-out;
+    transition: opacity 0.3s;
+}
+
+.lightbox-overlay.is-open { opacity: 0.92; }
+
+.lightbox-image {
+    position: fixed;
+    z-index: 1001;
+    margin: 0;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.25);
+    cursor: zoom-out;
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox-overlay, .lightbox-image { transition: none; }
+}
+
 .sl-markdown-content :not(pre) > code {
     padding: 0.1em 0.35em;
     border-radius: 0.3rem;
@@ -96,12 +156,27 @@
     .right-sidebar { border-inline-start: 0; background: transparent; }
 }
 
-.sidebar-content a[aria-current='page'] {
+/* A quiet sidebar: group names in ink, pages in grey, the current page on a neutral pill. */
+.sidebar-content a {
     border-radius: 0.5rem;
-    background: var(--sl-color-accent-low);
-    color: var(--mc-active-text);
+    color: var(--sl-color-gray-2);
+}
+
+.sidebar-content a:hover {
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
     font-weight: 500;
 }
+
+.sidebar-content summary .group-label .large { color: var(--sl-color-white); }
+
+.sidebar-content summary .caret { color: var(--sl-color-gray-4); }
 
 :root {
     --sl-text-h1: 2.25rem;
@@ -159,12 +234,21 @@
     /* On pages with a sidebar the search box sits at its top, as a full-width field. */
     [data-has-sidebar] .header .search {
         position: fixed;
-        top: calc(var(--sl-nav-height) + 0.25rem);
-        left: var(--sl-sidebar-pad-x);
-        width: calc(var(--sl-sidebar-width) - 2 * var(--sl-sidebar-pad-x));
+        top: var(--sl-nav-height);
+        left: 0;
+        z-index: 1;
+        width: var(--sl-sidebar-width);
+        padding: 0 var(--sl-sidebar-pad-x) 0.75rem;
+        background: var(--sl-color-bg-sidebar);
     }
 
-    [data-has-sidebar] .sidebar-content { padding-top: 3.75rem; }
+    /* The menu scrolls below the search, scrollbar included. */
+    [data-has-sidebar] .sidebar-pane {
+        top: calc(var(--sl-nav-height) + 3.25rem);
+        height: calc(100dvh - var(--sl-nav-height) - 3.25rem);
+    }
+
+    [data-has-sidebar] .sidebar-content { padding-top: 0.5rem; padding-bottom: 1rem; }
 
     [data-has-sidebar] .header mc-search { display: block; width: 100%; }
 }
@@ -222,3 +306,6 @@
     vertical-align: 0.1em;
     white-space: nowrap;
 }
+
+/* The header carries the theme switcher on every screen; the mobile menu does not repeat it. */
+.mobile-preferences starlight-theme-select { display: none; }

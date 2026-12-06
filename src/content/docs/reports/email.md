@@ -2,7 +2,6 @@
 title: Email reports
 description: How much email went out in a period, how much was delivered, opened and clicked, the best time to send, and every campaign side by side.
 sidebar:
-  badge: {text: Pro, variant: note}
   order: 2
 ---
 
@@ -14,7 +13,7 @@ free.
 The email report adds up the emails you sent to contacts in a period, and compares them with an earlier one. Open
 **Reports → Email**.
 
-![The email report, with six rate cards, the Email activity chart and the Campaigns table](/images/placeholder.svg)
+![The email report for the last 30 days: the six cards, the Email activity chart with All email chosen, and Best time to send](/images/reports/email-report.png)
 
 ## Choose the period
 
@@ -57,6 +56,8 @@ it says **Not enough opens yet to show a pattern.**
 
 The **Campaigns** table lists the email campaigns sent in the period, with **Sent**, **Delivered**, **Open rate**,
 **Click rate** and **Unsubscribed**.
+
+![The Campaigns table, listing three Northwind campaigns with their sent count and rates](/images/reports/email-campaigns.png)
 
 - Click a column heading to sort by it.
 - Use **Search campaigns…** to find one by name.

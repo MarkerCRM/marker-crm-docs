@@ -9,7 +9,7 @@ Marker CRM is a CRM and email marketing tool that runs inside your WordPress sit
 contacts, your emails and the automations that look after them are stored in your own
 database. Nothing is copied to an outside service unless you connect one.
 
-![The Marker CRM dashboard, with the Getting started panel, contact growth and recent campaigns](/images/placeholder.svg)
+![The Marker CRM dashboard for Northwind Coffee Roasters: contact, campaign, automation and email figures, the Activity chart, and the Needs attention, Store and Sales pipeline panels](/images/getting-started/dashboard.png)
 
 ## Who it is for
 

@@ -2,14 +2,14 @@
 title: Lists
 description: Create the lists contacts subscribe to, show them on the preference page, and give a list its own opt-in email.
 sidebar:
-  order: 4
+  order: 1
 ---
 
 A list is something a contact subscribes to, such as your newsletter or product updates. Unlike a [tag](/contacts/tags/), contacts can leave a list, and the CRM keeps a record that they did. Go to **Contacts → Lists**.
 
-![The Lists screen: each list's name, an On preference page badge, its contact count and its unsubscribed count](/images/placeholder.svg)
+![The Lists screen with the New list button pointed out, and an On preference page badge beside a list's description](/images/contacts/lists-list.png)
 
-Each row shows the **Name**, the **Contacts** in the list now, how many **Unsubscribed** from it, and when it was **Created**. A badge shows **On preference page** or **Own opt-in** when they apply. Choose a name or count to see those contacts.
+Each row shows the **Name** and description, the **Contacts** in the list now, how many **Unsubscribed** from it, and when it was **Created**. A badge shows **On preference page** or **Own opt-in** when they apply. Choose a name or count to see those contacts. **Search lists…** finds a list by name.
 
 ## Create a list
 
@@ -17,7 +17,9 @@ Each row shows the **Name**, the **Contacts** in the list now, how many **Unsubs
 2. Enter a **Name**. The **Slug** fills itself in. It cannot be changed after saving.
 3. Add a **Description** if you like. Contacts see it when they choose which emails to receive.
 4. Turn on **Show on the preference page** if contacts may join or leave the list from the link in your emails.
-5. Choose **Add**.
+5. Choose **Add**, or press **⌘/Ctrl + Enter**.
+
+![The New list form with Name, Slug, Description and the Show on the preference page switch](/images/contacts/list-new.png)
 
 You can also type a new list name wherever you pick lists, such as the contact form or the import options.
 
@@ -43,11 +45,13 @@ When double opt-in is on under **Settings → Opt-in & unsubscribe**, new contac
 4. Under **Once they confirm**, choose **Show a message** or **Send them to a page**.
 5. Choose **Save**.
 
+![Double opt-in for a list, with Its own email and thank-you chosen and the Subject, Preview text, What it says and Once they confirm fields below](/images/contacts/list-optin.png)
+
 Choose **The site's confirmation email** to go back to the shared one.
 
 ## Edit or delete a list
 
-**Edit** changes the name, description and preference page setting. **Delete** removes the list from every contact, with its subscription history. The contacts stay. To delete several lists, tick them and choose **Delete selected**.
+The row menu (**⋮**) has **View contacts**, **Edit**, **Double opt-in** and **Delete**. **Edit** changes the name, description and preference page setting. **Delete** removes the list from every contact, with its subscription history. The contacts stay. To delete several lists, tick them and choose **Delete selected**.
 
 :::caution
 Deleting a list cannot be undone. Its unsubscribe history goes with it.

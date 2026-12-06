@@ -10,7 +10,7 @@ an email, they get the tags and lists you chose, then land on your page. Use the
 sort themselves, for example "Interested in the webinar? Click here" adds a `webinar` tag that an
 [automation](/automations/) can follow up on.
 
-![The Action links list, with each link's name, action URL, target URL, clicks and created date](/images/placeholder.svg)
+![Settings → Action links with Action links selected in the menu and New action link pointed out; two links, Join the coffee club and Interested in wholesale, with their Action URL, Target URL and Clicks](/images/settings/action-links.png)
 
 ## Create an action link
 
@@ -21,6 +21,8 @@ sort themselves, for example "Interested in the webinar? Click here" adds a `web
    **Remove from lists**.
 4. Optionally add **Notes** for your team.
 5. Click **Add**.
+
+![The New action link drawer: Where it goes with Name and Target URL, What it does with Add tags, Remove tags, Add to lists and Remove from lists, and Notes](/images/settings/action-link-new.png)
 
 A link that changes nothing still works as a plain redirect. The list calls it **Redirect only**.
 
@@ -50,7 +52,9 @@ clicks, the tags go on the original recipient.
 ## See results
 
 Click a link's **Name** to see what it does and its **Clicks**, split into **from contacts** and
-**from the public**. Each row's menu has **Edit**, **Copy link** and **Delete**.
+**from the public**. **Edit** at the bottom opens the form. Each row's menu has **Edit**, **Copy link** and **Delete**.
+
+![The Join the coffee club panel: Action URL and Target URL with copy buttons, Lists added (Coffee club members), Clicks 118 from contacts and 11 from the public, then Close and Edit](/images/settings/action-link-detail.png)
 
 ## Good to know
 

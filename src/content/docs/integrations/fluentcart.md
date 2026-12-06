@@ -3,7 +3,6 @@ title: FluentCart
 description: Bring FluentCart customers into the CRM with their orders and subscriptions, ask for consent at checkout, and start automations.
 sidebar:
   order: 4
-  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -18,20 +17,24 @@ automations on their orders and subscriptions. It starts on its own while Fluent
 1. Open **Settings → Integrations** and click **Manage** on **FluentCart**.
 2. Under **Customers**, choose **Default lists**, **Default tags** and **Status for new contacts**: **Subscribed**,
    **Transactional: order emails only**, **Pending: sent a double opt-in email** or **Unsubscribed**.
-3. Under **Checkout**, set up the consent box (below).
-4. Click **Save changes**.
-5. Click **Import now** to bring in past customers. Their past orders start no automations.
+3. Under **Checkout**, choose whether to ask for consent (below).
+4. Under **Customer stages**, set **At risk after**, **Lapsed after** and **Top customers** for the
+   [FluentCart report](/reports/store/#fluentcart).
+5. Click **Save changes** in the bar at the bottom of the screen.
+6. If the page says past customers are not imported yet, click **Import now**. Their past orders start no
+   automations.
 
 Contacts already in the CRM keep their status and their name.
 
-![The FluentCart Manage page: Customers, Checkout and Customer stages](/images/placeholder.svg)
+![Settings → Integrations filtered to E-commerce, listing WooCommerce, Easy Digital Downloads, FluentCart, SureCart and Voxel with their status](/images/integrations/integrations-ecommerce.png)
 
 ## Ask for consent at checkout
 
-Tick **Ask for consent at checkout** and set its **Label**. Leave **Ticked to begin with** off. A customer who
-ticks the box is subscribed when the order is placed, or asked to confirm first when double opt-in is on.
-**Leave it out for customers already subscribed** hides it from people who already agreed. **Fill in checkout for
-people who came from an email** fills in name and email for a visitor who clicked one of your emails.
+Turn on **Ask for consent at checkout** to add a box labelled "Email me news and offers" to the checkout. It starts
+unticked, and customers already subscribed do not see it. A customer who ticks the box is subscribed when the order
+is placed, or asked to confirm first when double opt-in is on. **Fill in checkout for people who came from an
+email** fills in name and email for a visitor who clicked one of your emails. See
+[WooCommerce](/integrations/woocommerce/#ask-for-consent-at-checkout) for how both behave.
 
 ## Lists and tags per product
 
@@ -78,3 +81,4 @@ Merge tags, under **Store**: `{{customer.total_spent}}`, `{{customer.order_count
 - Revenue from people who clicked an email is credited to that email on campaign and automation reports.
 - See the [FluentCart report](/reports/store/#fluentcart) for revenue and customer stages.
 - **Pause syncing** on the **Manage** page stops new orders coming in. What was synced stays.
+- **Add-ons that use it**, on the **Manage** page, turns [Abandoned carts](/add-ons/abandoned-carts/) on or off for FluentCart.

@@ -2,7 +2,7 @@
 title: Companies
 description: Turn on Companies, keep the businesses your contacts work for, and link contacts to them.
 sidebar:
-  order: 7
+  order: 5
 ---
 
 Companies keep the businesses your contacts work for, so you can see everyone at one company together. It is an add-on, off until you turn it on.
@@ -14,7 +14,16 @@ Companies keep the businesses your contacts work for, so you can see everyone at
 
 **Companies** now shows as a tab under **Contacts**. Switching it off hides companies everywhere, but keeps the data for when you switch it on again.
 
-On the **Companies** add-on page you can manage the **Types** and **Industries** your companies can have. Types start as Prospect, Customer, Partner, Vendor and Other.
+## Types and industries
+
+Open **Add-ons** and choose **Companies** to manage the **Types** and **Industries** your companies can have. Types start as Prospect, Customer, Partner, Vendor and Other.
+
+![The Companies add-on page with the on switch, and the Types tab listing each type and how many companies use it](/images/contacts/company-settings.png)
+
+- **New type** (or **New industry**) adds one. **Search types…** finds one.
+- **Used by** shows how many companies have it.
+- Drag a row by its handle, or use **Move up** and **Move down** in its menu, to change the order the pickers show.
+- The row menu (**⋮**) has **Rename** and **Delete**. Companies that had a deleted type or industry are left without one.
 
 ## Add a company
 
@@ -23,19 +32,27 @@ On the **Companies** add-on page you can manage the **Types** and **Industries**
 3. Fill in what you know: **Logo**, **Website**, **Email**, **Phone** and an **Owner** from your WordPress users.
 4. Under **Business details**, set the **Industry**, **Type**, **Employees**, **Annual revenue** and **Description**.
 5. Open **Add address info**, **Add social profiles** or **Add custom fields** if you need them.
-6. Choose **Add**.
+6. Choose **Add**, or press **⌘/Ctrl + Enter**.
+
+![The New company form with Logo, Name, Website, Email, Phone, Owner and the Business details section](/images/contacts/company-new.png)
 
 The domain of the **Website** is stored with the company. It is what links new contacts to the company by their email.
 
-![The Companies screen: type pills above the table, and columns for Company, Owner, Industry, Type, Employees and Contacts](/images/placeholder.svg)
-
 ## Find companies
 
-- **Search name or domain…** finds a company by either.
-- The type pills show only companies of one type.
-- The filter buttons narrow by **Industry** and number of **Employees**.
-- The column picker adds columns such as **Revenue**, **Website**, **Domain**, the address fields and company custom fields.
-- Tick companies to **Set industry**, **Set type**, **Export** <span class="pro-tag">Pro</span> or delete them.
+Go to **Contacts → Companies**. The table shows each company with its **Owner**, **Industry**, **Type**, **Employees** and **Contacts**.
+
+![The Companies screen with numbered markers on the search box, the Type, Industry and More filters buttons, the Columns and Export companies buttons, and Import, beside New company](/images/contacts/companies-list.png)
+
+1. **Search name or domain…** finds a company by either.
+2. **Type** shows only companies of one type.
+3. **Industry** shows companies in the industries you choose.
+4. **More filters** narrows by number of **Employees**.
+5. **Columns** adds columns such as **Revenue**, **Website**, **Domain**, **Added**, the address fields and company custom fields.
+6. **Export companies** <span class="pro-tag">Pro</span> downloads the companies you are looking at.
+7. **Import** brings companies in from a CSV file (see below).
+
+Tick companies to **Set industry**, **Set type**, **Export** <span class="pro-tag">Pro</span> or **Delete selected**.
 
 ## Link contacts to a company
 
@@ -49,11 +66,13 @@ A contact can belong to more than one company. One of them is their **Primary** 
 
 ## A company's record
 
-The header shows the logo, name, **Type**, when it was added and how many **People** work there. The **Company** panel holds its details, address and social links.
+The header shows the logo, name, **Type** (change it in place), website, email, when it was added and how many **People** work there, with **AI summary** (with the [AI Assistant](/add-ons/ai/)), **Edit** and more actions (**⋯**). The **Company** panel at the side holds the **Industry**, **Employees**, **Annual revenue**, **Phone** and **Owner**, then **About**, **Address**, **Social links** and **Custom fields**.
+
+![A company's record: the header with its type and AI summary, the People tab selected among People, Activity, Deals and Files, and the Company panel on the right](/images/contacts/company-record.png)
 
 | Tab | What it shows |
 |---|---|
-| **People** | Its contacts. Add them, tag them, add them to lists, change their status, or **Remove from company**. |
+| **People** | Its contacts, with **Search people** and a column picker. **Add existing** or **New contact** adds one. Tick contacts to add or remove tags and lists, change their status or type, **Remove from company**, or delete them. |
 | **Activity** | Notes, calls and meetings logged against the company. **Add activity** logs a new one. |
 | **Deals** | Its deals, when the Deals add-on is on. |
 | **Files** | Its files, when the Files add-on is on. |

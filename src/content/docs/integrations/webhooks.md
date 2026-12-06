@@ -9,7 +9,7 @@ An incoming webhook is a private URL that another system, such as a landing page
 sends contact details to. Each request creates a contact, or updates the contact with that email address. Open
 **Settings → Incoming webhooks**.
 
-![The Incoming webhooks list, showing each webhook's name, URL and when it last received a request](/images/placeholder.svg)
+![Settings → Incoming webhooks, with Incoming webhooks selected in the settings menu and New webhook pointed out; three webhooks listed by Name, URL and Last request, one marked Not accepting requests](/images/integrations/webhooks-list.png)
 
 ## Create a webhook
 
@@ -20,7 +20,11 @@ sends contact details to. Each request creates a contact, or updates the contact
 5. Under **What to do with them**, choose the **Status for new contacts**, and any **Add tags** and **Add to lists**
    for every contact it sends. With the Companies add-on on, you can also choose a **Company**.
 6. Click **Add**.
-7. Open the webhook again with **Edit** to see its URL and fields.
+7. Click the webhook's name, or **Edit** in its row menu, to see its URL and fields.
+
+![The New webhook drawer: What it does, Name, Accepting requests, and What to do with them with Status for new contacts, Add tags, Add to lists and Company](/images/integrations/webhook-new.png)
+
+The URL and field mapping appear only once the webhook is saved.
 
 A contact already here keeps what they have. A request fills only their empty fields, never moves them out of
 **Unsubscribed**, **Bounced** or **Complained**, and does not change a status they already have. Tags and lists are
@@ -40,7 +44,7 @@ The sender posts a JSON object to the webhook's URL:
 https://example.com/wp-json/markercrm/v2/public/hooks/9f2c…
 ```
 
-Under **Fields you can post**, the **Edit** dialog lists every contact field and custom field with its **Key to
+The **Edit webhook** drawer shows the **URL**, with a copy button, and under **Fields you can post** lists every contact field and custom field with its **Key to
 post**. Click a key to copy it. A key named like one of these is used as it is:
 
 ```json
@@ -51,17 +55,24 @@ post**. Click a key to copy it. A key named like one of these is used as it is:
 }
 ```
 
-Nested objects work: `{"contact": {"email": "…"}}` is read as the key `contact.email`.
+Nested objects work: `{"contact": {"email": "…"}}` is read as the key `contact.email`. A request that uses none
+of these names is still matched where it can be: a key that looks like an email or a name is guessed.
+
+![The Edit webhook drawer for Wholesale enquiry form: What it does, Name, the URL with its copy button, Accepting requests, and the Fields you can post table of contact fields and their keys](/images/integrations/webhook-edit.png)
 
 ## Map a sender's own field names
 
-1. Open the webhook with **Edit** and click **Listen for a test request**.
+1. Open the webhook and, under **If the sender uses its own names**, click **Listen for a test request**. The button
+   reads **Waiting for a request…** while it listens.
 2. Send one test request from the other system within two minutes.
-3. The keys it sent appear under **Last request**. For each contact field, pick the key that holds it. Fields you
-   do not map show **Not sent**.
-4. Map at least the email field, then click **Save**.
+3. The keys it sent appear under **Last request**. For each contact field, and each custom field, pick the key that
+   holds it. Fields you do not map show **Not sent**.
+4. Map at least **Email**, then click **Save**.
 
-**Listen again** captures a new test request.
+![The mapping under If the sender uses its own names: Last request with the keys form_id and fields, Listen again, and Email, First name and Last name mapped to fields.work_email, fields.first_name and fields.last_name](/images/integrations/webhook-mapping.png)
+
+**Listen again** captures a new test request. A webhook that has already received something shows its last
+request straight away.
 
 ## What the sender gets back
 
@@ -78,6 +89,9 @@ Anyone with the URL can create contacts in your CRM. Treat it like a password, a
 visitors can read.
 
 - **Issue a new URL**, in the row's menu, replaces a leaked URL. The old one stops at once, so update the sender.
+
+  ![A webhook's row menu open with Edit, Copy URL, Issue a new URL (pointed out) and Delete](/images/integrations/webhooks-row-menu.png)
+
 - Turning off **Accepting requests** pauses a webhook. The list shows it as **Not accepting requests**.
 - The row's menu also has **Edit**, **Copy URL** and **Delete**.
 

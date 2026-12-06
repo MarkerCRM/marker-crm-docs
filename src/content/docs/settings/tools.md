@@ -2,13 +2,13 @@
 title: Tools
 description: Check that background work is running, retry failed jobs, copy the system report, repair the database and read the system log.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 Tools is where you check that the CRM is healthy: whether background work runs, what failed, what
 your server looks like, and what the CRM logged. Open it from **Settings → Tools**.
 
-![The Tools screen, with four status cards above the Background jobs, Diagnostics and System log tabs](/images/placeholder.svg)
+![Settings → Tools: the Scheduled tasks, Sending queue, Delivery and Server cards above the Background jobs tab, which shows Scheduled work is running, the cron command with its copy button, Scheduled work with Run now pointed out, and Queues](/images/settings/tools.png)
 
 ## Read the status cards
 
@@ -53,18 +53,24 @@ first, then click **Retry** on a job or **Retry all**.
 
 On the **Diagnostics** tab:
 
+![The Diagnostics tab: the System box with plugin, database, WordPress and PHP versions, memory, time, timezone, WP-Cron and Private files, with the copy button at its corner, then Database health marked Healthy with Re-check](/images/settings/tools-diagnostics.png)
+
 - **System** lists your server and site details. Click the copy button (**Copy system report**)
   and paste the result into a support request.
 - **Database health** checks the CRM's tables and indexes. It says **Healthy**, or how many are
   **Missing**. Click **Repair** to recreate what is missing. Your records are kept. **Re-check**
   reads them again.
+- **Private files** says whether the folder holding imports, exports and uploaded files is shut off from the web.
+  When your server would serve them to anyone, it gives the line to add to your server's configuration.
 
 ## Use the system log
 
 1. On the **System log** tab, turn on **Recording**, at the right of the toolbar.
-2. Click **Save changes** in the bar at the top.
-3. Repeat the problem, then read the log. Filter by **All**, **Error**, **Warning** or **Info**,
-   or use **Search the log…**.
+2. Click **Save changes** in the bar at the bottom of the screen.
+3. Repeat the problem, then read the log. Use **Level** to show only errors, warnings or info, or
+   **Search the log…**.
+
+![The System log tab: Search the log…, the Level filter and the Recording switch, above Nothing logged yet](/images/settings/tools-log.png)
 
 **Clear** deletes every entry. While **Recording** is off, nothing is added and the log says so.
 

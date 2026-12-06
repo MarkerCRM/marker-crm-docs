@@ -30,24 +30,39 @@ On a multisite network, each site gets its own CRM with its own tables and conta
 
 ## Use the setup guide
 
-The first time you open Marker CRM, a setup guide fills the screen. It takes about five minutes:
+The first time you open Marker CRM, a setup guide fills the screen. The steps are listed on the left, and
+**Skip setup** at the top right closes it. It takes about five minutes.
+
+![The setup guide's Welcome step, with the steps listed on the left and Skip setup marked at the top right](/images/getting-started/setup-welcome.png)
 
 1. **Welcome**: what Marker CRM does. Choose **Get started**.
 2. **Move in**: shown only when FluentCRM or Jetpack CRM is on your site with contacts. Choose what comes
    across and **Move and continue**. It runs in the background while you finish, and any business details and
    sender it brings fill the next steps. **Not now** passes it by; [Import](/contacts/import/#move-from-fluentcrm)
    does the same later.
-3. **Business**: business name, email address, postal address and logo, which go in your email footer.
-4. **Sending**: the **From name** and **From email** people see (they start as your business details), where
-   replies go, and the mailer plugin WordPress sends through, with **Install** when there is none. To send a test
-   email, use your mailer plugin's own settings.
-5. **Preferences**: date format, time format, currency and where its symbol goes, and **Add new WordPress users
-   as contacts**. Your time zone comes from WordPress.
+3. **Business**: **Logo**, **Business name**, **Email address**, **Street address**, **City**, **Postcode** and
+   **Country**. They go in your email footer. Name and email address are required.
 
-**Finish** offers **Import your contacts**, **Send your first campaign** and **Welcome new contacts**, or
-**Go to dashboard**. **Skip setup** closes the guide. Either way it does not open by itself again; the
-dashboard's **Getting started** panel has **Open the setup guide** for later. The guide sets the same settings as
-the sections below, so use either.
+   ![The Business step filled in for Northwind Coffee Roasters, with the logo, name, email and Portland address](/images/getting-started/setup-business.png)
+
+4. **Sending**: the **From name** and **From email** people see (they start as your business details),
+   **Replies go to**, and the mailer plugin WordPress sends through, with **Install** when there is none. To send
+   a test email, use your mailer plugin's own settings.
+
+   ![The Sending step with the from name and email, Replies go to, and the mailer card showing SendGrail connected](/images/getting-started/setup-sending.png)
+
+5. **Preferences**: **Date format**, **Time format**, **Currency** and **Symbol position**, and **Add new
+   WordPress users as contacts**. Your time zone comes from WordPress and is shown here. Choose **Finish**.
+
+   ![The Preferences step with date and time format, currency, symbol position, the time zone note and the new-users switch](/images/getting-started/setup-preferences.png)
+
+Each step saves when you choose **Continue**, and **Back** returns to the one before. The last screen offers
+**Import your contacts**, **Send your first campaign** and **Welcome new contacts**, or **Go to dashboard**.
+
+![The You're all set screen with the three next steps and Go to dashboard](/images/getting-started/setup-finish.png)
+
+Finished or skipped, the guide does not open by itself again. The dashboard's **Getting started** panel has
+**Open the setup guide** for later. The guide sets the same settings as the sections below, so use either.
 
 ## Add your business details
 
@@ -69,12 +84,19 @@ More: [Email settings](/settings/email/).
 ## Connect a mailer
 
 1. Go to **Settings → SMTP settings**.
-2. If the **Mailer** card says **Recommended**, choose **Install**, then set up that plugin
-   with your sending service.
-3. When the card says **Connected**, choose **Configure** to check the plugin's own settings.
-4. Set **Emails per second** to the rate your sending service allows.
+2. Read the **Mailer** card:
+   - **Recommended**: no mailer plugin is installed. Choose **Install**, then set up that plugin with your
+     sending service.
+   - **Sends with PHP mail()**: a mailer plugin is installed but not connected to a provider. Connect one in its
+     settings.
+   - **Connected**: email goes out through that plugin. **Configure** opens its settings.
+3. Set **Emails per second** to the rate your sending service allows. Leave **Emails per hour** at 0 unless your
+   host limits outgoing mail.
 
-![The SMTP settings screen, with the Mailer card showing a connected plugin and the sending speed fields](/images/placeholder.svg)
+![SMTP settings with the Mailer card showing SendGrail connected, the Emails per second and Emails per hour fields, and Bounce handling below](/images/getting-started/smtp-settings.png)
+
+**Bounce handling** on the same screen tells Marker CRM when an address bounces or reports spam. See
+[Email settings](/settings/email/#smtp).
 
 ## Run the background jobs every minute
 
@@ -83,6 +105,9 @@ someone visits your site, so on a quiet site email goes out late. A server cron 
 
 1. Go to **Settings → Tools** and open the **Background jobs** tab.
 2. Choose the copy button beside the command.
+
+   ![The Background jobs tab with the status, the cron command and its copy button, and the scheduled work](/images/help/background-jobs.png)
+
 3. In your hosting panel, add a cron job, set it to run **every minute**, and paste the
    command you copied. The panel asks for the timing in its own fields, so paste the command
    alone.
@@ -97,8 +122,10 @@ See [Background jobs and cron](/help/background-jobs/).
 
 1. Go to **Emails → Campaigns** and choose **New campaign**.
 2. Write a line of text, then choose **Test email** at the top right.
-3. Enter your own address under **Send to** and choose **Send**.
+3. **Send to** starts as your own address. Change it if you like and choose **Send**.
 4. Check your inbox and the spam folder.
+
+A test shows the email as it would go out. It is not counted in the campaign's report.
 
 If nothing arrives, see [Emails not sending](/help/emails-not-sending/).
 

@@ -19,15 +19,15 @@ is a free add-on. It uses an AI provider you connect: the AI built into WordPres
      of these on an older WordPress, or to give Marker CRM its own key.
 4. Choose a **Model**, or leave **Default (let WordPress choose)**.
 5. Click **Test connection**. It tries what is on the page before you save.
-6. Click **Save changes**.
+6. Click **Save changes** in the bar at the bottom of the screen.
 
-![The AI Assistant settings: the switch, the Connection card with Provider and Model, and Test connection](/images/placeholder.svg)
+![The AI Assistant settings, numbered: 1 the AI Assistant switch, 2 Provider set to Anthropic Claude, 3 Test connection; then API key, Model, and the Instructions card with Brand voice and Summary notes](/images/add-ons/ai-settings.png)
 
 | Setting | What it does |
 |---|---|
 | **AI Assistant** (switch) | Turns it on or off everywhere at once. |
 | **API key** | For a provider other than WordPress AI. Kept encrypted, and never shown again once saved. |
-| **Brand voice** | How your emails should sound: tone, words to use or avoid, how you sign off. Sent with every writing request. |
+| **Brand voice** (under **Instructions**) | How your emails should sound: tone, words to use or avoid, how you sign off. Sent with every writing request. |
 | **Summary notes** | What matters to your business when a record is summarised, such as renewal dates. |
 
 Until the provider is ready, nothing of the AI Assistant shows anywhere else, and the settings page says why.
@@ -40,6 +40,8 @@ Until the provider is ready, nothing of the AI Assistant shows anywhere else, an
 3. Choose **Rewrite**, **Shorten**, **Expand**, **Fix spelling and grammar**, **Change tone**, **Translate** or
    **Tell it what to do**. The tone at the top of the menu is remembered for next time.
 4. Read the result, then click **Replace**, **Insert below**, **Try again** or **Discard**.
+
+![A paragraph selected in the email editor with the AI writing button pointed out and its menu open: the tone (Friendly), then Rewrite, Shorten, Expand, Fix spelling and grammar, Change tone, Translate and Tell it what to do](/images/add-ons/ai-improve.png)
 
 In the classic editor, the **✦ AI** button in the toolbar has the same actions.
 
@@ -59,10 +61,17 @@ Click **✨** beside **Subject** in a campaign, an automation email or an email 
 suggests five subject lines and three preview texts. Click one to use it. Write some of the email first: the ideas
 come from what it says.
 
+![A campaign's Audience step with the subject line ideas button pointed out at the end of the Subject row](/images/add-ons/ai-subject.png)
+
 ## Summarise a record
 
-Click **AI summary** at the top of a contact, company or deal. You get a short briefing from what the record holds,
-ending with a suggested next step. **Write again** writes a fresh one, and the copy button copies it as plain text.
+1. Click **AI summary** at the top of a contact, company or deal.
+2. Click **Write a summary**. You get a short briefing from what the record holds, ending with a suggested next step.
+
+**Write again** writes a fresh one, and the copy button copies it as plain text. A summary already written opens
+straight away.
+
+![Noah Smith's record with AI summary pointed out and its panel open, offering Write a summary](/images/add-ons/ai-summary.png)
 
 :::caution[What leaves your site]
 The text you write with the AI, and a record's details for a summary, go to the provider you chose, under its terms.

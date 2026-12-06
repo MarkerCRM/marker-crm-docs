@@ -9,25 +9,45 @@ An automation moves one contact at a time through steps you draw. Something happ
 
 Each automation has one [trigger](/automations/triggers/), a flow of [steps](/automations/steps/), and settings for re-entry and leaving early. You draw it in [the builder](/automations/builder/).
 
-![The Automations list, with each automation's trigger under its name, its status, and how many contacts are in progress](/images/placeholder.svg)
+## The Automations list
+
+Open **Automations** in the sidebar. Each row shows the automation's name with its trigger underneath, its **Status**, how many contacts are **In progress**, how many **Completed** (with their share of everyone who entered), and the **Last entry**.
+
+![The Automations list with New automation outlined, and numbered markers on the on/off switch, a row menu and the Activity tab](/images/automations/automations-list.png)
+
+1. The switch beside the status turns a live automation off (**Paused**) or back on. A draft has no switch: it goes live through its review.
+2. The row menu (**⋮**) has **Edit**, **View report** (not for drafts), **Duplicate**, **Activate** or **Pause**, and **Delete**.
+3. **Activity** lists every contact's run across all automations. See [Activity](/automations/activity/).
+
+Above the table:
+
+- **Search automations…** finds them by name.
+- **Status** shows only **Draft**, **Active** or **Paused** automations.
+- **Tags** and **Lists** find the automations that use a tag or list anywhere in them.
+- **Columns** adds **Entered**, **Opened**, **Clicked** and **Updated**, or hides the others.
+
+Click a row to open it. A draft opens in the builder; anything else opens its [report](/automations/reports/). Tick several rows to **Change status** (to **Active** or **Paused**) or **Delete selected**.
 
 ## Start an automation
 
 1. Go to **Automations** and click **New automation**.
 2. Under **How do you want to start?**, click **Start from scratch**, or pick a card under **Or start from a recipe**.
 3. From scratch: choose a trigger in **What starts this automation?** Use the rail on the left or **Search triggers…** to find one.
-4. The builder opens on a new draft. Click the title at the top to rename it.
+4. The builder opens on a new draft. Click the pencil beside the title to rename it.
 
-A recipe arrives with its steps and emails written. Anything only you can decide, like which list or tag, is left empty and shows in the builder's checklist as something to fix.
+![The New automation screen: Start from scratch at the top and recipe cards grouped under Onboarding, Nurture and Engagement](/images/automations/automation-start.png)
+
+A recipe arrives with its steps and emails written. Anything only you can decide, like which list or tag, is left empty and shows in the builder's checklist as something to fix. Each card says which trigger it uses and how many steps it has.
 
 | Recipe | What it does |
 |---|---|
 | **Welcome series** | Three emails over a week for everyone who joins a list. |
 | **Thanks for confirming** | A welcome the moment someone confirms their subscription. |
 | **New member onboarding** | Tags new WordPress users and welcomes them to their account. |
-| **Follow up on a tag** | Two emails a few days apart when a contact gets a tag. |
+| **Follow up on a tag** <span class="pro-tag">Pro</span> | Two emails a few days apart when a contact gets a tag. |
 | **Follow up on a click** <span class="pro-tag">Pro</span> | Tags contacts who click a link in an email, and follows up a day later. Needs click tracking on. |
-| **Birthday greeting** | An email on each contact's birthday. |
+| **Birthday greeting** <span class="pro-tag">Pro</span> | An email on each contact's birthday. |
+| **Abandoned cart reminder** <span class="pro-tag">Pro</span> | Three emails over three days to shoppers who left a cart, one recipe per store. Shown while the [Abandoned carts](/add-ons/abandoned-carts/) add-on is on. |
 
 A recipe only shows when everything it uses is available on your site.
 
@@ -40,18 +60,6 @@ A recipe only shows when everything it uses is available on your site.
 | **Paused** | Nobody starts it. Anyone inside waits where they are. |
 
 Turning an automation on always goes through a review first. See [Go live and edit safely](/automations/going-live/).
-
-## Manage the list
-
-**Automations** lists every automation with its trigger under its name.
-
-- Filter by **All**, **Draft**, **Active** or **Paused**, or search by name.
-- **Tags** and **Lists** find the automations that use a tag or list anywhere in them.
-- Click a row to open it. A draft opens in the builder; anything else opens its [report](/automations/reports/).
-- Each row's menu has **Edit**, **View report**, **Duplicate**, **Activate** or **Pause**, and **Delete**.
-- Tick several rows to activate, pause or delete them together.
-
-To see every contact's run across all automations, open the **Activity** tab. See [Activity](/automations/activity/).
 
 ## If someone triggers it again
 
@@ -67,12 +75,12 @@ Open **Settings** in the builder header and choose **If someone triggers it agai
 The setting also applies when another automation starts this one, or when you add contacts by hand.
 
 :::tip[Yearly emails need re-entry]
-A birthday automation fires every year, but with **Skip them** each contact only gets the first one. Choose **Let them go through it again once they finish**.
+A birthday automation fires every year, but with **Skip them** each contact only gets the first one. The checklist warns **Runs once per contact, not every year.** Choose **Let them go through it again once they finish**.
 :::
 
 ## Good to know
 
 - Deleting an automation removes its flow and history. Anyone part-way through stops where they are. This cannot be undone.
 - **Duplicate** makes a draft copy named "… (copy)" and opens it in the builder.
-- **Activate** from the list runs the same checks as the builder. If something is unfinished, the message names it.
+- **Activate** from the list runs the same checks as the builder. If something is unfinished, the automation stays off and the message names what to finish.
 - An automation that uses a trigger or step from a deactivated plugin cannot be turned on until that plugin is back.

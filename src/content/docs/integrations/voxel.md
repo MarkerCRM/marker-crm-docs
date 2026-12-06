@@ -3,7 +3,6 @@ title: Voxel
 description: Start an automation when a contact places an order in Voxel.
 sidebar:
   order: 8
-  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -11,7 +10,9 @@ The Voxel integration comes with Marker CRM Pro. Without Pro, its row shows **In
 :::
 
 The Voxel integration starts an automation when a customer places an order in Voxel. It turns on by itself while
-Voxel is your theme. There is nothing to set up.
+Voxel is your theme. There is nothing to set up, so its row on **Settings → Integrations** has no **Manage** button.
+
+![Settings → Integrations filtered to E-commerce, listing WooCommerce, Easy Digital Downloads, FluentCart, SureCart and Voxel with their status](/images/integrations/integrations-ecommerce.png)
 
 ## Start an automation on a Voxel order
 

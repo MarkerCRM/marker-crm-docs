@@ -8,9 +8,9 @@ sidebar:
 The General screen sets how dates and amounts read across the CRM, and how WordPress user
 accounts and contacts stay linked. Open it from **Settings → General settings**.
 
-![The General settings screen, with Dates and times, Currency, WordPress users and Tags by role](/images/placeholder.svg)
-
 ## Choose how dates read
+
+![The Dates and times card with Date format, Time format and In lists, show, then the Currency card with Currency, Symbol position, the separators, Number of decimals and the warning that changing the currency relabels recorded amounts](/images/settings/general-dates-currency.png)
 
 | Setting | What it does |
 |---|---|
@@ -40,6 +40,8 @@ warns you before you save.
 
 ## Link WordPress users and contacts
 
+![The WordPress users card: Create a contact when somebody registers turned on, with Add to lists (Newsletter) and Add tags (Customer), then Keep names and email in step and Delete the contact when the user is deleted](/images/settings/general-users.png)
+
 Changes go one way: WordPress changes the contact, but editing a contact never changes the user
 account. All switches are off by default.
 
@@ -58,11 +60,13 @@ subscribe, and tags are only labels.
 Give a WordPress role its own tags. They are added when somebody registers and again when their
 role changes: the old role's tags come off and the new role's go on. Tags you added by hand stay.
 
-1. Choose a role from **Add a role**.
+1. Click **Add a role** and choose the role.
 2. In its row, pick tags under **Choose tags**.
-3. Click **Save changes** in the bar at the top.
+3. Click **Save changes** in the bar at the bottom of the screen.
 
-To stop tagging a role, click the **×** (**Remove this role**) on its row.
+![The Tags by role card: the Subscriber role given the Customer tag, its bin button, and Add a role below](/images/settings/general-role-tags.png)
+
+To stop tagging a role, click the bin (**Remove this role**) on its row.
 
 ## Good to know
 
@@ -70,4 +74,4 @@ To stop tagging a role, click the **×** (**Remove this role**) on its row.
   when somebody registers**.
 - Store amounts, such as WooCommerce orders, always show in the store's own currency and format.
 - Tag a role such as `customer`, then start an [automation](/automations/) when that tag is added.
-- **Discard** in the top bar undoes unsaved changes.
+- **Discard** in the bar at the bottom undoes unsaved changes.
