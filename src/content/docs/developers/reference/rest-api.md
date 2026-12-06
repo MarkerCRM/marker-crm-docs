@@ -759,6 +759,9 @@ Every route here needs `manage_settings`.
 | `GET` | `tools/report` | System report |
 | `POST` | `tools/repair` | Repair the database tables |
 | `GET` · `DELETE` | `tools/logs` | Read, clear the system log |
+| `POST` | `license/activate` <span class="pro-tag">Pro</span> | Activate Marker CRM Pro with `key`. Answers the license: `status`, `active`, `masked_key`, `message`, `expires_at`, `is_lifetime`, `activations`, `activation_limit`, `validated_at`. A refused key answers `422` with the server's reason under `errors.key` |
+| `POST` | `license/check` <span class="pro-tag">Pro</span> | Ask the license server now; answers the license |
+| `POST` | `license/deactivate` <span class="pro-tag">Pro</span> | Remove the key from this site, telling the server when it can; answers the license |
 
 ## Adding routes
 

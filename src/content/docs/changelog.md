@@ -17,4 +17,4 @@ The first release of Marker CRM.
 - **Add-ons:** Companies, Deals, Tasks, Files, the frontend portal and the AI Assistant.
 - **Settings:** double opt-in, the preference page, action links, users and permissions, privacy and data, and tools for background jobs and diagnostics.
 
-With Marker CRM Pro: segments, export, sequences, recurring campaigns and A/B subject tests, more triggers and steps, reports, store, form, LMS and membership integrations, abandoned carts, and SMS & WhatsApp.
+With Marker CRM Pro: segments, export, sequences, recurring campaigns and A/B subject tests, more triggers and steps, reports, store, form, LMS and membership integrations, abandoned carts, SMS & WhatsApp, and a License screen that brings Pro updates to the Plugins screen.

@@ -24,7 +24,7 @@ it is the mailer and the cron job.
 4. Open **Marker CRM** in the admin menu.
 
 To add Marker CRM Pro, install and activate its `.zip` the same way. Pro needs Marker CRM to
-be active first.
+be active first. Then activate your license key under [Settings → License](/settings/license/) to get updates.
 
 On a multisite network, each site gets its own CRM with its own tables and contacts.
 
