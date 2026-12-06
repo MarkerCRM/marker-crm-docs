@@ -55,6 +55,18 @@ numbers and underscores, prefixed with your plugin's slug.
 | `options` | | `[['value' => …, 'label' => …], …]` for `select` and `multiselect` |
 | `operators` | | A subset of the type's operators, when not all of them make sense |
 | `source` | Required | Where the value is read from: `['type' => 'callback', 'resolve' => callable]`, or a key in contact meta or user meta — see [below](#values-in-meta) |
+| `capability` | | A Marker CRM permission, unprefixed as `CurrentUser::can()` takes it, such as `view_deals`. See [Who may filter by it](#who-may-filter-by-it) |
+| `wp_capability` | | A WordPress capability, as `current_user_can()` takes it, such as `list_users` |
+
+### Who may filter by it
+
+A field naming records a user may not otherwise see carries `capability`, `wp_capability` or
+both. Marker CRM's own do: company fields need `view_companies`, deal fields `view_deals`,
+automation and sequence fields `view_automations`, and **WordPress role** `list_users`. In a
+request from a signed-in user, the contacts filter and a segment preview drop a rule on a field
+they lack the right for, and saving a segment that holds one is refused with a 422: *This
+segment uses a field you do not have permission to filter by.* Rules that run with nobody
+signed in, such as a campaign's audience or an automation's conditions, are not affected.
 
 ### Operators
 

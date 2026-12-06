@@ -63,5 +63,8 @@ Click a link's **Name** to see what it does and its **Clicks**, split into **fro
 - The link's address never changes when you edit it, so you can change its target or tags at any
   time.
 - If you delete a link, emails already sent with it send readers to your home page and tag nobody.
+- One IP address can follow action links up to 300 times a minute. Past that, the visitor gets an empty page with the
+  status `429` and can try again a minute later. A developer can change the number with the
+  [`marker_crm/public_route_rate`](/developers/reference/hooks/) filter.
 - Managing action links needs the **Settings** permission. Inserting them into emails needs
   permission to edit campaigns or automations. See [Users and permissions](/settings/permissions/).

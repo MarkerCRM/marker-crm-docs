@@ -20,7 +20,7 @@ Go to **Contacts → Segments**. Each segment shows how many **Contacts** match 
 1. Choose **New segment**.
 2. Name it in the title at the top: choose the pencil and type. It starts as *Untitled segment*, and it cannot be saved until it has a name.
 3. Add rules with **Add condition** (see below).
-4. In the **Matching contacts** panel, choose **Preview** to see how many match and the first few of them. Choose **Refresh** after you change a rule. **View all in Contacts** opens the full list once the segment is saved.
+4. In the **Matching contacts** panel, choose **Preview** to see how many match and the first few of them. The names show only with the **View** permission for **Contacts**; without it you see the count. Choose **Refresh** after you change a rule. **View all in Contacts** opens the full list once the segment is saved.
 5. Choose **Save segment**, or press **⌘/Ctrl + Enter**. **Cancel** leaves without saving.
 
 ![The segment builder for Wholesale leads: (1) the All / Any switch, (2) a group matching Any of two rules, (3) Add condition and Add group, (4) Refresh in the Matching contacts panel showing 117 contacts, (5) Save segment](/images/contacts/segment-builder.png)
@@ -59,6 +59,8 @@ To mix them, choose **Add group**. A group has its own **Match All / Any** switc
 - **Company:** name, domain, industry, type, country and custom fields, when [Companies](/contacts/companies/) is on.
 - **Deals**, and store fields such as orders and products bought, when those add-ons or integrations are on.
 
+Some fields need a permission of their own: company fields need **Companies → View**, deal fields **Deals → View**, automation and sequence fields **Automations → View**, and **WordPress role** the WordPress right to list users. Without it, **Preview** leaves that rule out, and **Save segment** is refused with **This segment uses a field you do not have permission to filter by.**
+
 ## Save a filter from the contacts table
 
 On **Contacts**, turn on **Advanced filter**, add your rules and choose **Apply** to see who matches. To keep them, choose **Save as segment** and give it a name.
@@ -77,6 +79,8 @@ A segment is worked out when it is used. A campaign sent to it reaches whoever m
 The row menu (**⋮**) has **View contacts**, **Edit**, **Duplicate** and **Delete**. **Edit** reopens the builder. **Duplicate** makes a copy to change without touching the original. **Delete** removes the segment, after you confirm. The contacts it matched stay.
 
 ## If something goes wrong
+
+- **"Created needs a date like 2026-01-31."** (with the field's name): a date rule holds something that is not a real date. Pick the date again and save.
 
 - **A warning instead of a count:** the rules can no longer be answered, usually because a field they use was deleted or switched off. Edit the segment and replace that rule.
 - **The count is blank after Pro was turned off:** a rule uses a Pro field. Nothing is deleted. The segment works again when Pro is active.

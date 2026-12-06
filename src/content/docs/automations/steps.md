@@ -51,8 +51,8 @@ Times are in your site's timezone. A contact whose date is missing or past does 
 | **Start another automation** <span class="pro-tag">Pro</span> | Puts the contact into another automation at its first step. |
 | **Take them out of other automations** <span class="pro-tag">Pro</span> | Ends the contact's runs in the chosen automations. |
 | **End the automation** <span class="pro-tag">Pro</span> | Takes the contact out here. They count as **Completed**. |
-| **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta** <span class="pro-tag">Pro</span> | Act only on the WordPress account linked to the contact, never on one that just shares their email, and never touch an administrator. Adding them needs the WordPress right to manage users. |
-| **Send a webhook** <span class="pro-tag">Pro</span> | Sends the contact's details to an address you choose. Adding it needs the **Export** permission for **Contacts**. |
+| **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta** <span class="pro-tag">Pro</span> | Act only on the WordPress account linked to the contact, never on one that just shares their email, and never touch an administrator. |
+| **Send a webhook** <span class="pro-tag">Pro</span> | Sends the contact's details to an address you choose. Header values are blank to anyone who could not add this step. |
 
 ## Deals, stores, memberships and courses
 
@@ -67,6 +67,25 @@ Times are in your site's timezone. A contact whose date is missing or past does 
 | Course plugins | **Enrol in a course**, **Remove from a course** (a group or space in FluentCommunity) |
 
 A coupon or discount code step gives each contact their own code. Paste the tag shown in **Use in emails** into a later email.
+
+## Who can add a step
+
+Adding a step needs the same permission as doing the same thing by hand. The steps not listed here need only **Automations → Edit**.
+
+| Steps | Also needs |
+|---|---|
+| Tag, list, **Change contact email status**, **Update contact fields**, **Add a note or activity** | **Contacts → Edit** |
+| **Add to a company** / **Remove from a company** | **Companies → Edit** |
+| **Create a task** / **Complete tasks** | **Tasks → Edit** |
+| Every deal step | **Deals → Edit** |
+| **Send a campaign's email**; **Send an email** to **Other people** or with **Use a different sender for this email**; an SMS or WhatsApp message to **Send to a custom number** | **Campaigns & templates → Send** |
+| **Send a webhook** | **Contacts → Export** |
+| The WordPress user steps | The WordPress right to create users or change roles |
+| WooCommerce steps | The WordPress right to edit orders, or coupons for **Create a coupon** |
+| FluentCart steps | A WordPress administrator |
+| Membership and course steps | The right that plugin asks for to manage its members or students |
+
+If an automation already holds a step you could not add, you can open it and see its report, but saving, publishing, discarding a draft, duplicating, adding contacts and activating are refused with **This automation has steps that need permissions you do not have:** followed by the steps' names. It keeps running as it is.
 
 ## Goals
 

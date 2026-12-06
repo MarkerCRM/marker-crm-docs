@@ -60,8 +60,12 @@ On the **Diagnostics** tab:
 - **Database health** checks the CRM's tables and indexes. It says **Healthy**, or how many are
   **Missing**. Click **Repair** to recreate what is missing. Your records are kept. **Re-check**
   reads them again.
-- **Private files** says whether the folder holding imports, exports and uploaded files is shut off from the web.
-  When your server would serve them to anyone, it gives the line to add to your server's configuration.
+- **Private files** says whether the folders holding imports, exports and uploaded files are shut off from the web.
+  Marker CRM saves a test file in each and tries to open it from outside. **Closed** means it could not. **Open**
+  means anyone with a file's address can download it, and **Not checked** means the site could not reach its own
+  uploads folder; both give the nginx line to add to your server's configuration. The answer is kept for a day, an
+  hour when it could not be checked; **Check again** under [Files settings](/add-ons/files/#files-settings) asks
+  again.
 
 ## Use the system log
 

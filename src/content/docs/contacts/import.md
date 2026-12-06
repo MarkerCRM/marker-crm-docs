@@ -7,7 +7,7 @@ sidebar:
 
 Import brings contacts in from a CSV file, from your own site (WordPress users, WooCommerce, FluentCRM, Jetpack CRM) or from another service (Mailchimp, Kit, MailerLite, ActiveCampaign). It runs in the background.
 
-**WordPress users** and **WooCommerce** are listed only for people WordPress lets see the site's users, such as administrators.
+**WordPress users** and **WooCommerce** are listed only for people WordPress lets see the site's users, such as administrators. **FluentCRM** and **Jetpack CRM** are listed only for WordPress administrators, because a move also brings settings, webhooks and action links across.
 
 ## Import a CSV file
 
@@ -50,7 +50,7 @@ A source shows **Not installed** when its plugin is not active on your site.
 
 ### Move from FluentCRM
 
-With FluentCRM active, **FluentCRM** under **From this site** brings across:
+With FluentCRM active, a WordPress administrator sees **FluentCRM** under **From this site**. It brings across:
 
 | On Configure | What comes across |
 |---|---|
@@ -89,6 +89,7 @@ When it finishes, you see how many contacts were **Created**, **Updated**, **Ski
 
 ## Good to know
 
+- An import, its progress and its failed rows belong to the person who started it. Only they and WordPress administrators can follow, stop or download from it.
 - With **Skip them**, contacts already here do not get the tags, lists or companies you chose either.
 - Commas, semicolons, tabs and pipes all work as separators. A file not saved as UTF-8 is converted for you.
 - Only CSV is accepted. Save a spreadsheet as `.csv` first.
@@ -100,3 +101,4 @@ When it finishes, you see how many contacts were **Created**, **Updated**, **Ski
 
 - **The import does not move:** imports run on the background queue. Under **Settings → Tools → Background jobs**, copy the cron command and run it every minute in your hosting panel.
 - **Import is missing:** you need the import permission.
+- **FluentCRM or Jetpack CRM is not listed:** moving in needs a WordPress administrator.

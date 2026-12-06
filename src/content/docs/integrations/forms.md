@@ -29,9 +29,10 @@ no one.
 4. Turn on **Add submitters to the CRM**.
 5. Under **Fields**, choose where each form field goes. The email field is required; the rest are up to you.
 6. Choose the **Status for new contacts** and, if the form has one, the consent box under **Only if they tick**.
+   Turn on **Fill in existing contacts** if you want details added to contacts already in the CRM.
 7. Click **Save**.
 
-![The form drawer for Contact Form Demo: Add submitters to the CRM, the Fields mapping with Email, First Name and Last Name matched and Other fields (8) folded, Status for new contacts, Only if they tick, Update existing contacts and the Use in emails tags](/images/integrations/form-connection.png)
+![The form drawer for Contact Form Demo: Add submitters to the CRM, the Fields mapping with Email, First Name and Last Name matched and Other fields (8) folded, Status for new contacts, Only if they tick, Fill in existing contacts and the Use in emails tags](/images/integrations/form-connection.png)
 
 The row then shows **Connected**, and its menu says **Edit mapping**. Fields are guessed from their labels the
 first time, so check them before you save. Mapped fields come first; the rest wait under **Other fields**, and a
@@ -42,13 +43,14 @@ name.
 
 | Setting | What it does |
 |---|---|
-| **Status for new contacts** | **Subscribed**, **Pending: sent a double opt-in email first**, or **Transactional: replies and form emails only**. |
-| **Only if they tick** | The box that means consent. Someone who leaves it unticked becomes transactional. **No box needed** applies the status to everyone. |
-| **Update existing contacts** | Off, a contact already in the CRM keeps their details and only gets the consent. |
+| **Status for new contacts** | **Subscribed**, **Pending: sent a double opt-in email first**, or **Transactional: replies and form emails only**. **Subscribed** follows [Settings → Opt-in](/settings/opt-in/): with double opt-in on, the contact is **Pending** and gets the confirmation email first. |
+| **Only if they tick** | The box that means consent. Someone new who leaves it unticked becomes transactional. **No box needed** applies the status to everyone. |
+| **Fill in existing contacts** | Anyone can type an address, so a contact already in the CRM only gets the details they lack: empty fields are filled, nothing is overwritten. Off, they only get the consent. |
 
 :::caution[Existing contacts only move up]
-A form never moves a subscriber down, and never changes someone who bounced, complained or marked an email as spam.
-An unsubscribed contact comes back only by ticking the consent box.
+A form moves an existing contact up only from **Transactional** or no status. It never changes someone who is
+subscribed, pending, unsubscribed, bounced, complained or marked an email as spam. Someone who unsubscribed rejoins
+from the link in any email, not by ticking the box.
 :::
 
 When someone gives consent, the form's name and their IP address are saved with it.

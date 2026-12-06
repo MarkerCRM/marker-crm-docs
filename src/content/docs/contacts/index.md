@@ -29,6 +29,8 @@ The bar above the table finds and shapes what you see:
 
 Filters are kept in the page address, so you can bookmark a filtered view. **Clear filters** shows everyone again.
 
+Some filters need a permission of their own, and are ignored without it: **Company** and company conditions need **Companies → View**, deal conditions **Deals → View**, automation and sequence conditions **Automations → View**, a saved segment **Tags, lists & segments → View**, and **WordPress role** the WordPress right to list users.
+
 ## Change many contacts at once
 
 Tick the contacts you want, or the box in the header for the whole page. The bulk bar opens at the bottom of the screen.

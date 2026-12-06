@@ -43,6 +43,8 @@ set under [Contacts → Lists](/contacts/lists/).
 
 **Contacts who never confirm** deletes pending sign-ups after **7**, **14**, **30** or **90**
 days. The default is **Keep them**. An address nobody confirms is often a typo or fake.
+Only sign-ups that were never confirmed are deleted. Someone who had consented before and is asked to confirm again,
+such as by ticking a form's box, is never deleted by the clean-up.
 
 ## Choose what Unsubscribe does
 
@@ -81,3 +83,6 @@ Under **Pages people see**, click **Customize pages**. The editor lists six page
 - A pending contact with no other subscription left is deleted whole by the clean-up, which
   runs daily.
 - Unsubscribing marks the contact **Unsubscribed** for email. Campaigns skip them from then on.
+- The confirmation link, and the unsubscribe and preference pages opened without a valid email link, take at most 300
+  requests a minute from one IP address. Past that, the visitor gets an empty page with the status `429` and can try
+  again a minute later.

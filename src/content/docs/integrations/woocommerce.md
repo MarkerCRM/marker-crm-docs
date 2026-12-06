@@ -15,7 +15,8 @@ Pro. It starts on its own while WooCommerce is active.
   email included, beside a summary of what they have spent. Orders also show on the contact's timeline.
 - **New accounts become contacts** when **Create a contact when somebody registers** is on under
   [General settings](/settings/general/).
-- **Billing addresses** a customer saves in their account are copied to their contact.
+- **Billing addresses** a customer saves in their account fill the address fields their contact has empty. An
+  address already on the contact is never replaced, and a contact linked to another WordPress account is left alone.
 - **The Product block** puts one product in an email, with its picture, price and a button.
 - **Import** has a **WooCommerce** source for customers who paid. See [Import](/contacts/import/).
 
@@ -23,7 +24,7 @@ Pro. It starts on its own while WooCommerce is active.
 
 1. Open **Settings → Integrations** and click **Manage** on **WooCommerce**.
 2. Under **Customers**, choose **Default lists**, **Default tags** and **Status for new contacts**: **Subscribed**,
-   **Transactional: order emails only**, **Pending: sent a double opt-in email** or **Unsubscribed**.
+   **Transactional: order emails only** (the default), **Pending: sent a double opt-in email** or **Unsubscribed**.
 3. Turn on **Include guest checkouts** to bring in customers without an account, matched by billing email.
 4. Under **Checkout**, choose whether to ask for consent (below).
 5. Click **Save changes** in the bar at the bottom of the screen.
@@ -47,12 +48,16 @@ Further down the page:
 
 | Setting | What it does |
 |---|---|
-| **Ask for consent at checkout** | Adds a box to the classic and block checkout, labelled "Email me news and offers". A customer who ticks it is subscribed, or asked to confirm by email first unless new contacts start subscribed. The box starts unticked, and customers already subscribed do not see it. |
+| **Ask for consent at checkout** | Adds a box to the classic and block checkout, labelled "Email me news and offers". A customer who ticks it is subscribed, or, with double opt-in on in [Settings → Opt-in](/settings/opt-in/), asked to confirm by email first. The box starts unticked, and customers already subscribed do not see it. |
 | **Fill in checkout for people who came from an email** | Fills in name and email for a visitor who is not signed in and clicked a link in one of your emails. Anyone the email was forwarded to would see them too. |
 
 :::caution[A purchase is not consent]
 A customer who leaves the box unticked is not subscribed. In much of the world the box must start unticked.
 :::
+
+Ticking the box only ever moves a contact up from **Transactional** or no status. Someone who unsubscribed, bounced or
+complained stays that way, gets no confirmation email and is not added to the checkout's lists or tags. A name
+already on the contact is kept.
 
 ## Triggers and steps
 
@@ -80,7 +85,8 @@ the link `##order_url##`. The **Products** block shows the newest, best-selling,
 ## Good to know
 
 - Each product has a **Marker CRM** tab with **Add tags** and **Remove tags** for when it is bought, refunded, or
-  its subscription fails, is cancelled or expires.
+  its subscription fails, is cancelled or expires. The tab shows only to people with the **Edit** permission for
+  **Tags, lists & segments**, so a shop manager without it cannot see or change these rules.
 - Revenue from people who clicked an email is credited to that email, on campaign and automation reports and the
   dashboard.
 - See the [WooCommerce report](/reports/store/#woocommerce) for revenue and customer stages.

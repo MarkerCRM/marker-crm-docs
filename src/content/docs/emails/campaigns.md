@@ -66,7 +66,7 @@ The line under the settings says in words what will happen, with the number of p
 
 ## Review and send
 
-Click **Test email** first, type an address in **Send to** and click **Send**. A test shows what is on screen now; it is not counted in the report and its links are not tracked.
+Click **Test email** first, type an address in **Send to** and click **Send**. A test shows what is on screen now; it is not counted in the report and its links are not tracked. A test goes to your own address, or to a teammate's if you have the **Send** permission; see [Preview and test](/emails/editor/#preview-and-test).
 
 Then click **Review & send**. The panel says how many **will receive this**, when, from whom and how many are left out, then lists the checks. A red dot on the button means something blocks sending.
 
@@ -81,7 +81,7 @@ Each item has a button that takes you to the field. When nothing red is left, dr
 
 Emails go out in batches, at the pace set in [Email settings](/settings/email/). The row menu (**⋮**) in the list has **Edit**, **View report**, **Pause**, **Resume**, **Cancel sending**, **Unschedule**, **Stop repeating**, **Duplicate** and **Delete**, depending on the campaign's status. What has gone cannot be recalled.
 
-Once a campaign starts, its name opens the report. The tiles at the top (**Sent**, **Opened**, **Clicked**, **Unsubscribed**, **Failed**) open the matching recipients.
+Once a campaign starts, its name opens the report. The tiles at the top (**Sent**, **Opened**, **Clicked**, **Unsubscribed**, **Failed**) open the matching recipients. The **Recipients** tab, and opening recipients from a tile, need the **View** permission for **Contacts**; without it you see the numbers only.
 
 ![A sent campaign's report: the tiles, the Overview, Recipients, Links & UTM and Email tabs, and What was sent](/images/emails/campaign-report.png)
 

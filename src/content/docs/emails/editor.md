@@ -98,10 +98,17 @@ To put several blocks under one rule, use a **Conditional section** block.
 ## Preview and test
 
 Click **Preview** (the eye) to see the email as it will be sent. In a campaign, merge tags are filled with the first
-contact in the audience; with nobody in the audience yet, they show their fallbacks.
+contact in the audience. With nobody in the audience yet, or without the **View** permission for **Contacts**, they
+show their fallbacks.
 
 Click **Test email**, type an address in **Send to** and click **Send** to check it in a real inbox. The test is what
 is on screen now; it is not counted against the campaign, and its links are left alone so you can follow them.
+
+**Send to** starts as your own address. A test goes only to you, or, if you have the **Send** permission for
+**Campaigns & templates**, to a teammate with access to Marker CRM. Any other address is refused with **A test goes
+to your own email address, or to a teammate’s if you may send campaigns.** You can send ten tests a minute, counted
+across campaigns, automations and one-to-one emails; after that you see **That is a lot of tests in a minute. Wait a
+moment and try again.**
 
 ![The Send a test email drawer with the Send to address filled in](/images/emails/editor-test.png)
 

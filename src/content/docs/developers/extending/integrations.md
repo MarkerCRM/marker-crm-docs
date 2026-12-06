@@ -116,6 +116,35 @@ When the other plugin really records an opt-in, pass `subscribed` with where it 
 Leave `status` out for a contact who already exists, and they keep the one they have: an
 update never re-subscribes someone who left, nor unsubscribes someone who joined.
 
+### Data someone typed
+
+When the details come from someone who proved nothing about the address (a public form, a guest
+checkout, an incoming request, an account sign-up), write with `ContactService::offer($data,
+$consent)` instead. It takes the same keys and still ends in `createOrUpdate()`, but a contact
+who already exists only gains what it lacks:
+
+- Empty fields and custom fields are filled; nothing set is overwritten.
+- Lists and tags are added, never removed, and a company is added without becoming primary.
+- A channel the contact holds under another address is left alone, so an email or phone is never
+  moved.
+- Pass `$consent = true` when the visitor asked to subscribe. `subscribed` then follows the site's
+  opt-in setting (pending under double opt-in), and an existing contact rises only from
+  transactional or no status. With `false`, their status never changes, except that an
+  `unsubscribed` you pass is written.
+- Nobody who unsubscribed, bounced or complained is ever moved out of it.
+
+A new contact is written as given, so the consent rules above still decide its status.
+
+```php
+$ticked = !empty($entry['consent']);
+
+ContactService::offer([
+    'first_name'    => $entry['first_name'],
+    'subscriptions' => [['channel' => 'email', 'address' => $entry['email'], 'status' => $ticked ? 'subscribed' : 'transactional', 'consent_source' => 'Acme form']],
+    'tags'          => [$tagId],
+], $ticked);
+```
+
 ### Identity
 
 Find the contact before you write, so you update the right one:
@@ -212,6 +241,10 @@ add_filter('marker_crm/import_sources', function (array $sources) {
     return $sources;
 });
 ```
+
+Add `'capability' => 'list_users'` (or any WordPress capability) when the source reads data a
+CRM importer might not otherwise see; the source is then listed only to people who hold it.
+WordPress users and WooCommerce use `list_users`, FluentCRM and Jetpack CRM `manage_options`.
 
 The class extends `MarkerCRM\App\Services\Import\ImportSource`:
 

@@ -64,6 +64,8 @@ A contact can belong to more than one company. One of them is their **Primary** 
 - **By email domain:** a new contact whose email domain matches a company's domain is linked to it.
 - **On import:** map a CSV column to **Company**. A company with that name is used, or created.
 
+Linking or unlinking a contact needs the **Edit** permission for **Contacts** and the **View** permission for **Companies**. A company's **People** tab needs **View** for both. Without **Companies → View**, a company you pick when adding or editing a contact is not linked, and company filters on **Contacts** are ignored.
+
 ## A company's record
 
 The header shows the logo, name, **Type** (change it in place), website, email, when it was added and how many **People** work there, with **AI summary** (with the [AI Assistant](/add-ons/ai/)), **Edit** and more actions (**⋯**). The **Company** panel at the side holds the **Industry**, **Employees**, **Annual revenue**, **Phone** and **Owner**, then **About**, **Address**, **Social links** and **Custom fields**.

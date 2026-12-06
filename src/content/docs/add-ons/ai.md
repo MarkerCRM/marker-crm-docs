@@ -228,6 +228,9 @@ revoking it does not sign out your other clients.
 - Merge tags such as `{{contact.first_name}}` and links such as `##unsubscribe_url##` are checked. If a result
   loses one or adds an unknown one, you are told before you use it.
 - A summary is kept with the record, visible to anyone who can see the record, and deleted with it.
+- A company or deal summary names the people on it only when written by someone with the **View** permission for
+  **Contacts**. Such a summary is not shown to a reader without that permission; they see **Write a summary** and get
+  one written from what they may see.
 - With Marker CRM Pro, a contact's summary includes what they bought from each store.
 - The AI can be wrong. Read what it writes before you send it or act on it.
 

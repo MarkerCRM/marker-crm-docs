@@ -163,7 +163,6 @@ curl -u "$AUTH" "https://example.com/wp-json/markercrm/v2/contacts?search=ada&ta
     "data": [
         {
             "id": 42,
-            "hash": "0b6c2f2e-3a4b-4e8e-9c2d-1f5a7d9e0c11",
             "prefix": "",
             "first_name": "Ada",
             "last_name": "Lovelace",
@@ -211,10 +210,14 @@ curl -u "$AUTH" "https://example.com/wp-json/markercrm/v2/contacts?search=ada&ta
 ```
 
 Dates are formatted for display in the site's time zone. `companies` is `null` while the companies module is off.
+A contact's `hash`, the key its action links carry, is never in a response.
 Each term type gets a key of its own (`tags`, `lists`, and any an add-on registers), holding term ids.
 
 Filters: `search`, `status`, `channel`, `contact_type[]`, `tags[]`, `lists[]`, `owner_id`, `company_id[]`,
-`not_company_id[]`; with Pro, `segment` (an id) and `conditions` (a rule tree, as JSON). `orderby` is one of
+`not_company_id[]`; with Pro, `segment` (an id) and `conditions` (a rule tree, as JSON). `company_id[]` and
+`not_company_id[]` are ignored without `view_companies`, `segment` without `view_segments`, and a rule in
+`conditions` on a field the user may not filter by is dropped (see
+[Segment fields](/developers/extending/segment-fields/#who-may-filter-by-it)). `orderby` is one of
 `id`, `first_name`, `last_name`, `status`, `created_at`.
 
 ### Create a contact
@@ -244,7 +247,7 @@ It answers `201` with the contact, shaped as above without `engagement`, and `"m
 | `user_id` | int | The linked WordPress user. Ignored unless the caller may `edit_users` |
 | `tags`, `lists` | int[] | Term ids. The contact ends up on exactly these |
 | `custom` | object | Custom field values, by field key |
-| `company_id` | int | The primary company, while the companies module is on. `0` unlinks every company |
+| `company_id` | int | The primary company, while the companies module is on. `0` unlinks every company. Ignored without `view_companies` |
 | `created_at` | string | When they joined, for a record brought from elsewhere. Only a past date is kept |
 
 An email status is one of `subscribed`, `pending`, `unsubscribed`, `transactional`, `bounced`, `complained`,
@@ -279,7 +282,7 @@ curl -u "$AUTH" -X POST https://example.com/wp-json/markercrm/v2/contacts/bulk \
 
 `action` is one of `add_tags`, `remove_tags`, `add_lists`, `remove_lists` (`value`: term ids), `status` (an email
 status), `contact_type`, `company_id` (`0` unlinks), `remove_company` (a company id), or `custom_field`
-(`value`: `{key, value}`). Up to 500 `ids` are used, a full page of the largest size. Two requests tagging the same contacts at once can
+(`value`: `{key, value}`). `company_id` and `remove_company` also need `view_companies`. Up to 500 `ids` are used, a full page of the largest size. Two requests tagging the same contacts at once can
 answer `409`; send it again.
 
 ### Fire an incoming webhook
@@ -365,8 +368,8 @@ Paths are relative to `/wp-json/markercrm/v2/`. `{id}` is a numeric id. A route 
 | `POST` | `contacts/{id}/automations` | Put the contact into an automation | `edit_automations`, `view_contacts` |
 | `GET` | `contacts/{id}/direct-email` | Whether a one-off email can be sent: `{blocked}` | `view_contacts`, `send_campaigns` |
 | `POST` | `contacts/{id}/direct-email` | Send a one-off email: `subject`, `preheader`, `content`, optionally `object_type` + `object_id` it is sent from | `view_contacts`, `send_campaigns` |
-| `POST` | `contacts/{id}/direct-email/test` | Send it as a test to `to` | `view_contacts`, `send_campaigns` |
-| `POST` · `PUT` · `DELETE` | `contacts/{id}/companies` | Link a `company_id` (`primary` to make it primary), make one primary, unlink. Companies module on | `edit_contacts` |
+| `POST` | `contacts/{id}/direct-email/test` | Send it as a test to `to`; see [Test emails](#test-emails) | `view_contacts`, `send_campaigns` |
+| `POST` · `PUT` · `DELETE` | `contacts/{id}/companies` | Link a `company_id` (`primary` to make it primary), make one primary, unlink. Companies module on | `edit_contacts`, `view_companies` |
 | `GET` | `users` | WordPress users a record can be assigned to | `view_contacts` |
 
 ### Tags and lists
@@ -388,9 +391,9 @@ Paths are relative to `/wp-json/markercrm/v2/`. `{id}` is a numeric id. A route 
 | Method | Path | Does | Capability |
 |---|---|---|---|
 | `GET` <span class="pro-tag">Pro</span> | `segments` | List segments | `view_segments` |
-| `POST` <span class="pro-tag">Pro</span> | `segments` | Create a segment | `edit_segments` |
+| `POST` <span class="pro-tag">Pro</span> | `segments` | Create a segment. `422` when a rule uses a field the user may not filter by, or a date rule holds no real `Y-m-d` date | `edit_segments` |
 | `GET` · `PUT` · `DELETE` <span class="pro-tag">Pro</span> | `segments/{id}` | Read, update, delete | `view_` · `edit_` · `delete_segments` |
-| `POST` <span class="pro-tag">Pro</span> | `segments/preview` | Count and sample the contacts a `conditions` tree matches | `view_segments` |
+| `POST` <span class="pro-tag">Pro</span> | `segments/preview` | Count (`meta.total`) and sample the contacts a `conditions` tree matches. Rules on fields the user may not filter by are dropped; the sample is empty without `view_contacts` | `view_segments` |
 | `GET` <span class="pro-tag">Pro</span> | `segments/counts` | Contact counts for up to 100 segment `ids` | `view_segments` |
 | `GET` | `rule-fields` | Every rule field, for building conditions | `view_segments` or `edit_automations` |
 
@@ -421,7 +424,7 @@ Only while the companies module is on; otherwise `404`.
 | `POST` | `companies` | Create a company | `edit_companies` |
 | `POST` | `companies/bulk` | A bulk action on up to 500 `ids` | `edit_companies`, or `delete_companies` to delete |
 | `GET` · `PUT` · `DELETE` | `companies/{id}` | Read, update, delete | `view_` · `edit_` · `delete_companies` |
-| `GET` | `companies/{id}/contacts` | The company's contacts | `view_contacts` |
+| `GET` | `companies/{id}/contacts` | The company's contacts | `view_contacts`, `view_companies` |
 | `GET` | `company-terms/{type}` | A company option list (industries, types); `used=1` adds counts for `manage_settings` | `view_companies` or `manage_settings` |
 | `POST` | `company-terms/{type}` | Add an option | `manage_settings` |
 | `POST` | `company-terms/{type}/order` | Reorder | `manage_settings` |
@@ -449,7 +452,7 @@ Only while the Deals add-on is on; otherwise `404`. A deal in a pipeline whose t
 | `POST` | `deals/{id}/win` · `lose` · `reopen` | Close as won or lost; reopen into `stage_id` | `edit_deals` |
 | `POST` | `deals/{id}/claim` | Take an open deal nobody owns | `edit_deals` |
 | `GET` | `deals/{id}/changes` | The deal's history, by cursor | `view_deals` |
-| `GET` | `deals/{id}/sends` | Emails sent about the deal, by cursor | `view_deals`, `view_campaigns` |
+| `GET` | `deals/{id}/sends` | Emails sent about the deal, by cursor | `view_deals`, `view_campaigns`, `view_contacts` |
 | `GET` | `deals/{id}/contacts` | The people on the deal | `view_deals` |
 | `POST` | `deals/{id}/contacts` | Add `contact_id`, with `role_term_id` and `is_primary` | `edit_deals`, `view_contacts` |
 | `PUT` · `DELETE` | `deals/{id}/contacts/{contactId}` | Change a person's role or make them primary; take them off | `edit_deals` |
@@ -493,8 +496,8 @@ object_id, title, path}` for each one it is about, the title and path empty for 
 
 ### Files
 
-Only while the Files add-on is on. A file is on up to one contact, one company and one deal, or on none (anyone with
-CRM access may see that one; whoever added it, or someone with `manage_settings`, may change it). It is reached
+Only while the Files add-on is on. A file is on up to one contact, one company and one deal, or on none (only whoever added it, or someone with
+`manage_settings`, may see or change that one). It is reached
 through any of its records: `view_`, `edit_` or `delete_` on that record's kind (`contacts`, `companies`, `deals`),
 and a deal's pipeline team. A file's response has `id`, `name`, `mime`, `size`, `inline` (whether it can open in
 place), `note_id` (the activity it came with), `share_url`, `share_expires_at` (a date for display, empty unless it
@@ -506,13 +509,14 @@ path}` for each one this user may see) and `added_by`. `records` and `added_by` 
 |---|---|---|---|
 | `GET` | `files` | Every file on a record this user may see: `search`, `type` (`images`, `documents`, `spreadsheets`, `presentations`, `archives`, `audio`, `video`), `kind` (`contact`, `company`, `deal`), `orderby` (`created_at`, `name`, `size`), `order`, `page`, `per_page` | Any CRM access; rows only on kinds the user may view |
 | `GET` | `files?object_type=…&object_id=…` | One record's files, with the same filters. With `standalone=1` (leaves out those on an activity) or `before` + `before_id`, it pages by cursor instead (`limit`, `meta.more`), as the timeline reads it | `view_` on the record |
-| `POST` | `files` | Upload, as `multipart/form-data`: `file`, `links` (`[{object_type, object_id}]`, one of each kind, or none; or `object_type` + `object_id` for one), and `note_id` for an activity on one of them. `422` with the reason when there is no file, its type or size is not allowed, or the activity is not on the record; `500` when storage fails | `edit_` on each record; CRM access for a file on none |
+| `POST` | `files` | Upload, as `multipart/form-data`: `file`, `links` (`[{object_type, object_id}]`, one of each kind, or none; or `object_type` + `object_id` for one), and `note_id` for an activity on one of them. `422` with the reason when there is no file, its type or size is not allowed, or the activity is not on the record; `500` when storage fails | `edit_` on each record; for a file on none, `edit_` on at least one kind of record |
 | `GET` | `files/{id}/download` | The file, as a download; `inline=1` opens images, PDFs, text, audio and video in place. A file in S3 or R2 answers with a redirect to a link valid for five minutes | `view_` on the record |
 | `GET` | `files/{id}/text` | The first 100 KB of the file, as text: `{text, more}` | `view_` on the record |
 | `POST` · `DELETE` | `files/{id}/share` | Turn the share link on, or set a new expiry, with `days` (`0` never expires, `1`, `7`, `30`; anything else is `0`), or turn it off | `edit_` on one of its records |
 | `PUT` | `files/{id}` | Rename with `name` (it keeps its extension; `422` when empty), or change its records with `links`, which replace them; a record the user cannot see stays. With both, only `links` is applied | `edit_` on one of its records, and on each one added |
 | `DELETE` | `files/{id}` | Delete it, from every record and from storage | `delete_` on one of its records |
 | `POST` | `files/delete` | Bulk, `ids` (the first 100 are used). Only those the user may delete go; the message says how many | `delete_` on one of each file's records |
+| `GET` | `files/exposure` | Whether files in the uploads folder can be fetched from outside: `{state, message, rule}`, where `state` is `open`, `closed` or `unknown` and `rule` is the nginx line that closes them. Cached for a day (an hour when `unknown`); `fresh=1` checks again | `manage_settings` |
 
 A share link is the public address `/?marker_crm=file&h={hash}`: anyone may open it until it expires or is turned
 off, rate limited like the site's other public links.
@@ -573,7 +577,7 @@ value.
 
 | Method | Path | Does | Capability |
 |---|---|---|---|
-| `GET` | `imports/sources` | Where an import can come from: CSV, and plugins that are installed | `import_{type}` |
+| `GET` | `imports/sources` | Where an import can come from: CSV, and plugins that are installed. WordPress users and WooCommerce are listed only with `list_users`, FluentCRM and Jetpack CRM only with `manage_options` | `import_{type}` |
 | `GET` | `imports/sources/{slug}/form` | What a plugin source asks for | `import_{type}` |
 | `POST` | `imports/sources/{slug}/connect` | Connect to the source with what it asked for | `import_{type}` |
 | `GET` | `imports/fields` | The fields a column can map to | `import_{type}` |
@@ -591,6 +595,8 @@ value.
 | `GET` <span class="pro-tag">Pro</span> | `exports/{id}/download` | Download the file | `export_{type}` |
 | `POST` <span class="pro-tag">Pro</span> | `exports/{id}/cancel` | Cancel | `export_{type}` |
 
+An import's own routes (`imports/{id}…`) answer only the user who opened it, or a user with `manage_options`.
+
 ### Automations
 
 | Method | Path | Does | Capability |
@@ -599,7 +605,7 @@ value.
 | `GET` | `automations/counts` | Counts by status | `view_automations` |
 | `POST` | `automations` | Create an automation | `edit_automations` |
 | `POST` | `automations/bulk` | Activate, pause or delete up to 500, by `ids` | `edit_automations`, or `delete_automations` to delete |
-| `GET` | `automations/options/{source}` | Search an [option source](/developers/automations/fields/#option-sources) | `edit_automations` |
+| `GET` | `automations/options/{source}` | Search an [option source](/developers/automations/fields/#option-sources). `404` when the source declares a `capability` the user lacks | `edit_automations` |
 | `GET` | `automations/activity` | Runs across every automation: `automation_id`, `status[]`, `search`, paged | `view_automations`, `view_contacts` |
 | `POST` | `automations/activity/cancel` | Take up to 500 active runs out, by `ids` | `edit_automations` |
 | `POST` | `automations/activity/delete` | Delete up to 500 runs and their history, by `ids` | `delete_automations` |
@@ -610,7 +616,7 @@ value.
 | `PUT` · `DELETE` | `automations/{id}/draft` | Save or discard a live automation's draft | `edit_automations` |
 | `POST` | `automations/{id}/publish` | Publish the draft | `edit_automations` |
 | `POST` | `automations/{id}/duplicate` | Copy it | `edit_automations` |
-| `POST` | `automations/{id}/test-email` | Send an email step as a test | `edit_automations` |
+| `POST` | `automations/{id}/test-email` | Send an email step as a test; see [Test emails](#test-emails) | `edit_automations` |
 | `POST` | `automations/{id}/test-run` | Walk the flow for one `contact_id` as a preview, with unsaved `triggers`, `settings` and `steps` | `edit_automations`, `view_contacts` |
 | `POST` <span class="pro-tag">Pro</span> | `automations/{id}/test-webhook` | Send a webhook step as a test | `edit_automations` |
 | `GET` | `automations/{id}/report` | Report numbers | `view_automations` |
@@ -621,6 +627,13 @@ value.
 | `GET` | `automations/{id}/subscribers/{run}` | One run's history | `view_automations`, `view_contacts` |
 | `POST` | `automations/{id}/subscribers/cancel` | Take active runs out | `edit_automations` |
 | `POST` | `automations/{id}/subscribers/remove` | Delete finished runs and their history | `delete_automations` |
+
+Saving an automation, or its draft, is refused with `422` when the steps hold one whose
+[`capability`](/developers/automations/actions/#capabilities) the user lacks. While the automation already holds
+such a step, `PUT`, `duplicate`, the draft routes, `publish` and adding contacts answer `403`, and `status` refuses
+to turn it on with `422`. The message reads *This automation has steps that need permissions you do not have:*
+followed by the steps' names. Steps' `secret` fields, such as a webhook's header values, come back blank to such a
+user.
 
 ### Campaigns
 
@@ -633,15 +646,24 @@ value.
 | `POST` | `campaigns/bulk-delete` | Delete many | `delete_campaigns` |
 | `GET` · `PUT` · `DELETE` | `campaigns/{id}` | Read, save, delete. One that has started sending cannot be saved | `view_` · `edit_` · `delete_campaigns` |
 | `POST` | `campaigns/{id}/duplicate` | Copy it | `edit_campaigns` |
-| `GET` | `campaigns/{id}/recipients` · `campaigns/{id}/sends` | Who it reaches; what was sent | `view_campaigns` |
-| `GET` | `campaigns/{id}/report` · `campaigns/{id}/preview` | Report; rendered preview | `view_campaigns` |
-| `POST` | `campaigns/{id}/test` | Send a test email | `edit_campaigns` |
+| `GET` | `campaigns/{id}/recipients` | Who it reaches | `view_campaigns` |
+| `GET` | `campaigns/{id}/sends` | What was sent, to whom | `view_campaigns`, `view_contacts` |
+| `GET` | `campaigns/{id}/report` · `campaigns/{id}/preview` | Report; rendered preview. The preview fills merge tags from the first contact in the audience only for a user with `view_contacts`; otherwise from their fallbacks | `view_campaigns` |
+| `POST` | `campaigns/{id}/test` | Send a test email; see [Test emails](#test-emails) | `edit_campaigns` |
 | `POST` | `campaigns/{id}/send` | Send now or schedule | `send_campaigns` |
 | `POST` | `campaigns/{id}/unschedule` · `pause` · `resume` · `cancel` | Change a send in progress | `send_campaigns` |
 | `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/resend` | Send again to a group of recipients | `send_campaigns` |
 | `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/tag` | Tag or list a group of recipients | `view_campaigns`, `edit_contacts` |
 | `POST` · `DELETE` <span class="pro-tag">Pro</span> | `campaigns/{id}/repeat` | Make it recurring; stop repeating | `send_campaigns` |
 | `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/ab/send-winner` | Send an A/B test's winner | `send_campaigns` |
+
+### Test emails
+
+`campaigns/{id}/test`, `automations/{id}/test-email` and `contacts/{id}/direct-email/test` send only to the
+user's own address, or, for a user with `send_campaigns`, to another WordPress user with CRM access. Any other
+address answers `403`: *A test goes to your own email address, or to a teammate’s if you may send campaigns.*
+A user gets ten tests a minute across the three routes, then `429`. A test of an abandoned-cart email shows a
+made-up cart, never a shopper's.
 
 ### Emails, templates and patterns
 
@@ -667,6 +689,11 @@ value.
 | `POST` | `email-patterns/bulk` | `action: delete` on up to 500 `ids` | deleter |
 | `GET` · `PUT` · `DELETE` | `email-patterns/{id}` | Read, save, delete | writer · writer · deleter |
 
+Saving or deleting a pattern, alone or in bulk, also needs the rights to change every email it is in, nested
+patterns followed: `edit_campaigns` for an unsent campaign, `send_campaigns` for a scheduled, sending, paused or
+recurring one, `edit_automations` for an automation step. Otherwise `403`: *This pattern is in an email you may not
+change.*
+
 `{key}` is a saved template's id, or a built-in template's key.
 
 ### Send log
@@ -674,21 +701,21 @@ value.
 | Method | Path | Does | Capability |
 |---|---|---|---|
 | `GET` | `sends` | Every email sent, from any source, with `meta.counts` by state and `meta.sources`. Past page one, send the `total` you were given and both counts come back `null`, as paging does not change them | `view_logs` |
-| `DELETE` | `sends` | Delete `ids` that have gone out | `delete_logs`, or `delete_automations` / `delete_campaigns` by what sent them |
-| `POST` | `sends/resend` · `sends/{id}/resend` | Send again | `edit_automations` or `send_campaigns`, by what sent them |
-| `GET` | `sends/{id}/preview` | The email as sent | `view_logs`, or `view_automations` / `view_campaigns` by what sent it |
+| `DELETE` | `sends` | Delete `ids` that have gone out | `delete_logs`, or by what sent them: `delete_automations` (automation emails) / `delete_campaigns` (campaigns) |
+| `POST` | `sends/resend` · `sends/{id}/resend` | Send again | By what sent them: `edit_automations` (automation emails, reminders, notices); `send_campaigns` (campaigns); `view_contacts` + `send_campaigns` (one-to-one emails); `view_logs` + `send_campaigns` (opt-in, system and inbound) |
+| `GET` | `sends/{id}/preview` | The email as sent | `view_logs`, or by what sent it: `view_automations` + `view_contacts`; `view_campaigns` + `view_contacts` for anything else |
 
 ### Reports
 
 | Method | Path | Does | Capability |
 |---|---|---|---|
-| `GET` | `reports/dashboard` | The dashboard | `manage_dashboard` |
+| `GET` | `reports/dashboard` | The dashboard. `automations` (and the stalled-automation alert) is empty without `view_automations`, `campaigns` without `view_campaigns` | `manage_dashboard` |
 | `GET` | `reports/activity` | The dashboard's recent activity | `manage_dashboard` |
 | `GET` <span class="pro-tag">Pro</span> | `reports/contacts` | Contact growth and cohorts | `view_reports` |
 | `POST` <span class="pro-tag">Pro</span> | `reports/contacts/cohorts/{cohort}/segment` | Save a cohort as a segment | `edit_segments` |
 | `GET` <span class="pro-tag">Pro</span> | `reports/email` | Email performance | `view_reports` |
 | `GET` <span class="pro-tag">Pro</span> | `reports/email/campaigns` | Campaigns within the report's period | `view_reports` |
-| `GET` <span class="pro-tag">Pro</span> | `carts` | Abandoned carts: `status`, `search`, paged | `view_reports` |
+| `GET` <span class="pro-tag">Pro</span> | `carts` | Abandoned carts: `status`, `search`, paged. Without `view_contacts`, `email`, `name` and `avatar` are `''`, `contact_id` is `null` and `search` is ignored; `restore_url` is empty unless the user also has `edit_automations` | `view_reports` |
 | `GET` <span class="pro-tag">Pro</span> | `carts/summary` | Cart totals for a period | `view_reports` |
 | `DELETE` <span class="pro-tag">Pro</span> | `carts` | Delete up to 500 carts by `ids` | `edit_automations` |
 

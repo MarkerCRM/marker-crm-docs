@@ -238,7 +238,7 @@ naming it, when:
 - it is not an array;
 - `contact`, `create`, `matches`, `among`, `met`, `context`, `sanitize` or `skipped` is given
   but not callable;
-- `available` is neither a bool nor callable, or `capability` is not a string;
+- `available` is neither a bool nor callable, or `capability` is neither a string nor callable;
 - it has `hook` but no `contact`;
 - `bulk` is not a string, has no `hook`, or names the same hook.
 

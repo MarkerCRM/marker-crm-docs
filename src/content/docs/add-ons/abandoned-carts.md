@@ -78,8 +78,12 @@ reach transactional contacts.
   total at least** limits a trigger to larger carts.
 - A shopper who opts out has that cart dropped, and no other cart is kept on that browser.
 - Someone who comes back with a fresh cart still wins the old cart back when they pay with the same email.
-- Carts from every store show together under **Reports → Abandoned carts**.
-- Contacts already in the CRM keep their status.
+- Carts from every store show together under **Reports → Abandoned carts**. Who the shopper is, and searching by
+  name or email, need the **View** permission for **Contacts**; without it each row reads **A shopper**, with its
+  items, total and status. **Copy the restore link** in a row's menu also needs **Automations → Edit**.
+- Contacts already in the CRM keep their status. What a shopper types at checkout is kept on the cart, and is
+  written to an existing contact only when the shopper is signed in to that contact's own account, and then only
+  into empty fields.
 
 ## If something goes wrong
 

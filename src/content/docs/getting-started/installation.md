@@ -36,7 +36,7 @@ The first time you open Marker CRM, a setup guide fills the screen. The steps ar
 ![The setup guide's Welcome step, with the steps listed on the left and Skip setup marked at the top right](/images/getting-started/setup-welcome.png)
 
 1. **Welcome**: what Marker CRM does. Choose **Get started**.
-2. **Move in**: shown only when FluentCRM or Jetpack CRM is on your site with contacts. Choose what comes
+2. **Move in**: shown only to a WordPress administrator, when FluentCRM or Jetpack CRM is on your site with contacts. Choose what comes
    across and **Move and continue**. It runs in the background while you finish, and any business details and
    sender it brings fill the next steps. **Not now** passes it by; [Import](/contacts/import/#move-from-fluentcrm)
    does the same later.

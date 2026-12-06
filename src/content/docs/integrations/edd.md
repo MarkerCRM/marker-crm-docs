@@ -29,7 +29,7 @@ From then on, everyone whose order is completed becomes a contact.
 | Status for new contacts | What it means |
 |---|---|
 | **Subscribed** | They get your marketing emails. |
-| **Transactional: order emails only** | They get only emails about their orders. |
+| **Transactional: order emails only** | They get only emails about their orders. This is the default. |
 | **Pending: sent a double opt-in email** | They are asked to confirm first. |
 | **Unsubscribed** | They get no marketing emails. |
 
@@ -52,7 +52,8 @@ Choose **Subscribed** only if buying from you means agreeing to marketing email.
 3. Do the same under **When the order is refunded in full**.
 4. Update the download.
 
-A partial refund changes no tags.
+A partial refund changes no tags. The **Marker CRM** box shows only to people with the **Edit** permission for
+**Tags, lists & segments**.
 
 ## Triggers
 

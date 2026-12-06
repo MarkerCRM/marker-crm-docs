@@ -69,4 +69,8 @@ To delete, choose **Delete** from the **⋮** menu, or tick several and use the 
 - Patterns work only in the block editor, not in Classic or HTML.
 - Changing a copied pattern affects only the emails you insert it into from now on.
 - Deleting a pattern cannot be undone.
+- Changing or deleting a synced pattern also needs the right to change every email that holds it, inside another
+  pattern too: **Campaigns & templates → Edit** for an unsent campaign, **Send** for a scheduled, sending, paused or
+  recurring one, and **Automations → Edit** for an automation or sequence email. Otherwise you see **This pattern is
+  in an email you may not change.**
 - **Search patterns…** looks at names and categories.

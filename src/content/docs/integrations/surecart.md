@@ -17,8 +17,8 @@ SureCart takes a purchase back. It starts on its own while SureCart is active.
 1. Open **Settings → Integrations** and click **Manage** on **SureCart**.
 2. Under **Customers**, choose **Default lists** and **Default tags**. They are added to every buyer, contacts
    already in the CRM included.
-3. Choose **Status for new contacts**: **Subscribed**, **Transactional: order emails only**, **Pending: sent a
-   double opt-in email** or **Unsubscribed**.
+3. Choose **Status for new contacts**: **Subscribed**, **Transactional: order emails only** (the default),
+   **Pending: sent a double opt-in email** or **Unsubscribed**.
 4. Click **Save changes** in the bar at the bottom of the screen.
 
 ![Settings → Integrations filtered to E-commerce, listing WooCommerce, Easy Digital Downloads, FluentCart, SureCart and Voxel with their status](/images/integrations/integrations-ecommerce.png)

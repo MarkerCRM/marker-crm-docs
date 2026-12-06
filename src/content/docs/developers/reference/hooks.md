@@ -390,7 +390,7 @@ then any extra parameters.
 | `marker_crm/optin_email_html` | The double opt-in email | `string $html, Contact $contact, ContactSubscription $subscription` |
 | `marker_crm/mailers` | The SMTP plugins the email settings recognise: key → `label`, `page`, and `class` or `const` to detect it | `array $mailers` |
 | `marker_crm/public_routes` | Front-end routes at `?marker_crm={name}`: name → `callable(Request): ?string`, returning a URL to redirect to | `array $routes` |
-| `marker_crm/public_route_rate` | How many calls a minute a public route takes from one caller | `int` (`60`), `string $route` |
+| `marker_crm/public_route_rate` | How many calls a minute a public route takes from one caller: per valid send token for opens, clicks, unsubscribe and preferences, per IP address for everything else (action links, opt-in confirmation, file links, a bad or missing token). Over it, the route answers `429` | `int` (`300`), `string $route` |
 
 ### Messaging
 

@@ -82,6 +82,18 @@ Turn the add-on on, then choose the gear (**Configure**) on its card in **Add-on
 | **Allowed types** | **Images**, **Documents**, **Spreadsheets**, **Presentations**, **Archives**, **Audio** and **Video**, each listing its extensions. HTML, SVG and scripts are never allowed. |
 | **Largest file** | In MB. Your server's own limit, shown under the field, still applies. |
 
+With **Uploads folder** chosen, a notice says whether visitors can reach the stored files. Marker CRM saves a small
+test file in its private folders and tries to open it from outside, the way a visitor would:
+
+| Notice | What it means |
+|---|---|
+| **Visitors cannot open the files kept in your uploads folder** | The test file could not be opened. Files are only reached through Marker CRM's permission checks. |
+| **Visitors can open the files kept in your uploads folder** | Anyone with a file's address can download it. The notice gives the line to add to your nginx configuration, such as `location ^~ /wp-content/uploads/markercrm/ { deny all; }`. |
+| **Whether visitors can open your stored files could not be checked** | The site could not reach its own uploads folder. If it runs on nginx, add the same line. |
+
+The answer is kept for a day (an hour when it could not be checked). Choose **Check again** after changing your
+server, and saving these settings checks again too.
+
 With S3 or R2, choose **Test connection** before you save. It writes, reads and deletes a small file, then says
 **Connected. Files can be stored there.** or gives the storage's own reason. Save with **Save changes** in the bar at
 the bottom.
@@ -96,8 +108,11 @@ back.
 ## Who can see a file
 
 Anyone who can see one of a file's records can see and download the file. Adding a file needs the right to edit that
-kind of record; deleting needs the right to delete one of its records. A file on no record is visible to everyone
-who uses the CRM.
+kind of record; deleting needs the right to delete one of its records.
+
+A file on no record, such as one added from the **Files** page with **Associate with** left empty, or one whose
+records were all removed under **Related to**, is seen only by the person who added it and by people with the
+**Settings** permission. Adding a file with no record needs the **Edit** permission for at least one kind of record.
 
 ## Good to know
 
@@ -111,4 +126,8 @@ who uses the CRM.
 - **Files can be up to 10 MB.** (or your limit): the file is larger than **Largest file**.
 - **No longer in storage** under a file's name: it was removed from the server outside Marker CRM. Delete it here, or
   add it again.
+- **Visitors can open the files kept in your uploads folder**: add the line from the notice to your server's nginx
+  configuration, or ask your host to, then choose **Check again**.
+- **A file disappeared after you took it off its last record**: a file on no record is kept for whoever added it and
+  for people with the **Settings** permission. Ask one of them to add it back to a record.
 - **This link has expired**: the link ran out or was switched off. Turn **Share link** on again for a new one.

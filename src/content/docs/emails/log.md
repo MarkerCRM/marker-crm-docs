@@ -76,6 +76,22 @@ Only emails that have gone out can be deleted or sent again. To stop one still *
 cancel its campaign, or take the contact out of its automation.
 :::
 
+## Who can do what
+
+Opening the log needs the **View** permission for **Logs**, which also lets you see what any email said. Sending
+again depends on where the email came from:
+
+| Source | Sending it again needs |
+|---|---|
+| **Campaign** | **Campaigns & templates → Send** |
+| **Automation** | **Automations → Edit** |
+| **Sent by hand** | **Contacts → View** and **Campaigns & templates → Send** |
+| **System**, **Reply received** | **Logs → View** and **Campaigns & templates → Send** |
+
+**Delete selected** needs **Logs → Delete**, or **Delete** on the campaigns or automations that sent every selected
+email. Elsewhere, such as a campaign's report, seeing what a campaign or
+automation sent also needs **Contacts → View**.
+
 ## Good to know
 
 - Emails are kept for the **Email history** period in [Settings → Privacy and data](/settings/privacy/), two years by

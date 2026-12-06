@@ -55,6 +55,23 @@ Some permissions include others, marked **Implied** with a lock:
 sent and give permissions to other people.
 :::
 
+## When one permission is not enough
+
+Seeing a record through another screen needs the permission for that record too. Without it, the part that would
+show it is left out or ignored:
+
+- **Contacts → View** to see who got a campaign (its **Recipients** tab), a real contact in a campaign's preview,
+  shoppers on **Abandoned carts**, people in a segment's preview, and the people named in a company or deal's AI
+  summary.
+- **Companies → View** to link contacts to companies or filter contacts by company.
+- **Deals → View** and **Automations → View** to filter contacts by deals or automations. Filtering by
+  **WordPress role** needs WordPress's own right to list users.
+- **Campaigns & templates → View** and **Automations → View** for their cards on the dashboard.
+
+Automations follow the same idea: adding a step needs the permission for doing that thing by hand, such as
+**Contacts → Edit** for a tag step. See [Who can add a step](/automations/steps/#who-can-add-a-step). Sending an
+email again from the [Email log](/emails/log/#who-can-do-what) depends on where it came from.
+
 ## Change or remove access
 
 Each row's menu has:
@@ -66,7 +83,7 @@ Each row's menu has:
 
 | Role | Permissions to tick |
 |---|---|
-| Marketer | **Contacts → Export**, **Tags, lists & segments → Edit**, **Campaigns & templates → Send**, **Automations → Edit**, **Reports → View** |
+| Marketer | **Contacts → Edit** and **Export**, **Tags, lists & segments → Edit**, **Campaigns & templates → Send**, **Automations → Edit**, **Reports → View** |
 | Support agent | **Contacts → Edit**, **Logs → View** |
 | Read-only reviewer | **Dashboard → Manage**, **Contacts → View**, **Reports → View** |
 

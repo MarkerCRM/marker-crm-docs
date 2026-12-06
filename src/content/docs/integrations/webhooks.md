@@ -17,8 +17,8 @@ sends contact details to. Each request creates a contact, or updates the contact
 2. **What it does** is **Create or update a contact**. You cannot change it later.
 3. Give it a **Name** that says where the data comes from, such as "Landing page form".
 4. Leave **Accepting requests** on.
-5. Under **What to do with them**, choose the **Status for new contacts**, and any **Add tags** and **Add to lists**
-   for every contact it sends. With the Companies add-on on, you can also choose a **Company**.
+5. Under **What to do with them**, choose the **Status for new contacts** (it starts on **Pending**), and any
+   **Add tags** and **Add to lists** for every contact it sends. With the Companies add-on on, you can also choose a **Company**.
 6. Click **Add**.
 7. Click the webhook's name, or **Edit** in its row menu, to see its URL and fields.
 
@@ -26,9 +26,10 @@ sends contact details to. Each request creates a contact, or updates the contact
 
 The URL and field mapping appear only once the webhook is saved.
 
-A contact already here keeps what they have. A request fills only their empty fields, never moves them out of
-**Unsubscribed**, **Bounced** or **Complained**, and does not change a status they already have. Tags and lists are
-still added.
+A contact already here keeps what they have. A request fills only their empty fields and adds tags, lists and a
+company; it never removes any, never changes their primary company, and never moves their email or phone to
+another address. It does not change a status they already have, with one exception: a webhook whose status is
+**Unsubscribed**, or a mapped field that sends that status, unsubscribes them.
 
 :::caution[Choose the status carefully]
 Choose **Subscribed** only if the people the other system sends agreed to marketing email. Use **Transactional**
@@ -55,8 +56,9 @@ post**. Click a key to copy it. A key named like one of these is used as it is:
 }
 ```
 
-Nested objects work: `{"contact": {"email": "…"}}` is read as the key `contact.email`. A request that uses none
-of these names is still matched where it can be: a key that looks like an email or a name is guessed.
+Nested objects work: `{"contact": {"email": "…"}}` is read as the key `contact.email`. Until you save a mapping, a
+request that uses none of these names is still matched where it can be: a key that looks like an email or a name
+is guessed. A company is never guessed.
 
 ![The Edit webhook drawer for Wholesale enquiry form: What it does, Name, the URL with its copy button, Accepting requests, and the Fields you can post table of contact fields and their keys](/images/integrations/webhook-edit.png)
 
@@ -71,7 +73,8 @@ of these names is still matched where it can be: a key that looks like an email 
 
 ![The mapping under If the sender uses its own names: Last request with the keys form_id and fields, Listen again, and Email, First name and Last name mapped to fields.work_email, fields.first_name and fields.last_name](/images/integrations/webhook-mapping.png)
 
-**Listen again** captures a new test request. A webhook that has already received something shows its last
+Once saved, the mapping is the whole mapping: keys you did not map are ignored, even ones named like a contact
+field. **Listen again** captures a new test request. A webhook that has already received something shows its last
 request straight away.
 
 ## What the sender gets back
@@ -101,11 +104,13 @@ visitors can read.
   [Users and permissions](/settings/permissions/).
 - Deleting a webhook does not remove the contacts it created.
 - The **Last request** column shows when the webhook last received something.
-- A request that names its own company overrides the webhook's **Company**.
+- A request whose mapped **Company** field names a company overrides the webhook's **Company**.
 
 ## If something goes wrong
 
 - **Nothing arrived. Post a test request and try again.**: no request reached the URL within two minutes. Check the
   URL in the sender and send again.
 - **No contact was created**: check that the request has an email under the key you mapped.
+- **A field the sender posts is not saved**: once a mapping is saved, only mapped keys are read. Open the webhook and
+  map it.
 - **The sender gets `404`**: turn **Accepting requests** back on, or copy the current URL again.

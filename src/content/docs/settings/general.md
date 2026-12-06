@@ -40,7 +40,7 @@ warns you before you save.
 
 ## Link WordPress users and contacts
 
-![The WordPress users card: Create a contact when somebody registers turned on, with Add to lists (Newsletter) and Add tags (Customer), then Keep names and email in step and Delete the contact when the user is deleted](/images/settings/general-users.png)
+![The WordPress users card: Create a contact when somebody registers turned on, with Add to lists (Newsletter) and Add tags (Customer), then Fill in names from the user profile and Delete the contact when the user is deleted](/images/settings/general-users.png)
 
 Changes go one way: WordPress changes the contact, but editing a contact never changes the user
 account. All switches are off by default.
@@ -49,11 +49,16 @@ account. All switches are off by default.
 |---|---|
 | **Create a contact when somebody registers** | Every new WordPress account gets a contact. This runs for every account the site creates, including ones an admin adds and store customer accounts. |
 | **Add to lists**, **Add tags** | Shown when the switch above is on. Puts new contacts on these lists and gives them these tags. |
-| **Keep names and email in step** | A change to a user's name or email in their profile is copied to their contact. |
+| **Fill in names from the user profile** | A first or last name the contact lacks is copied from the user profile. Names already set, and the contact's email, never change. |
 | **Delete the contact when the user is deleted** | Deleting a WordPress user also deletes their contact, with its timeline, custom fields and subscriptions. There is no undo. |
 
 A contact created at registration is not subscribed. Joining a list sends them nothing until they
 subscribe, and tags are only labels.
+
+When someone registers with the email of a contact you already have, the account is linked to that contact, unless
+it is already linked to another account. The contact keeps its details, status, email, lists and tags: only empty
+fields are filled, and **Add to lists**, **Add tags** and the role's tags go only to contacts created at
+registration.
 
 ## Tag contacts by role
 

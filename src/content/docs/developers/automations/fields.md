@@ -45,6 +45,7 @@ handed to your callables as `$settings`.
 | `row` | | Fields next to each other with the same `row` value share one line, under the first one's label — a number and its unit |
 | `source` | | The name of an [option source](#option-sources) to search instead of `options` |
 | `show_if` | | Show the field only when another field has a given value. See [Conditional fields](#conditional-fields) |
+| `secret` | | `true` for a value such as an API key or an `Authorization` header. It is sent blank, in the saved steps and in a draft, to anyone who could not add the step (see the action's [`capability`](/developers/automations/actions/#capabilities)). Works inside `rows` too |
 
 Translate labels, descriptions, placeholders, summaries and option labels with `__()` in PHP. A
 `placeholder`, `description`, `source`, `row` or `summary` that is not a scalar is dropped.
@@ -161,6 +162,9 @@ Then name it in a field:
 - Values may be integers or strings. Values and labels are cleaned to plain text on the way
   out.
 - A source that throws answers an empty list, and the failure is logged under *automations*.
+- `capability` (optional) is a capability the person must hold to read the source, such as
+  `edit_tasks` for task assignees. Without it, the source answers 404 as if it did not exist.
+  Give one to any list that names people or records the step's author might not otherwise see.
 - A source whose name is not lowercase letters, numbers, dashes and underscores, whose
   `search` is not callable, or whose `resolve` is given but not callable, is skipped with a
   `_doing_it_wrong()` notice.

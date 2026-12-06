@@ -53,6 +53,10 @@ and when the last one entered. A date in red means nobody has entered it for 14 
 
 With nothing to show, each card says so and offers **New campaign** or **New automation**.
 
+**Recent campaigns** needs the **View** permission for **Campaigns & templates**, and **Active automations** needs
+**View** for **Automations**. Without it, that card is left out; without **Automations → View**, so is the
+**An automation has not run for … days** alert.
+
 ## Finish the setup
 
 Until your setup is complete, a **Getting started** panel shows five steps and how many are done:

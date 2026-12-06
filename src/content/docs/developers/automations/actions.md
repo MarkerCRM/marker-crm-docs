@@ -47,7 +47,7 @@ add_filter('marker_crm/automation_actions', function (array $actions) {
 | `fields` | `array` | No | The settings panel. See [Settings fields](/developers/automations/fields/) |
 | `sanitize` | `callable(array $settings): array` | No | Cleans the settings on save. When given, it owns them outright |
 | `available` | `bool` or `callable(): bool` | No | Whether the step can run right now |
-| `capability` | `string` | No | A WordPress capability the person must hold to add this step, change its settings, or make an automation holding it run. See [Capabilities](#capabilities) |
+| `capability` | `string` or `callable(array $settings): string` | No | A capability the person must hold to add this step, change its settings, or make an automation holding it run. A callable gets the step's settings and returns the capability, or `''` for none. See [Capabilities](#capabilities) |
 | `enters` | `callable(array $settings): int[]` | No | The automations this step puts the contact into, so their guarded steps count as this one's. See [Capabilities](#capabilities) |
 | `message` | `bool` | No | `true` when the step sends something to the contact, so the email's sending window applies |
 
@@ -153,13 +153,29 @@ available again. The step's settings are kept as stored when the automation is s
 
 ## Capabilities
 
-The runner acts as nobody, so a step that hands out access is guarded by whoever makes it run.
-With `'capability' => 'promote_users'`, a person without that capability cannot add the step or
-change its settings: the whole save is refused with a 422 and nothing is written.
+The runner acts as nobody, so a step is guarded by whoever makes it run. Give it the capability
+doing the same thing by hand would need: Marker CRM's own steps do, such as `edit_contacts` for
+tag and list steps, `edit_deals` for deal steps and `send_campaigns` for sending a campaign. With
+`'capability' => 'promote_users'`, a person without that capability cannot add the step or change
+its settings: the whole save, or draft save, is refused with a 422 and nothing is written.
+
+A Marker CRM permission is a prefixed capability; name it with `CurrentUser::capability()`. When
+the right depends on the settings, pass a callable. **Send an SMS** needs `send_campaigns` only
+when it texts a custom number rather than the contact:
+
+```php
+use MarkerCRM\App\Services\CurrentUser;
+
+'capability' => fn (array $settings) => ($settings['to'] ?? '') === 'number'
+    ? CurrentUser::capability('send_campaigns')
+    : '',
+```
 
 Nor can they make an automation holding the step run some other way. While it holds a step they
-could not add, they cannot edit it, duplicate it or add contacts to it (403), and turning it on
-is refused (422). Pausing and deleting it still work.
+could not add, they cannot edit it, save, publish or discard its draft, duplicate it or add
+contacts to it (403), and turning it on is refused (422). Each refusal reads *This automation has
+steps that need permissions you do not have:* and the steps' names. Pausing and deleting it still
+work, and the automation keeps running as it is.
 
 A step that puts the contact into another automation says which in `enters`, and the steps
 there count as its own:
@@ -193,7 +209,7 @@ checklist, so the list page's **Activate** cannot get round it. See
 ## When an action is rejected
 
 An action without `run`, or with `run`, `sanitize`, `enters` or `available` that is not callable, a
-`capability` that is not a string, or a key that is not lowercase letters, numbers, dashes and
+`capability` that is neither a string nor callable, or a key that is not lowercase letters, numbers, dashes and
 underscores, is skipped with a `_doing_it_wrong()` notice naming it. Every other action still
 loads.
 
