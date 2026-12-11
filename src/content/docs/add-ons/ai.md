@@ -136,7 +136,8 @@ Claude.ai (and the Claude desktop and mobile apps) and ChatGPT connect by signin
 token to copy. Your site must be reachable from the internet, and its permalinks must be other
 than **Plain** (**Settings → Permalinks**).
 
-1. Under **Connect an AI client**, copy the **Server address**.
+1. Under **Connect a client**, choose **Claude.ai and ChatGPT** and click the copy icon beside the
+   server address.
 2. In your AI client, add a custom connector and paste the address. In Claude it is under
    **Settings → Connectors → Add custom connector**. ChatGPT keeps it with its apps and connectors
    settings, and the menu names change, so look there for adding a custom MCP server.
@@ -144,8 +145,8 @@ than **Plain** (**Settings → Permalinks**).
    **Allow**.
 4. You are taken back to the client, and Marker CRM's tools are ready.
 
-The client then shows in your token list as a **Connected app**, under its own name. Revoke it
-there to sign it out. Connecting the same client again replaces its old entry.
+The client then shows under **Access tokens** as a **Connected app**, under its own name. Revoke
+it there to sign it out. Connecting the same client again replaces its old entry.
 
 ### Connect another client with an access token
 
@@ -153,11 +154,11 @@ Claude Code, Claude Desktop, Cursor and other clients sign in with an **access t
 that acts as you, so it can do only what you may do in the CRM. Make one token for each client,
 so you can stop one without the others.
 
-1. Under **Connect an AI client**, in step 2, **Create an access token**, click **Create token**, give it a name
-   such as "Claude on my laptop" and click **Create token** in the dialog.
+1. Under **Access tokens**, click **Create token**, give it a name such as "Claude on my laptop"
+   and click **Create token** in the dialog.
 2. The dialog shows the token. Copy it straight away and click **Done**: it is not shown again,
    and Marker CRM keeps only a fingerprint of it.
-3. In step 3, **Add it to your client**, choose your client and click **Copy**. The token is already
+3. Under **Connect a client**, choose your client and click the copy icon. The token is already
    in what you copy, until you leave the page:
    - **Claude Code**: run the command in a terminal. Claude Code can also sign in like Claude.ai:
      add the server without the header and it opens your site to **Allow** it.
