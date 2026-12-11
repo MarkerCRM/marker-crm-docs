@@ -9,6 +9,12 @@ With the [AI Assistant](/add-ons/ai/#let-an-ai-client-work-with-your-crm-mcp)'s 
 API (WordPress 6.9+) and serves them over MCP at `/wp-json/markercrm/mcp`. Each is an ability in
 the `marker-crm` category, also listed by the core `/wp-abilities/v1` REST routes.
 
+The server is the plugin's own, not the MCP Adapter's, so a site running that adapter does not list
+these tools on its server too. It is stateless Streamable HTTP: one JSON-RPC message per `POST`, no
+session. Clients on MCP 2024-11-05 to 2025-11-25 start with `initialize`; on 2026-07-28 they call
+`server/discover` and send the version and their capabilities in each request's `_meta`, with the
+`MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` headers matching the body.
+
 ## The tools
 
 | Ability | Permission | Writes |
