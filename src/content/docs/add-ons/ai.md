@@ -219,8 +219,8 @@ revoking it does not sign out your other clients.
 - **The setup shows "This site is local"**: Claude.ai and ChatGPT cannot reach a site on your own
   computer or network. Claude Desktop's setup accepts the site's self-signed certificate; remove
   that line on a live site.
-- **A tool says Marker CRM could not do that**: the reason is in **Settings → Tools → System
-  log**, while debug logging is on.
+- **A tool says Marker CRM could not do that**: turn on **Recording** in **Settings → Tools →
+  System log** and try again; the reason is then listed there. Nothing is recorded while it is off.
 
 ## Good to know
 
