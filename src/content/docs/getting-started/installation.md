@@ -35,23 +35,28 @@ The first time you open Marker CRM, a setup guide fills the screen. The steps ar
 
 ![The setup guide's Welcome step, with the steps listed on the left and Skip setup marked at the top right](/images/getting-started/setup-welcome.png)
 
+It has four steps.
+
 1. **Welcome**: what Marker CRM does. Choose **Get started**.
-2. **Move in**: shown only to a WordPress administrator, when FluentCRM or Jetpack CRM is on your site with contacts. Choose what comes
-   across and **Move and continue**. It runs in the background while you finish, and any business details and
-   sender it brings fill the next steps. **Not now** passes it by; [Import](/contacts/import/#move-from-fluentcrm)
-   does the same later.
-3. **Business**: **Logo**, **Business name**, **Email address**, **Street address**, **City**, **Postcode** and
+
+   When FluentCRM or Jetpack CRM is on your site with contacts, and you may import contacts, a **Moving from
+   FluentCRM?** card sits above the four cards. It lists what comes across, such as the contacts, tags, lists,
+   notes and settings, each with its count, and what stays in FluentCRM. **Move everything and finish setup**
+   starts the move in the background and closes the guide: your business details, sender and other settings come
+   with it, filling only what is still empty here, so there is no other step. To choose what comes across, use
+   [Import](/contacts/import/#move-from-fluentcrm) instead.
+2. **Business**: **Logo**, **Business name**, **Email address**, **Street address**, **City**, **Postcode** and
    **Country**. They go in your email footer. Name and email address are required.
 
    ![The Business step filled in for Northwind Coffee Roasters, with the logo, name, email and Portland address](/images/getting-started/setup-business.png)
 
-4. **Sending**: the **From name** and **From email** people see (they start as your business details),
+3. **Sending**: the **From name** and **From email** people see (they start as your business details),
    **Replies go to**, and the mailer plugin WordPress sends through, with **Install** when there is none. To send
    a test email, use your mailer plugin's own settings.
 
    ![The Sending step with the from name and email, Replies go to, and the mailer card showing SendGrail connected](/images/getting-started/setup-sending.png)
 
-5. **Preferences**: **Date format**, **Time format**, **Currency** and **Symbol position**, and **Add new
+4. **Preferences**: **Date format**, **Time format**, **Currency** and **Symbol position**, and **Add new
    WordPress users as contacts**. Your time zone comes from WordPress and is shown here. Choose **Finish**.
 
    ![The Preferences step with date and time format, currency, symbol position, the time zone note and the new-users switch](/images/getting-started/setup-preferences.png)

@@ -37,6 +37,7 @@ You can also manage contact fields from a contact's **Overview** tab: choose **c
 | **Paragraph** | Longer text over several lines |
 | **Number** | A number |
 | **Date** | A date. You can type it or pick it on the calendar. |
+| **Date and time** | A date and a time, to the minute, on your site's clock. Segments compare it by its day, like a **Date**. |
 | **Dropdown** | One choice from a list |
 | **Multi-select** | Several choices from a list |
 | **Radio buttons** | One choice, shown as buttons |
@@ -60,7 +61,7 @@ A group puts related fields under one heading on the record and in the contact f
 - **Bulk changes:** tick contacts and choose **Update custom field**.
 - **[Segments](/contacts/segments/)** <span class="pro-tag">Pro</span>, as conditions that suit the field's type.
 - **[Import](/contacts/import/)** and **[Export](/contacts/export/)**, as columns.
-- **Automations:** the **Update contact fields** step <span class="pro-tag">Pro</span> sets a value. A **Date** field can start the **A date on the contact** trigger <span class="pro-tag">Pro</span>, or end a **Wait** step.
+- **Automations:** the **Update contact fields** step <span class="pro-tag">Pro</span> sets a value. A **Date** or **Date and time** field can start the **A date on the contact** trigger <span class="pro-tag">Pro</span>, or end a **Wait** step. Both count from the field's day, at the time the step sets.
 
 ## Edit, duplicate or delete a field
 

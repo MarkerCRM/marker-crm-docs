@@ -65,6 +65,9 @@ With FluentCRM active, a WordPress administrator sees **FluentCRM** under **From
 Every contact comes across with their status. Automations, sequences, segments and campaigns already sent stay
 in FluentCRM: rebuild them here. Running the move again adds only notes written since the last time.
 
+Each contact keeps the status they had in FluentCRM. Anyone still waiting to confirm stays **pending** and is not
+sent a confirmation email again: FluentCRM already asked them. The same goes for a move from Jetpack CRM.
+
 ## Import options
 
 | Option | What it does |
