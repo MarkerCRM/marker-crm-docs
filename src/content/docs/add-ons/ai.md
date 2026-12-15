@@ -136,11 +136,13 @@ Claude.ai (and the Claude desktop and mobile apps) and ChatGPT connect by signin
 token to copy. Your site must be reachable from the internet, and its permalinks must be other
 than **Plain** (**Settings → Permalinks**).
 
-1. Under **Connect a client**, choose **Claude.ai and ChatGPT** and click the copy icon beside the
-   server address.
-2. In your AI client, add a custom connector and paste the address. In Claude it is under
-   **Settings → Connectors → Add custom connector**. ChatGPT keeps it with its apps and connectors
-   settings, and the menu names change, so look there for adding a custom MCP server.
+1. Under **Connect a client**, choose **Claude.ai** or **ChatGPT** and click the copy icon beside
+   the server address.
+2. Add it to your AI client:
+   - **Claude.ai**: open **Settings → Connectors → Add custom connector** and paste the address.
+   - **ChatGPT** (a paid plan): open **Settings → Apps & Connectors → Advanced settings** and turn
+     on **Developer mode**. Click **Create**, paste the address and choose **OAuth**. In a chat,
+     pick Marker CRM from **+ → Developer mode**. ChatGPT renames these menus from time to time.
 3. The client opens your site. Sign in to WordPress if asked, read what it may do, and click
    **Allow**.
 4. You are taken back to the client, and Marker CRM's tools are ready.
@@ -148,9 +150,19 @@ than **Plain** (**Settings → Permalinks**).
 The client then shows under **Access tokens** as a **Connected app**, under its own name. Revoke
 it there to sign it out. Connecting the same client again replaces its old entry.
 
+### Connect Cursor
+
+1. Under **Connect a client**, choose **Cursor** and click the copy icon.
+2. In Cursor, open **Cursor Settings → MCP → Add new MCP server** and paste it into `mcp.json`.
+3. Cursor shows **Needs login** beside the server. Click it, sign in to WordPress and click
+   **Allow**.
+
+If signing in does not work, for example because your permalinks are **Plain**, create an access
+token as below: the copied setup then carries it, and Cursor needs no sign-in.
+
 ### Connect another client with an access token
 
-Claude Code, Claude Desktop, Cursor and other clients sign in with an **access token**: a key
+Claude Code, Claude Desktop and other clients sign in with an **access token**: a key
 that acts as you, so it can do only what you may do in the CRM. Make one token for each client,
 so you can stop one without the others.
 
@@ -165,8 +177,8 @@ so you can stop one without the others.
      add the server without the header and it opens your site to **Allow** it.
    - **Claude Desktop**: paste it into `claude_desktop_config.json` (**Settings → Developer →
      Edit Config**) and restart Claude Desktop. It needs [Node.js](https://nodejs.org).
-   - **Cursor and others**: paste it into the client's MCP settings. This works for any client
-     that connects to a server address and lets you add an `Authorization` header.
+   - **Other**: paste it into the client's MCP settings. This works for any client that connects
+     to a server address and lets you add an `Authorization` header, such as Windsurf or VS Code.
 4. Marker CRM's tools appear in the client's tools list.
 
 Each token shows when it was created and last used. Click the bin icon beside it to **Revoke**
