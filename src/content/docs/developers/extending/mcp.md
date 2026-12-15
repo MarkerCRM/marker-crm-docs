@@ -5,7 +5,7 @@ sidebar:
   order: 9
 ---
 
-With the [AI Assistant](/add-ons/ai/#let-an-ai-client-work-with-your-crm-mcp)'s MCP server on, Marker CRM registers its tools with the WordPress Abilities
+With the AI Assistant's [MCP server](/add-ons/mcp/) on, Marker CRM registers its tools with the WordPress Abilities
 API (WordPress 6.9+) and serves them over MCP at `/wp-json/markercrm/mcp`. Each is an ability in
 the `marker-crm` category, also listed by the core `/wp-abilities/v1` REST routes.
 

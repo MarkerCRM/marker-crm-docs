@@ -27,7 +27,7 @@ move or rename these without changing those links in the same release:
 `/integrations/` · `/integrations/woocommerce/` · `/integrations/edd/` · `/integrations/fluentcart/` ·
 `/integrations/surecart/` · `/integrations/voxel/` · `/integrations/forms/` (one anchor per form plugin) ·
 `/integrations/lms-membership/` (one anchor per plugin) · `/integrations/webhooks/` ·
-`/add-ons/` · `/add-ons/files/` · `/add-ons/portal/` · `/add-ons/ai/` · `/add-ons/abandoned-carts/` ·
+`/add-ons/` · `/add-ons/files/` · `/add-ons/portal/` · `/add-ons/ai/` · `/add-ons/mcp/` · `/add-ons/abandoned-carts/` ·
 `/settings/business-profile/` · `/settings/email/` (`#smtp`) · `/settings/general/` · `/settings/opt-in/` ·
 `/settings/preference-page/` · `/settings/action-links/` · `/settings/permissions/` · `/settings/privacy/` ·
 `/settings/tools/`
