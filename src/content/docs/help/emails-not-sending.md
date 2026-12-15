@@ -22,8 +22,8 @@ checks in order. Most problems are found in the first two.
 | **Queued** | It is waiting for the background jobs to send it. | If it stays Queued for more than a few minutes, go to step 2. |
 | **Failed** | It could not be sent. The reason is under the status. | Read the reason, then go to step 3. |
 | **Sent** | Your mailer accepted it. | The problem is after your site. Go to step 4. |
-| **Delivered** | Your email service confirmed it reached the receiving server. Shown only when [bounce handling](/settings/email/#smtp) is set up. | Ask the recipient to check their spam folder. Go to step 4. |
-| **Bounced** | The receiving server refused it. | The address is wrong or closed. The contact is now **Bounced**. |
+| **Delivered** | Your email service confirmed it reached the receiving server. Shown only when [bounce handling](/settings/bounce-handling/) is set up. | Ask the recipient to check their spam folder. Go to step 4. |
+| **Bounced** | The receiving server refused it. | A hard bounce means the address is wrong or closed, and the contact is now **Bounced**. A soft bounce (a full mailbox) is retried with later emails; three in a row make the contact **Bounced**. |
 | **Cancelled** | Its campaign was cancelled. | Nothing was sent. |
 | **Received** | A reply that came in, not an email you sent. | Nothing. |
 
@@ -59,8 +59,8 @@ Go to **Settings → Email settings** and look at the **From address**.
   or Outlook fails the receiving server's checks and lands in spam or nowhere.
 - If you send without a sending service, many hosts silently drop mail whose From address is
   not on the site's own domain.
-- Your sending service must be set up to send for that domain. Follow its instructions for
-  SPF and DKIM.
+- Your sending service must be set up to send for that domain, with SPF, DKIM and DMARC. See
+  [Get your emails into the inbox](/help/deliverability/).
 
 Also ask the recipient to check their spam folder.
 

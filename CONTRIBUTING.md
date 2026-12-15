@@ -27,10 +27,10 @@ move or rename these without changing those links in the same release:
 `/integrations/` · `/integrations/woocommerce/` · `/integrations/edd/` · `/integrations/fluentcart/` ·
 `/integrations/surecart/` · `/integrations/voxel/` · `/integrations/forms/` (one anchor per form plugin) ·
 `/integrations/lms-membership/` (one anchor per plugin) · `/integrations/webhooks/` ·
-`/add-ons/` · `/add-ons/files/` · `/add-ons/portal/` · `/add-ons/ai/` · `/add-ons/mcp/` · `/add-ons/abandoned-carts/` ·
-`/settings/business-profile/` · `/settings/email/` (`#smtp`) · `/settings/general/` · `/settings/opt-in/` ·
+`/add-ons/` · `/add-ons/files/` · `/add-ons/portal/` · `/ai/assistant/` · `/ai/mcp/` · `/add-ons/abandoned-carts/` ·
+`/settings/business-profile/` · `/settings/email/` (`#smtp`) · `/settings/bounce-handling/` · `/settings/general/` · `/settings/opt-in/` ·
 `/settings/preference-page/` · `/settings/action-links/` · `/settings/permissions/` · `/settings/privacy/` ·
-`/settings/tools/`
+`/settings/tools/` · `/help/deliverability/`
 
 Old addresses that moved are kept working by `redirects` in `astro.config.mjs`; add one whenever a page moves.
 

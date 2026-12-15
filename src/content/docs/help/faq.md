@@ -2,7 +2,7 @@
 title: FAQ
 description: Short answers to the questions people ask most about Marker CRM, from import limits to what happens on uninstall.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 Short answers to common questions. Each links to the page with the details.

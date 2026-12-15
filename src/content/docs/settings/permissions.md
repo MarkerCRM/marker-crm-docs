@@ -2,7 +2,7 @@
 title: Users and permissions
 description: Give WordPress users access to the CRM, and choose what each of them can see and change.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Marker CRM does not use WordPress roles to decide who can do what. You give each WordPress user

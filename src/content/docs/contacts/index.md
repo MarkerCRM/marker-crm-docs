@@ -67,7 +67,7 @@ Choose a contact's email in the table to open their record. The arrows in the he
 
 ![A contact's record: the header with status, type, tags and lists, and the tabs from Overview to Automations](/images/contacts/contact-record.png)
 
-The header shows the **Email status** and **Contact type**, which you can change in place, their **Tags** and **Lists** (choose **+** to add one, **×** to remove it), and buttons for **AI summary** (with the [AI Assistant](/add-ons/ai/)), **Edit** and more actions (**⋯**). **Additional information** at the side lists their companies and, with add-ons, their deals, tasks and files.
+The header shows the **Email status** and **Contact type**, which you can change in place, their **Tags** and **Lists** (choose **+** to add one, **×** to remove it), and buttons for **AI summary** (with the [AI Assistant](/ai/assistant/)), **Edit** and more actions (**⋯**). **Additional information** at the side lists their companies and, with add-ons, their deals, tasks and files.
 
 | Tab | What it shows |
 |---|---|

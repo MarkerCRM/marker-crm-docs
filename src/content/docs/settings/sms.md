@@ -2,7 +2,7 @@
 title: SMS settings
 description: Connect Twilio, Amazon or the WhatsApp Business API so you can text contacts and hear back from them.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 :::note[Marker CRM Pro]

@@ -3,6 +3,7 @@ import {popularPages} from '../lib/sections.mjs';
 
 // Lucide icons, the same set the plugin's admin uses.
 const icons = {
+    sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     workflow: '<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>',
@@ -40,11 +41,12 @@ const areas = [
     {icon: 'users', title: 'Contacts', text: 'Everyone you know, organised your way.', href: '/contacts/', links: [['Lists', '/contacts/lists/'], ['Tags', '/contacts/tags/'], ['Import contacts', '/contacts/import/']]},
     {icon: 'mail', title: 'Email', text: 'Campaigns, sequences and the editor.', href: '/emails/campaigns/', links: [['Email editor', '/emails/editor/'], ['Campaigns', '/emails/campaigns/'], ['Sequences', '/emails/sequences/']]},
     {icon: 'workflow', title: 'Automations', text: 'Flows that react to what people do.', href: '/automations/', links: [['Triggers', '/automations/triggers/'], ['Steps', '/automations/steps/'], ['Build an automation', '/automations/builder/']]},
-    {icon: 'briefcase', title: 'Sales', text: 'Deals in a pipeline, and the tasks around them.', href: '/sales/deals/', links: [['Deals', '/sales/deals/'], ['Tasks', '/sales/tasks/']]},
+    {icon: 'briefcase', title: 'Sales pipeline', text: 'Deals in a pipeline, and the tasks around them.', href: '/sales/deals/', links: [['Deals', '/sales/deals/'], ['Tasks', '/sales/tasks/']]},
     {icon: 'message', title: 'SMS & WhatsApp', text: 'Text messages beside your email.', href: '/messaging/', links: [['SMS and WhatsApp', '/messaging/'], ['SMS log', '/messaging/log/']]},
+    {icon: 'sparkles', title: 'AI & MCP', text: 'Write with AI, and let Claude, ChatGPT or Cursor work with your CRM.', href: '/ai/mcp/', links: [['AI Assistant', '/ai/assistant/'], ['MCP server', '/ai/mcp/'], ['Connect Claude.ai', '/ai/mcp/#connect-claudeai']]},
     {icon: 'plug', title: 'Integrations', text: 'Your store, forms and other tools.', href: '/integrations/', links: [['WooCommerce', '/integrations/woocommerce/'], ['Form plugins', '/integrations/forms/'], ['Incoming webhooks', '/integrations/webhooks/']]},
     {icon: 'chart', title: 'Reports', text: 'What was sent, opened and clicked.', href: '/reports/email/', links: [['Email report', '/reports/email/'], ['Contacts report', '/reports/contacts/'], ['Email log', '/emails/log/']]},
-    {icon: 'puzzle', title: 'Add-ons', text: 'Portal, files, AI and abandoned carts.', href: '/add-ons/', links: [['Frontend portal', '/add-ons/portal/'], ['Files', '/add-ons/files/'], ['AI Assistant', '/add-ons/ai/']]},
+    {icon: 'puzzle', title: 'Add-ons', text: 'Portal, files, AI and abandoned carts.', href: '/add-ons/', links: [['Frontend portal', '/add-ons/portal/'], ['Files', '/add-ons/files/'], ['Abandoned carts', '/add-ons/abandoned-carts/']]},
     {icon: 'settings', title: 'Settings', text: 'Sending, consent and who can do what.', href: '/settings/business-profile/', links: [['Email and SMTP', '/settings/email/'], ['Opt-in & unsubscribe', '/settings/opt-in/'], ['Users and permissions', '/settings/permissions/']]},
 ];
 

@@ -2,7 +2,7 @@
 title: Background jobs and cron
 description: What Marker CRM runs in the background, why it needs a server cron every minute, how to add one, and how to read and retry failed jobs.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 Marker CRM does its slow work in the background, one batch a minute, so your screens stay fast.

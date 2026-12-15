@@ -2,7 +2,7 @@
 title: Abandoned carts
 description: Remind shoppers who leave items in their WooCommerce or FluentCart cart, and see which carts you win back.
 sidebar:
-  order: 6
+  order: 4
 ---
 
 :::note[Marker CRM Pro]

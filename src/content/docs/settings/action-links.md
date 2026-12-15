@@ -2,7 +2,7 @@
 title: Action links
 description: Links that tag or list the contact who clicks them, then send them on to a page you choose.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 An action link does something before it takes the reader anywhere. When a contact clicks one in

@@ -41,7 +41,7 @@ To narrow the list:
 | **Queued** | Waiting in the queue, or paused with its campaign. |
 | **Scheduled** | Waiting for its time: a scheduled campaign, a gradual delivery, or an automation step not yet reached. |
 | **Sent** | Your mailer accepted it. |
-| **Delivered** | Your sending service confirmed it reached the inbox. Shown only when bounce handling in [Email settings](/settings/email/) reports deliveries. |
+| **Delivered** | Your sending service confirmed the receiving server accepted it. It can still land in spam. Shown only when [bounce handling](/settings/bounce-handling/) reports deliveries. |
 | **Bounced** | The receiving server rejected it. The reason shows under the status. |
 | **Failed** | It could not be sent. Hover over the reason to read it all. |
 | **Cancelled** | Not sent, because its campaign was cancelled. |

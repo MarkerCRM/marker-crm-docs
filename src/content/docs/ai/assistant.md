@@ -2,7 +2,7 @@
 title: AI Assistant
 description: Write and improve emails, suggest subject lines and summarise records with the AI connected to your site.
 sidebar:
-  order: 4
+  order: 1
 ---
 
 The AI Assistant writes and improves emails, suggests subject lines, and summarises a contact, company or deal. It
@@ -80,7 +80,7 @@ The text you write with the AI, and a record's details for a summary, go to the 
 ## Let an AI client work with your CRM (MCP)
 
 The AI Assistant also runs an MCP server, so Claude, ChatGPT, Cursor and other AI clients can find
-contacts, tag them, write notes and draft campaigns in your CRM. See [MCP server](/add-ons/mcp/).
+contacts, tag them, write notes and draft campaigns in your CRM. See [MCP server](/ai/mcp/).
 
 ## Good to know
 

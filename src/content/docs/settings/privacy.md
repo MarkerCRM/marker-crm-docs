@@ -2,7 +2,7 @@
 title: Privacy and data
 description: What the CRM records about contacts, how long it keeps history, how it answers data requests, and what uninstalling removes.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 This screen controls the extra personal data the CRM keeps, how long history is kept, whether

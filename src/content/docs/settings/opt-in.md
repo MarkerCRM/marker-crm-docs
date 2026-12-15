@@ -2,7 +2,7 @@
 title: Opt-in and unsubscribe
 description: Double opt-in, the confirmation email, unconfirmed contacts, what Unsubscribe does, and the pages contacts land on.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 This screen decides how people join your list and how they leave it. It also holds the pages a

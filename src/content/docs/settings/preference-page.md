@@ -2,7 +2,7 @@
 title: Preference page
 description: The page behind every "update your preferences" link, where contacts fix their details and choose their lists.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 The preference page lets a contact choose which of your lists they are on and fix their own

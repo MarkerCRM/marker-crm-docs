@@ -68,7 +68,7 @@ Linking or unlinking a contact needs the **Edit** permission for **Contacts** an
 
 ## A company's record
 
-The header shows the logo, name, **Type** (change it in place), website, email, when it was added and how many **People** work there, with **AI summary** (with the [AI Assistant](/add-ons/ai/)), **Edit** and more actions (**⋯**). The **Company** panel at the side holds the **Industry**, **Employees**, **Annual revenue**, **Phone** and **Owner**, then **About**, **Address**, **Social links** and **Custom fields**.
+The header shows the logo, name, **Type** (change it in place), website, email, when it was added and how many **People** work there, with **AI summary** (with the [AI Assistant](/ai/assistant/)), **Edit** and more actions (**⋯**). The **Company** panel at the side holds the **Industry**, **Employees**, **Annual revenue**, **Phone** and **Owner**, then **About**, **Address**, **Social links** and **Custom fields**.
 
 ![A company's record: the header with its type and AI summary, the People tab selected among People, Activity, Deals and Files, and the Company panel on the right](/images/contacts/company-record.png)
 

@@ -77,30 +77,15 @@ The mailer plugin's own settings, and your email service's dashboard, are outsid
 
 ## Set up bounce handling
 
-Your email service can tell Marker CRM when an address bounces or someone marks your email as
-spam. That address is then not emailed again.
-
-1. On **Settings → SMTP settings**, choose your provider under **Email service provider**.
-2. Copy the webhook URL that appears, with the copy button at its end.
-
-   ![The Bounce handling card: 1 Email service provider set to Mailgun, 2 the copy button beside the Mailgun webhook URL](/images/settings/smtp-bounce.png)
-
-3. Paste it into your provider's webhook settings and choose the bounce and spam complaint
-   events. For Amazon SES, add it as an HTTPS subscription to the SNS topic that receives your
-   SES bounces and complaints.
-
-   ![The email service's webhook settings, where the URL is pasted and the bounce and complaint events are chosen](/images/placeholder.svg)
-
-4. Click **Save changes**.
-
-:::caution[Keep the webhook URL private]
-The URL has a secret key in it. Anyone who has it can report bounces for your site.
-:::
+The **Bounce handling** card on this screen lets your email service tell Marker CRM when an
+address bounces or reports spam, so it is not emailed again. See
+[Bounce handling](/settings/bounce-handling/) for the steps and the events to turn on for each
+service.
 
 ## Good to know
 
-- A hard bounce or a spam complaint stops email to that address at once. Soft bounces (a full
-  mailbox, a server down for a while) stop it after three in a row.
+- To keep your email out of spam, set up your domain as in
+  [Get your emails into the inbox](/help/deliverability/).
 - If you send through your web host's own mail server, set **Emails per hour** to the host's
   limit. Going over it can get your hosting account suspended.
 - To check how an email arrives, send a test from the campaign editor.

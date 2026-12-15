@@ -2,7 +2,7 @@
 title: License
 description: Activate Marker CRM Pro on your site with its license key, see when it expires, check it and move it to another site.
 sidebar:
-  order: 11
+  order: 12
 ---
 
 :::note[Marker CRM Pro]

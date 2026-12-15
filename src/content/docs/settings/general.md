@@ -2,7 +2,7 @@
 title: General
 description: How dates and amounts read in the CRM, and what a WordPress user account does to its contact.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 The General screen sets how dates and amounts read across the CRM, and how WordPress user

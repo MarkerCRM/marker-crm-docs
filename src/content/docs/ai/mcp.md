@@ -2,7 +2,7 @@
 title: MCP server
 description: Let Claude, ChatGPT, Cursor and other AI clients work with your CRM, with the rights of the user they sign in as.
 sidebar:
-  order: 5
+  order: 2
 ---
 
 The MCP server lets an AI client work with Marker CRM. Ask Claude "how many contacts joined
@@ -10,7 +10,7 @@ this month and who opened last week's newsletter?" or "tag everyone from Acme as
 answers from your CRM. MCP (Model Context Protocol) is the standard most AI clients use to
 connect to other tools.
 
-It is part of the [AI Assistant](/add-ons/ai/), off until you turn it on, and it needs WordPress
+It is part of the [AI Assistant](/ai/assistant/), off until you turn it on, and it needs WordPress
 6.9 or later.
 
 ## What an AI client can do

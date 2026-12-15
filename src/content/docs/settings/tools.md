@@ -2,7 +2,7 @@
 title: Tools
 description: Check that background work is running, retry failed jobs, copy the system report, repair the database and read the system log.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 Tools is where you check that the CRM is healthy: whether background work runs, what failed, what
