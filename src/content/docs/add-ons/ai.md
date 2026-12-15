@@ -160,7 +160,8 @@ so you can stop one without the others.
    and Marker CRM keeps only a fingerprint of it.
 3. Under **Connect a client**, choose your client and click the copy icon. The token is already
    in what you copy, until you leave the page:
-   - **Claude Code**: run the command in a terminal. Claude Code can also sign in like Claude.ai:
+   - **Claude Code**: run the command in a terminal. It adds the server for every folder you
+     open Claude Code in, not only the current one. Claude Code can also sign in like Claude.ai:
      add the server without the header and it opens your site to **Allow** it.
    - **Claude Desktop**: paste it into `claude_desktop_config.json` (**Settings → Developer →
      Edit Config**) and restart Claude Desktop. It needs [Node.js](https://nodejs.org).
@@ -219,7 +220,8 @@ revoking it does not sign out your other clients.
 - **"This connection request is not valid"**: start connecting again from the AI client.
 - **The setup shows "This site is local"**: Claude.ai and ChatGPT cannot reach a site on your own
   computer or network. Claude Desktop's setup accepts the site's self-signed certificate; remove
-  that line on a live site.
+  that line on a live site. Claude Code and Cursor refuse a self-signed certificate until
+  `NODE_EXTRA_CA_CERTS` points to its file.
 - **A tool says Marker CRM could not do that**: turn on **Recording** in **Settings → Tools →
   System log** and try again; the reason is then listed there. Nothing is recorded while it is off.
 
