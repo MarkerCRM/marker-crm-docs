@@ -60,9 +60,10 @@ click the copy icon: each one shows what to copy and where it goes.
 
 ## Connect Claude.ai
 
-Claude.ai, and the Claude desktop and mobile apps once it is added there, connect by signing in,
-with no token to copy. Your site must be reachable from the internet, and its permalinks must be
-other than **Plain** (**Settings → Permalinks**).
+Claude connects by signing in, with no token to copy. Claude on the web and the Claude desktop app
+share their connectors: add Marker CRM in either one and it is there in both, and in the mobile app.
+Your site must be reachable from the internet, and its permalinks must be other than **Plain**
+(**Settings → Permalinks**).
 
 1. Under **Connect a client**, choose **Claude.ai** and click the copy icon beside the server
    address.
@@ -162,7 +163,7 @@ Revoke it there to sign it out. Connecting the same app again replaces its old e
 
 ## Make an access token
 
-Claude Code, Claude Desktop and other clients sign in with an **access token**: a key that acts
+Claude Code, Cursor and other clients can sign in with an **access token**: a key that acts
 as you, so it can do only what you may do in the CRM. Make one token for each client, so you can
 stop one without the others.
 
@@ -210,13 +211,6 @@ claude mcp remove mcrm-yoursite -s user
 Then run the new command from the plugin screen, and `claude mcp list` to check it shows
 **Connected**.
 
-## Connect Claude Desktop
-
-1. [Make an access token](#make-an-access-token), then choose **Claude Desktop** and copy the setup.
-2. In Claude Desktop, open **Settings → Developer → Edit Config** and paste it into
-   `claude_desktop_config.json`.
-3. Restart Claude Desktop. It needs [Node.js](https://nodejs.org).
-
 ## Connect another client
 
 Choose **Other**. It gives the server address and, once you
@@ -241,7 +235,6 @@ signs the app out at once; removing it from the app stops it trying again.
 | **Claude.ai** | **+ → Plugins → Add or manage plugins**, click **…** beside Marker CRM and remove it. |
 | **ChatGPT** | **Plugins** in the sidebar, open Marker CRM and remove it. |
 | **Claude Code** | `claude mcp remove <name> -s user`. `claude mcp list` shows the names. |
-| **Claude Desktop** | **Settings → Developer → Edit Config**, delete the Marker CRM entry, save and restart. |
 | **Cursor** | **Cursor Settings → MCP**, then delete the Marker CRM entry from `mcp.json` and save. |
 | **Other apps** | Remove the server from the app's MCP settings. |
 
@@ -297,8 +290,7 @@ revoking it does not sign out your other clients.
   one and put every server inside it.
 - **"This connection request is not valid"**: start connecting again from the AI client.
 - **The setup shows "This site is local"**: Claude.ai and ChatGPT cannot reach a site on your own
-  computer or network. Claude Desktop's setup accepts the site's self-signed certificate; remove
-  that line on a live site. Claude Code and Cursor refuse a self-signed certificate until
+  computer or network. Claude Code and Cursor refuse a self-signed certificate until
   `NODE_EXTRA_CA_CERTS` points to its file.
 - **A tool says Marker CRM could not do that**: turn on **Recording** in **Settings → Tools →
   System log** and try again; the reason is then listed there. Nothing is recorded while it is off.
