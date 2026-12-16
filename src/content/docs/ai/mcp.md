@@ -64,25 +64,84 @@ Claude.ai, and the Claude desktop and mobile apps once it is added there, connec
 with no token to copy. Your site must be reachable from the internet, and its permalinks must be
 other than **Plain** (**Settings → Permalinks**).
 
-1. Under **Connect a client**, choose **Claude.ai** and copy the server address.
-2. In Claude, open **Settings → Connectors → Add custom connector** and paste the address.
-3. Claude opens your site. Sign in to WordPress if asked, read what it may do, and click
+1. Under **Connect a client**, choose **Claude.ai** and click the copy icon beside the server
+   address.
+
+   ![The Connect a client card with Claude.ai chosen and the server address marked](/images/ai/mcp-claude-copy.png)
+
+2. In Claude, click **+** below the message box, then **Plugins → Add or manage plugins**.
+
+   ![Claude's + menu open on Plugins, with Add or manage plugins marked](/images/ai/mcp-claude-plugins-menu.png)
+
+3. Open the **Connectors** tab, click the arrow beside **Add** and choose **Add custom connector**.
+
+   ![Claude's Plugins page with the Connectors tab and Add custom connector marked](/images/ai/mcp-claude-add-connector.png)
+
+4. Paste the address under **Server URL** and click **Continue**.
+
+   ![The Add custom connector dialog with the server address pasted and Continue marked](/images/ai/mcp-claude-server-url.png)
+
+5. Claude reads the name, **Marker CRM**, and finds the sign-in, **OAuth**, by itself. Click
+   **Add**.
+
+   ![The second step of Add custom connector: name Marker CRM, sign-in method OAuth detected, and Add marked](/images/ai/mcp-claude-confirm.png)
+
+6. Claude opens your site. Sign in to WordPress if asked, read what it may do, and click
    **Allow**.
-4. You are taken back to Claude, and Marker CRM's tools are ready.
+
+   ![Marker CRM's sign-in page: Claude wants to use Marker CRM as admin, with Cancel and Allow](/images/ai/mcp-allow.png)
+
+7. Back in Claude, you see **Connected to Marker CRM**.
+
+   ![Claude's Plugins page with Marker CRM listed as a custom connector and the message Connected to Marker CRM](/images/ai/mcp-claude-connected.png)
+
+Now ask Claude about your CRM, such as "show my tags and lists". The first time it uses a tool,
+Claude asks you: choose **Allow once**, or **Always allow** for that tool.
+
+![Claude asking to use Get the CRM context from Marker CRM, with Deny, Always allow and Allow once](/images/ai/mcp-claude-approve-tool.png)
+
+![Claude's answer: the CRM's tags and lists in two tables, with their contacts](/images/ai/mcp-claude-answer.png)
 
 ## Connect ChatGPT
 
-ChatGPT connects by signing in too, and needs a paid plan. The same rules about a public site and
-permalinks apply.
+ChatGPT connects by signing in too. The same rules about a public site and permalinks apply.
 
 1. Under **Connect a client**, choose **ChatGPT** and copy the server address.
-2. In ChatGPT, open **Settings → Apps & Connectors → Advanced settings** and turn on **Developer
-   mode**.
-3. Click **Create**, paste the address as the server URL, choose **OAuth** and create it.
-4. ChatGPT opens your site. Sign in if asked and click **Allow**.
-5. In a chat, open **+ → Developer mode** and turn on Marker CRM.
 
-ChatGPT renames these menus from time to time; look for adding a custom MCP server.
+   ![The Connect a client card with ChatGPT chosen and the server address marked](/images/ai/mcp-chatgpt-copy.png)
+
+2. In ChatGPT, click **Plugins** in the sidebar, click the arrow beside **Add**, and choose
+   **Add custom MCP server**.
+
+   ![ChatGPT's Plugins page with Plugins in the sidebar and Add custom MCP server marked](/images/ai/mcp-chatgpt-add.png)
+
+3. Fill in the form:
+   - **Name**: Marker CRM.
+   - **Connection**: keep **Server URL** and paste the address.
+   - **Authentication**: **OAuth**. Leave **Advanced OAuth settings** as they are.
+   - Tick **I understand and want to continue**, then click **Create as a plugin**.
+
+   ![ChatGPT's new MCP server form with the name, the server address, the I understand box and Create as a plugin marked](/images/ai/mcp-chatgpt-form.png)
+
+4. Click **Continue to Marker CRM**.
+
+   ![ChatGPT's Marker CRM card with Continue to Marker CRM marked](/images/ai/mcp-chatgpt-continue.png)
+
+5. Your site opens. Sign in if asked and click **Allow**.
+
+   ![Marker CRM's sign-in page: ChatGPT wants to use Marker CRM as admin, with Cancel and Allow](/images/ai/mcp-chatgpt-allow.png)
+
+6. In a chat, click **+** and choose **Marker CRM**, then ask your question.
+
+   ![ChatGPT's + menu with Marker CRM marked at the bottom](/images/ai/mcp-chatgpt-pick.png)
+
+ChatGPT asks before it runs a tool that changes something, and Marker CRM shows you what will
+happen before anything is sent or deleted:
+
+![ChatGPT showing a test email it wrote, marked Awaiting confirmation, and asking Should I send this email now?](/images/ai/mcp-chatgpt-confirm.png)
+
+If you do not see **Add custom MCP server**, your ChatGPT plan or workspace may not allow custom
+servers; ask your workspace admin. ChatGPT renames these menus from time to time.
 
 ## Connect Cursor
 
@@ -123,12 +182,33 @@ username.
 
 ## Connect Claude Code
 
-1. [Make an access token](#make-an-access-token), then choose **Claude Code** and copy the command.
+1. [Make an access token](#make-an-access-token), then choose **Claude Code** and click the copy
+   icon. The command already holds the token you just made.
+
+   ![The Connect a client card with Claude Code chosen and the claude mcp add command marked](/images/ai/mcp-claude-code-command.png)
+
 2. Run it in a terminal. It adds the server for every folder you open Claude Code in.
 3. Run `claude mcp list`: Marker CRM shows **Connected**.
+4. Start `claude` and ask, for example, "create a tag hello in Marker CRM". The tag appears in
+   **Contacts → Tags**.
+
+   ![Marker CRM's Tags list with the new tag hello marked](/images/ai/mcp-claude-code-result.png)
 
 Claude Code can also sign in like Claude.ai: add the server without the `--header` part, and it
 opens your site to **Allow** it.
+
+### Replace the token
+
+Claude Code keeps one entry per name, so running the command again says **already exists**. To
+use a new token, remove the old entry first. The name is the one after `--transport http` in the
+command, such as `mcrm-yoursite`:
+
+```bash
+claude mcp remove mcrm-yoursite -s user
+```
+
+Then run the new command from the plugin screen, and `claude mcp list` to check it shows
+**Connected**.
 
 ## Connect Claude Desktop
 
@@ -146,6 +226,27 @@ client that connects to a server address and lets you add a header can use them.
 Not every client reads the same file layout. Where a client has its own command or screen for
 adding an HTTP MCP server, such as **MCP: Add Server** in VS Code, use that with the address; a
 client that supports signing in then opens your site to **Allow** it.
+
+## Disconnect a client
+
+Do both: remove the server from the app, and revoke its access in Marker CRM. Revoking alone
+signs the app out at once; removing it from the app stops it trying again.
+
+1. In Marker CRM, under **Access tokens**, click the bin icon beside the app or token and
+   **Revoke** it. Apps you allowed are listed as **Connected app**.
+2. Remove the server from the app:
+
+| App | How to remove it |
+|---|---|
+| **Claude.ai** | **+ → Plugins → Add or manage plugins**, click **…** beside Marker CRM and remove it. |
+| **ChatGPT** | **Plugins** in the sidebar, open Marker CRM and remove it. |
+| **Claude Code** | `claude mcp remove <name> -s user`. `claude mcp list` shows the names. |
+| **Claude Desktop** | **Settings → Developer → Edit Config**, delete the Marker CRM entry, save and restart. |
+| **Cursor** | **Cursor Settings → MCP**, then delete the Marker CRM entry from `mcp.json` and save. |
+| **Other apps** | Remove the server from the app's MCP settings. |
+
+To move an app to a new token, revoke the old one, [make a new one](#make-an-access-token), and
+replace the server in the app as above.
 
 ## Use it from your own code with the Claude API
 
@@ -188,10 +289,10 @@ revoking it does not sign out your other clients.
   site is blocking AI agents after the sign-in, most often Cloudflare's **Block AI bots** setting
   or a bot-blocking rule in a security plugin. Allow requests to `/wp-json/markercrm/mcp` from AI
   agents, then reconnect.
-- **Claude Code says "already exists", or keeps failing after you made a new token**: it holds an
-  older entry under the same name. Run `claude mcp remove <name>` (the name is in the command you
-  copied), then run the new command. An entry added in one folder wins over the one for every
-  folder: `claude mcp list` shows the one in use.
+- **Claude Code says "already exists"**: see [Replace the token](#replace-the-token).
+- **Claude Code still fails after you replaced the token**: an older entry added in one folder
+  wins over the one for every folder. In that folder, run `claude mcp remove <name> -s local`,
+  then `claude mcp list` again.
 - **Cursor shows an error after you paste**: the file probably has two `"mcpServers"` blocks. Keep
   one and put every server inside it.
 - **"This connection request is not valid"**: start connecting again from the AI client.

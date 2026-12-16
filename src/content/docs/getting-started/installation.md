@@ -45,6 +45,8 @@ It has four steps.
    starts the move in the background and closes the guide: your business details, sender and other settings come
    with it, filling only what is still empty here, so there is no other step. To choose what comes across, use
    [Import](/contacts/import/#move-from-fluentcrm) instead.
+
+   ![The Welcome step with the Moving from FluentCRM? card: what comes across with each count, what stays in FluentCRM, and Move everything and finish setup](/images/getting-started/setup-welcome-move.png)
 2. **Business**: **Logo**, **Business name**, **Email address**, **Street address**, **City**, **Postcode** and
    **Country**. They go in your email footer. Name and email address are required.
 
