@@ -12,7 +12,7 @@ Deal reports need Marker CRM Pro and the [Deals](/sales/deals/) add-on. Without 
 
 The deal report shows where your sales stand. Open **Reports → Deals**.
 
-![The deal report for the Wholesale accounts pipeline: five cards, the forecast and won and lost charts, lost reasons, win rate, and the stage cards](/images/reports/deals-report.png)
+![The deal report for the Wholesale accounts pipeline: the Open pipeline, Weighted forecast, Won value, Win rate and Average sales cycle cards, then the Forecast by close month and Won and lost by month charts](/images/reports/deals-report.png)
 
 ## Choose what to read
 

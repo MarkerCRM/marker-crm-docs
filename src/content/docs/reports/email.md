@@ -13,7 +13,7 @@ free.
 The email report adds up the emails you sent to contacts in a period, and compares them with an earlier one. Open
 **Reports → Email**.
 
-![The email report for the last 30 days: the six cards, the Email activity chart with All email chosen, and Best time to send](/images/reports/email-report.png)
+![The email report for the last 30 days: the Sent, Delivered, Open rate, Click rate, Bounce rate and Unsubscribe rate cards, then the Email activity chart with All email chosen](/images/reports/email-report.png)
 
 ## Choose the period
 

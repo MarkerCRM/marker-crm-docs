@@ -13,7 +13,7 @@ own report stay free.
 The contact report shows whether your list is growing and how engaged it is. Open **Reports**. The **Contacts** tab
 opens first.
 
-![The contact report for the last 30 days: the four growth cards, the List growth chart, and where new contacts came from and their countries](/images/reports/contacts-report.png)
+![The contact report for the last 30 days: the Added, Unsubscribed, Net growth and Churn rate cards, then the List growth chart against the period before](/images/reports/contacts-report.png)
 
 ## Choose the period
 
