@@ -23,7 +23,7 @@ move or rename these without changing those links in the same release:
 `/emails/campaigns/` · `/emails/sequences/` · `/emails/templates/` · `/emails/patterns/` · `/emails/log/` ·
 `/automations/` · `/automations/activity/` · `/sales/deals/` (`#deal-settings`) · `/sales/tasks/` ·
 `/messaging/` · `/reports/contacts/` · `/reports/email/` · `/reports/deals/` ·
-`/reports/store/` (`#woocommerce`, `#easy-digital-downloads`, `#fluentcart`) ·
+`/reports/store/` (`#woocommerce`, `#easy-digital-downloads`, `#fluentcart`) · `/reports/abandoned-carts/` ·
 `/integrations/` · `/integrations/woocommerce/` · `/integrations/edd/` · `/integrations/fluentcart/` ·
 `/integrations/surecart/` · `/integrations/voxel/` · `/integrations/forms/` (one anchor per form plugin) ·
 `/integrations/lms-membership/` (one anchor per plugin) · `/integrations/webhooks/` ·

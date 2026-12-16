@@ -15,7 +15,7 @@ A store report, **Customers & revenue**, shows which customers are new, returnin
 emails sold. Open **Reports** and choose your store's tab: **WooCommerce**, **EDD** or **FluentCart**. Every store
 shows the same report. The differences are below.
 
-![The Customers & revenue report, with all-time cards, the revenue chart and the customer stages](/images/placeholder.svg)
+![The Customers & revenue report for a WooCommerce store: all-time cards for revenue, orders, average order, customers, spend per customer and email revenue, the revenue chart against the previous period, the comparison by day, top selling products and the customer stages](/images/reports/store-report.png)
 
 ## Read the totals
 
