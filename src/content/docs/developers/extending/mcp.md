@@ -44,6 +44,11 @@ session. Clients on MCP 2024-11-05 to 2025-11-25 start with `initialize`; on 202
 | `marker-crm/list-automations` | `view_automations` | No |
 | `marker-crm/get-automation-report` | `view_automations` | No |
 | `marker-crm/get-dashboard` | `manage_dashboard` | No |
+| `marker-crm/list-tasks` | `view_tasks`, with Tasks on. Yours unless `everyone`, which needs `manage_tasks` | No |
+| `marker-crm/create-task` | `edit_tasks`, with Tasks on; a linked record also needs its `view_` right | Yes, and can start automations |
+| `marker-crm/complete-task` | `edit_tasks`, with Tasks on, for a task you may change | Yes, and can start automations |
+| `marker-crm/find-deals` | `view_deals`, with Deals on; only pipelines your team may see | No |
+| `marker-crm/update-deal` | `edit_deals`, with Deals on; only pipelines your team may see | Moves, wins or loses an open deal, and can start automations |
 
 `change-tags-and-lists` takes `contact_ids` or a `filter` (`search`, `status`, `tags`, `lists`,
 as `find-contacts` reads them), never both. With `dry_run` it returns the number of contacts and
