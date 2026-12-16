@@ -13,7 +13,7 @@ keeping carts.
 **Reports → Abandoned carts** shows how much was left behind and how much came back, for the dates you choose at the
 top right.
 
-![The Abandoned carts report for a WooCommerce store: Recovered $1,285.00 from 15 carts, Waiting to be recovered, Lost, a 57.7% Recovery rate, the Carts left chart by day, the products Left behind most, and the list of carts with their shopper, items, total and status](/images/add-ons/carts-report.png)
+![The Abandoned carts report for a WooCommerce store: Recovered $1,285.00 from 15 carts, Waiting to be recovered, Lost, a 57.7% Recovery rate and Still being filled, then the Carts left chart by day in green, orange and red](/images/add-ons/carts-report.png)
 
 - **Recovered**, **Waiting to be recovered** and **Lost**: what those carts were worth, and how many there were.
 - **Recovery rate**: recovered carts out of recovered and lost ones. Carts still waiting do not count yet.
