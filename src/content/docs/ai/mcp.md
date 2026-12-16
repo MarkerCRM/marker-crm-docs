@@ -31,6 +31,8 @@ It is part of the [AI Assistant](/ai/assistant/), off until you turn it on, and 
 | **Delete tags or lists, or a campaign** ✋ | |
 | List automations and read an automation's report | |
 | Read the dashboard's numbers | |
+| List your tasks, add a task on a contact, company or deal, and mark one done, when **Tasks** is on | Delete a task |
+| Find deals, move one to another stage, and mark it won or lost, when **Deals** is on | Delete a deal or reopen a closed one |
 
 Your AI client may also offer four ready-made tasks (MCP prompts), usually from a **+** or **/**
 menu: **Weekly CRM report**, **Review a campaign**, **Explain an automation** and **Brief me
