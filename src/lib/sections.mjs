@@ -50,15 +50,6 @@ export const sidebarTopics = () => sections.map(({id, label, link, groups, links
     ],
 }));
 
-// The pages people look for most, listed on the home page.
-export const popularPages = [
-    {title: 'Import contacts from a CSV', url: '/contacts/import/'},
-    {title: 'Send your first campaign', url: '/emails/campaigns/'},
-    {title: 'Start an automation from a recipe', url: '/automations/'},
-    {title: 'Turn on double opt-in', url: '/settings/opt-in/'},
-    {title: 'Edit a live automation safely', url: '/automations/going-live/'},
-];
-
 /** Where a page sits, for a search result: `/contacts/tags/` → ['Guides', 'Contacts']. */
 export const breadcrumbFor = (pathname) => {
     const path = pathname.replace(/^\/|\/$/g, '');
