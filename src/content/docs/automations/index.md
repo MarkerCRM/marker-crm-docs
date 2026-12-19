@@ -95,3 +95,4 @@ A birthday automation fires every year, but with **Skip them** each contact only
 - **Duplicate** makes a draft copy named "… (copy)" and opens it in the builder.
 - **Activate** from the list runs the same checks as the builder. If something is unfinished, the automation stays off and the message names what to finish.
 - An automation that uses a trigger or step from a deactivated plugin cannot be turned on until that plugin is back.
+- If that plugin, or Marker CRM Pro, is turned off while contacts are in the automation, each one waits at the step that needs it, and its run says **Waiting** and why. They go on from that step when it is back. To let them go on without it, remove the step: everyone waiting there moves to the next one.
