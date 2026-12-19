@@ -16,7 +16,7 @@ Open **Automations** in the sidebar. Each row shows the automation's name with i
 ![The Automations list with New automation outlined, and numbered markers on the on/off switch, a row menu and the Activity tab](/images/automations/automations-list.png)
 
 1. The switch beside the status turns a live automation off (**Paused**) or back on. A draft has no switch: it goes live through its review.
-2. The row menu (**⋮**) has **Edit**, **View report** (not for drafts), **Duplicate**, **Activate** or **Pause**, and **Delete**.
+2. The row menu (**⋮**) has **Edit**, **View report** (not for drafts), **Duplicate**, **Export**, **Activate** or **Pause**, and **Delete**.
 3. **Activity** lists every contact's run across all automations. See [Activity](/automations/activity/).
 
 Above the table:
@@ -50,6 +50,17 @@ A recipe arrives with its steps and emails written. Anything only you can decide
 | **Abandoned cart reminder** <span class="pro-tag">Pro</span> | Three emails over three days to shoppers who left a cart, one recipe per store. Shown while the [Abandoned carts](/add-ons/abandoned-carts/) add-on is on. |
 
 A recipe only shows when everything it uses is available on your site.
+
+## Export and import
+
+**Export**, in a row's menu or the builder's **⋮**, saves the automation as a `.json` file: its trigger, steps, emails and settings. Contacts, runs and reports stay behind, and a webhook's secret header goes out blank.
+
+**Import** <span class="pro-tag">Pro</span>, beside **New automation**, brings such a file in, from this site or another. Drop the file on **Import an automation**, and it opens in the builder as a draft named "… (imported)". Nothing runs until you check it and turn it on.
+
+- Tags, lists and anything else it picked are matched by name, capital letters aside. Nothing is created for you.
+- A step whose tag, list or other required choice your site does not have is kept with that choice empty. The builder's checklist shows it, and the automation cannot be turned on until you pick one.
+- A rule (**Only if**, an **If / else** path, **Stop early**), or an optional choice such as **Only these roles**, that names something your site does not have stops the import, and the message names them. Create them, then import again: left out, they would let everyone through.
+- A file that uses a trigger or step your site cannot run, such as one from a plugin that is not active, is not imported. The message names what it needs.
 
 ## Draft, Active and Paused
 

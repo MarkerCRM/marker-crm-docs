@@ -191,7 +191,12 @@ answers 404. The endpoint needs the `edit_automations` capability.
 
 These need no registration and can be named in any field: `tags`, `lists`, `companies`,
 `campaigns`, `automations`, `sequences` and `roles` (WordPress roles). `tags` and `lists` also
-let the person create a new one from the field. Marker CRM Pro adds `grantable_roles`, the
+let the person create a new one from the field.
+
+A field with a `source` is what makes a step travel between sites: an
+[export](/developers/reference/rest-api/) writes each chosen value's label beside it, and an import finds
+the value with that label through the same source's `search`. A source of your own works the same way, so
+`search` should find an item by its full label. Marker CRM Pro adds `grantable_roles`, the
 roles that cannot run the site.
 
 ## Required

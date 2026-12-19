@@ -611,11 +611,13 @@ An import's own routes (`imports/{id}…`) answer only the user who opened it, o
 | `POST` | `automations/activity/delete` | Delete up to 500 runs and their history, by `ids` | `delete_automations` |
 | `GET` | `automations/recipes` | Ready-made automations | `edit_automations` |
 | `POST` | `automations/recipes/{key}` | Create one from a recipe | `edit_automations` |
+| `POST` <span class="pro-tag">Pro</span> | `automations/import` | Create a draft from an exported `file` (its JSON, at most 2 MB). `422`, creating nothing, for a file that is not an export, a newer `version`, a trigger or step this site lacks, or a rule or optional field naming something this site lacks. `201` answers `{id, emptied}`, the labels of required picks left empty | `edit_automations` |
 | `GET` · `PUT` · `DELETE` | `automations/{id}` | Read, save, delete. A save over someone else's newer one answers `409` | `view_` · `edit_` · `delete_automations` |
 | `POST` | `automations/{id}/status` | Turn on, pause, or set to draft | `edit_automations` |
 | `PUT` · `DELETE` | `automations/{id}/draft` | Save or discard a live automation's draft | `edit_automations` |
 | `POST` | `automations/{id}/publish` | Publish the draft | `edit_automations` |
 | `POST` | `automations/{id}/duplicate` | Copy it | `edit_automations` |
+| `GET` | `automations/{id}/export` | `{name, contents}`: the automation as a JSON file, each picked id beside its label in `refs`, secret fields blank | `edit_automations` |
 | `POST` | `automations/{id}/test-email` | Send an email step as a test; see [Test emails](#test-emails) | `edit_automations` |
 | `POST` | `automations/{id}/test-run` | Walk the flow for one `contact_id` as a preview, with unsaved `triggers`, `settings` and `steps` | `edit_automations`, `view_contacts` |
 | `POST` <span class="pro-tag">Pro</span> | `automations/{id}/test-webhook` | Send a webhook step as a test | `edit_automations` |
