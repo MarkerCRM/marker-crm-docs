@@ -1,6 +1,6 @@
 ---
 title: Templates
-description: Whole emails to start from, built-in or your own, sorted by category and moved between sites as .json files.
+description: Whole emails to start from, added from the template library or made yourself, sorted by category and moved between sites as .json files.
 sidebar:
   order: 2
 ---
@@ -8,30 +8,21 @@ sidebar:
 A template is a whole email to start from: its blocks, design and footer. Starting from one copies it, so changing the
 template later changes none of the emails made from it. Templates live under **Emails → Templates**.
 
-![The Templates list with your own templates first and the built-in ones after, the Type and Category filters, and the Import and New template buttons](/images/emails/templates-list.png)
+![The Templates list with the Category filter and the Import and Add template buttons](/images/emails/templates-list.png)
 
 ## Find a template
 
-The list shows each template's **Name** with its category, its **Type**, how many campaigns **Used** it, and when it
-was **Last modified**. Your own templates come first. To narrow it:
+The list shows each template's **Name** with its category, how many campaigns **Used** it, and when it was **Last
+modified**. To narrow it, choose a **Category**. **Search templates…** looks at names and categories. Click the eye on a row to preview the template.
 
-1. **Type**: **All**, **Built-in** or **Custom**.
-2. **Category**: any category in use. Built-in templates use **Onboarding**, **Updates**, **Product news**,
-   **Promotion** and **Personal note**.
+Marker CRM ships no templates of its own: add ready-made ones from the [template library](#add-a-template-from-the-library-or-from-scratch),
+or make your own. Every template in the list is yours to edit, duplicate, export or delete.
 
-**Search templates…** looks at names and categories. Click the eye on a row to preview the template.
-
-## Built-in and your own
-
-Marker CRM comes with five built-in templates: **Welcome**, **Newsletter**, **Announcement**, **Special offer** and
-**Plain letter**. You cannot edit or delete them. To change one, choose **Duplicate** from its **⋮** menu and edit the
-copy. Your own templates are marked **Custom**.
-
-![A custom template's ⋮ menu open, with Edit, Use in a campaign, Duplicate, Export and Delete](/images/emails/templates-row-menu.png)
+![A template's ⋮ menu open, with Edit, Use in a campaign, Duplicate, Export and Delete](/images/emails/templates-row-menu.png)
 
 ## Make a template
 
-- **From scratch:** click **New template**, click the pencil to name it, choose or type a **Category** in the toolbar,
+- **From scratch:** click **Add template**, then **Start from scratch**, click the pencil to name it, choose or type a **Category** in the toolbar,
   write it and click **Save template**.
 - **From an email you are writing:** in the block editor, choose **Save as template** from the **⋮** menu. Give it a
   **Name** and a **Category** and click **Save template**.
@@ -52,34 +43,43 @@ Typing a new category creates it. A template without one shows **Uncategorized**
 ![The Manage categories drawer listing each category with how many templates use it, and rename and remove buttons](/images/emails/templates-categories.png)
 
 Renaming moves every one of your templates in that category. Removing it keeps the templates, with no category.
-Built-in templates keep their own categories.
 
 ## Use a template
 
 - **In a new campaign:** choose **Use in a campaign** from the template's **⋮** menu.
 - **In any email:** click **Templates** in the editor toolbar, pick one and click **Use this template**.
 
-![The Start from a template drawer showing the Northwind templates and the built-in ones as previews](/images/emails/template-picker.png)
+![The Start from a template drawer showing the Northwind templates as previews](/images/emails/template-picker.png)
 
 :::caution
 **Use this template** replaces what is already written in the email. The subject, audience and schedule stay.
 :::
 
-## Export and import
+## Add a template from the library or from scratch
 
-To copy a template to another site:
+Click **Add template** on **Emails → Templates**. The **Add a template** drawer shows:
 
-1. Choose **Export** from the template's **⋮** menu. A `.json` file downloads.
-2. On the other site, open **Emails → Templates** and click **Import**.
-3. Drop the `.json` file in the drawer, or click **Browse files**.
+- **Start from scratch**, the first card: a blank email in the block editor.
+- **The template library**: ready-made emails published on markercrm.com, such as a welcome, a newsletter, a sale, a review request and a birthday, each shown as a picture of the email. Search them or filter by **Category**. Point at a template to see **Import**, which adds it, and **Preview**, which opens a page on markercrm.com showing the template and when to use it (only for templates that have one). The library shows 15 templates a page.
 
-![The Import a template drawer with the drop area, Where the file comes from and What it holds](/images/emails/templates-import.png)
+![The Add a template drawer with search and Category at the top, then Start from scratch and the library as pictures of each email](/images/emails/templates-import.png)
 
-The template is added with its name, category and email, ready to edit. One template goes in each file.
+A library template is added to your own with its name, category and email, and opens in the editor ready to change. Its images keep their addresses, so they show exactly as they do in the library.
+
+Most templates are free. A template marked **Pro** is added with [Marker CRM Pro](/add-ons/); without it, clicking one shows what Pro adds instead.
+
+## Import a file
+
+Click **Import** on **Emails → Templates** and choose a `.json` file exported from Marker CRM, from this site or another. To get one, choose **Export** from a template's **⋮** menu. The template is added to your list.
+
+:::note
+The library is fetched from markercrm.com only when you open it. The request sends nothing about your site: no address, email, contacts or licence key. While it is open, your browser shows the template pictures from markercrm.com.
+:::
 
 ## Good to know
 
-- **Import** takes only files exported from Marker CRM. Files from other email tools are not accepted.
+- **Import a file** takes only files exported from Marker CRM. Files from other email tools are not accepted.
+- If the library cannot be reached, the drawer says so with **Try again**. Importing a file and starting from scratch still work.
 - Images in an imported template are linked, not copied. They show for as long as the first site keeps them.
 - Deleting a template cannot be undone. Emails already made from it keep their content. Tick several to delete them together.
 - Templates are written with blocks. **Save as template** is not offered in the Text or Custom HTML editor.

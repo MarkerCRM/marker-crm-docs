@@ -680,6 +680,8 @@ made-up cart, never a shopper's.
 | `GET` · `POST` | `templates` | List (`channel`, `type`, `category`, `search`; `meta.counts`, `meta.categories`); create | writer |
 | `POST` | `templates/bulk` | `action: delete` on up to 500 `ids`. A template in use is refused | deleter |
 | `POST` | `templates/import` | Create one from an exported `template` | writer |
+| `GET` | `templates/library` | The markercrm.com library, a page at a time, without content: each with its `thumbnail` (the picture's address on markercrm.com), `preview` (a page about it, or empty), its `plan` (`free`, `pro`) and `locked` (a Pro template without Pro); `search`, `category`, `page`, `per_page`; `meta.total` and `meta.categories`. 502 when it cannot be reached | writer |
+| `POST` | `templates/library/{slug}/import` | Add a library template to the site's own, saved like a new template with its images as written; 403 for a Pro template without Pro, 502 when its file cannot be downloaded | writer |
 | `GET` | `templates/categories` | The categories in use | writer |
 | `POST` | `templates/categories/rename` · `templates/categories/remove` | Rename `from` → `to`; take `name` off every template | writer |
 | `GET` | `templates/{key}` · `templates/{key}/preview` | Read; render | writer |
