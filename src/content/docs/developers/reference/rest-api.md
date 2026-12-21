@@ -672,9 +672,9 @@ made-up cart, never a shopper's.
 
 | Method | Path | Does | Capability |
 |---|---|---|---|
-| `POST` | `emails/render` | Render an email body to HTML, merge tags left as written | writer |
+| `POST` | `emails/render` | Render an email body as it is sent, with its footer; merge tags show their fallbacks | writer |
 | `POST` | `emails/block-preview` | Render one add-on email block, `name` and `attributes`, for the editor | writer |
-| `POST` | `emails/footer` | Render the footer | writer |
+| `POST` | `emails/footer` | Render the footer, business merge tags filled in | writer |
 | `GET` | `emails/action-links` | Action links an email can use: `search`, up to 20 | writer |
 | `GET` · `POST` | `templates` | List (`channel`, `type`, `category`, `search`; `meta.counts`, `meta.categories`); create | writer |
 | `POST` | `templates/bulk` | `action: delete` on up to 500 `ids`. A template in use is refused | deleter |
@@ -683,7 +683,7 @@ made-up cart, never a shopper's.
 | `POST` | `library/{type}/{slug}/import` | Add a library template through the same import as a file: an email template is saved as the site's own, an automation as a draft (`emptied` lists what was left to choose). 403 for a Pro template without Pro, 422 when the file is refused, 502 when it cannot be downloaded | writer (`email`), `edit_automations` (`automation`) |
 | `GET` | `templates/categories` | The categories in use | writer |
 | `POST` | `templates/categories/rename` · `templates/categories/remove` | Rename `from` → `to`; take `name` off every template | writer |
-| `GET` | `templates/{key}` · `templates/{key}/preview` | Read; render | writer |
+| `GET` | `templates/{key}` · `templates/{key}/preview` | Read; render as sent, with the footer and merge tag fallbacks | writer |
 | `GET` | `templates/{key}/export` | As a JSON file: `{name, contents}` | writer |
 | `POST` | `templates/{key}/duplicate` | Copy | writer |
 | `PUT` · `DELETE` | `templates/{id}` | Save; delete (`422` while in use) | writer · deleter |

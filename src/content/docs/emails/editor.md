@@ -99,7 +99,8 @@ To put several blocks under one rule, use a **Conditional section** block.
 
 Click **Preview** (the eye) to see the email as it will be sent. In a campaign, merge tags are filled with the first
 contact in the audience. With nobody in the audience yet, or without the **View** permission for **Contacts**, they
-show their fallbacks.
+show their fallbacks. A template, an automation email and an email to one contact are previewed with the fallbacks,
+since nobody in particular gets them yet. The footer and your logo always show.
 
 Click **Test email**, type an address in **Send to** and click **Send** to check it in a real inbox. The test is what
 is on screen now; it is not counted against the campaign, and its links are left alone so you can follow them.
