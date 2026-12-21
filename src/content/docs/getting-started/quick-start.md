@@ -82,7 +82,7 @@ follow opens and clicks.
 
 ## Next steps
 
-- Welcome new subscribers with an [automation](/automations/). The **Welcome series** recipe
+- Welcome new subscribers with an [automation](/automations/). The **Welcome series** template
   is a good first one.
 - Save your design as a [template](/emails/templates/) for the next campaign.
 

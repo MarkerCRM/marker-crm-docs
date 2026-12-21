@@ -609,8 +609,7 @@ An import's own routes (`imports/{id}…`) answer only the user who opened it, o
 | `GET` | `automations/activity` | Runs across every automation: `automation_id`, `status[]`, `search`, paged | `view_automations`, `view_contacts` |
 | `POST` | `automations/activity/cancel` | Take up to 500 active runs out, by `ids` | `edit_automations` |
 | `POST` | `automations/activity/delete` | Delete up to 500 runs and their history, by `ids` | `delete_automations` |
-| `GET` | `automations/recipes` | Ready-made automations | `edit_automations` |
-| `POST` | `automations/recipes/{key}` | Create one from a recipe | `edit_automations` |
+| `POST` | `automations/recipes/{key}` | Create a draft from an add-on's recipe (`marker_crm/automation_recipes`) | `edit_automations` |
 | `POST` <span class="pro-tag">Pro</span> | `automations/import` | Create a draft from an exported `file` (its JSON, at most 2 MB). `422`, creating nothing, for a file that is not an export, a newer `version`, a trigger or step this site lacks, or a rule or optional field naming something this site lacks. `201` answers `{id, emptied}`, the labels of required picks left empty | `edit_automations` |
 | `GET` · `PUT` · `DELETE` | `automations/{id}` | Read, save, delete. A save over someone else's newer one answers `409` | `view_` · `edit_` · `delete_automations` |
 | `POST` | `automations/{id}/status` | Turn on, pause, or set to draft | `edit_automations` |
@@ -680,8 +679,8 @@ made-up cart, never a shopper's.
 | `GET` · `POST` | `templates` | List (`channel`, `type`, `category`, `search`; `meta.counts`, `meta.categories`); create | writer |
 | `POST` | `templates/bulk` | `action: delete` on up to 500 `ids`. A template in use is refused | deleter |
 | `POST` | `templates/import` | Create one from an exported `template` | writer |
-| `GET` | `templates/library` | The markercrm.com library, a page at a time, without content: each with its `thumbnail` (the picture's address on markercrm.com), `preview` (a page about it, or empty), its `plan` (`free`, `pro`) and `locked` (a Pro template without Pro); `search`, `category`, `page`, `per_page`; `meta.total` and `meta.categories`. 502 when it cannot be reached | writer |
-| `POST` | `templates/library/{slug}/import` | Add a library template to the site's own, saved like a new template with its images as written; 403 for a Pro template without Pro, 502 when its file cannot be downloaded | writer |
+| `GET` | `library/{type}` | The markercrm.com library, `type` `email` or `automation`, a page at a time, without content: each with its `thumbnail` (the picture's address on markercrm.com), `preview` (a page about it, or empty), its `plan` (`free`, `pro`) and `locked` (a Pro template without Pro); `search`, `category`, `page`, `per_page`; `meta.total` and `meta.categories`. 502 when it cannot be reached | writer (`email`), `edit_automations` (`automation`) |
+| `POST` | `library/{type}/{slug}/import` | Add a library template through the same import as a file: an email template is saved as the site's own, an automation as a draft (`emptied` lists what was left to choose). 403 for a Pro template without Pro, 422 when the file is refused, 502 when it cannot be downloaded | writer (`email`), `edit_automations` (`automation`) |
 | `GET` | `templates/categories` | The categories in use | writer |
 | `POST` | `templates/categories/rename` · `templates/categories/remove` | Rename `from` → `to`; take `name` off every template | writer |
 | `GET` | `templates/{key}` · `templates/{key}/preview` | Read; render | writer |

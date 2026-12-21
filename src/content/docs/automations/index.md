@@ -1,6 +1,6 @@
 ---
 title: Automations
-description: What an automation is, how to start one from a recipe or from scratch, what Draft, Active and Paused mean, and what happens when someone triggers it twice.
+description: What an automation is, how to start one from a template or from scratch, what Draft, Active and Paused mean, and what happens when someone triggers it twice.
 sidebar:
   order: 1
 ---
@@ -31,25 +31,18 @@ Click a row to open it. A draft opens in the builder; anything else opens its [r
 ## Start an automation
 
 1. Go to **Automations** and click **New automation**.
-2. Under **How do you want to start?**, click **Start from scratch**, or pick a card under **Or start from a recipe**.
+2. Under **How do you want to start?**, pick **Start from scratch** or **Start from a template**.
 3. From scratch: choose a trigger in **What starts this automation?** Use the rail on the left or **Search triggers…** to find one.
-4. The builder opens on a new draft. Click the pencil beside the title to rename it.
+4. From a template: the **Automation templates** drawer opens. Hover over a template and click **Import**.
+5. The builder opens on a new draft. Click the pencil beside the title to rename it.
 
-![The New automation screen: Start from scratch at the top and recipe cards grouped under Onboarding, Nurture and Engagement](/images/automations/automation-start.png)
+The templates come from the Marker CRM library on markercrm.com, so new ones appear without updating the plugin. Search them or pick a **Category**; **Preview** opens a page about the template when it has one.
 
-A recipe arrives with its steps and emails written. Anything only you can decide, like which list or tag, is left empty and shows in the builder's checklist as something to fix. Each card says which trigger it uses and how many steps it has.
+An imported template arrives as a draft with its steps and emails written. Anything only you can decide, like which list or tag, is left empty and shows in the builder's checklist as something to fix. It never runs until you switch it on.
 
-| Recipe | What it does |
-|---|---|
-| **Welcome series** | Three emails over a week for everyone who joins a list. |
-| **Thanks for confirming** | A welcome the moment someone confirms their subscription. |
-| **New member onboarding** | Tags new WordPress users and welcomes them to their account. |
-| **Follow up on a tag** <span class="pro-tag">Pro</span> | Two emails a few days apart when a contact gets a tag. |
-| **Follow up on a click** <span class="pro-tag">Pro</span> | Tags contacts who click a link in an email, and follows up a day later. Needs click tracking on. |
-| **Birthday greeting** <span class="pro-tag">Pro</span> | An email on each contact's birthday. |
-| **Abandoned cart reminder** <span class="pro-tag">Pro</span> | Three emails over three days to shoppers who left a cart, one recipe per store. Shown while the [Abandoned carts](/add-ons/abandoned-carts/) add-on is on. |
+Each template is Free or <span class="pro-tag">Pro</span>. Without Marker CRM Pro, a Pro template opens the upgrade instead. A template that uses a trigger or step your site doesn't have, such as one from a plugin you don't use, is refused with a message naming it, and nothing is created.
 
-A recipe only shows when everything it uses is available on your site.
+If the library can't be reached, the screen says so with **Try again**; **Start from scratch** still works.
 
 ## Export and import
 

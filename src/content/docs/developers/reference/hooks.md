@@ -355,7 +355,7 @@ then any extra parameters.
 | `marker_crm/automation_actions` | Register actions. See [Actions](/developers/automations/actions/) | `array $actions` |
 | `marker_crm/automation_option_sources` | Register searchable pick lists. See [Settings fields](/developers/automations/fields/#option-sources) | `array $sources` |
 | `marker_crm/automation_categories` | The step picker's categories, in order | `string[]` (`email`, `sms`, `timing`, `contact`, `automation`, `wordpress`, `apps`) |
-| `marker_crm/automation_recipes` | The ready-made automations offered when creating one: key → `title`, `description`, `category`, `icon`, `trigger` (`['name', 'settings']`), `steps` (each `['type', 'label', 'settings']`) | `array $recipes` |
+| `marker_crm/automation_recipes` | An add-on's ready-made automations, made into a draft by `POST automations/recipes/{key}` (core ships none; the New automation screen shows the template library): key → `title`, `description`, `category`, `icon`, `trigger` (`['name', 'settings']`), `steps` (each `['type', 'label', 'settings']`) | `array $recipes` |
 | `marker_crm/automation_should_run_step` | Whether a step runs now. Return `false` to hold it for 15 minutes | `bool` (`true`), `AutomationStep $step, Contact $contact, AutomationSubscriber $run` |
 | `marker_crm/automation_powerful_capabilities` <span class="pro-tag">Pro</span> | Capabilities that keep a role from being handed out by an automation. A role holding any of them cannot be granted | `string[]` (`manage_options`, `edit_users` and other site-running capabilities) |
 
