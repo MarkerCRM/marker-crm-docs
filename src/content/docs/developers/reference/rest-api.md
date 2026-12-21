@@ -761,6 +761,7 @@ Every route here needs `manage_settings`.
 |---|---|---|
 | `GET` · `POST` | `settings/{group}` | Read, save a settings group: `business`, `general`, `email`, `optin`, `privacy`, `advanced`, and any an add-on adds. An unknown group answers `404` |
 | `GET` | `settings/email/bounces` | Each provider's bounce webhook URL |
+| `GET` | `settings/mailer` | The mailer plugin found now: `installed`, `plugin`, `settings_url`, `php_mail`, and the `suggested` one with its `install_url` when there is none |
 | `POST` | `settings/pages/preview` | Render a public page (`page`) with unsaved `values` |
 | `GET` · `POST` | `action-links` | List, create action links |
 | `PUT` · `DELETE` | `action-links/{id}` | Update, delete |
