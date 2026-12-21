@@ -30,11 +30,10 @@ Click a row to open it. A draft opens in the builder; anything else opens its [r
 
 ## Start an automation
 
-1. Go to **Automations** and click **New automation**.
-2. Under **How do you want to start?**, pick **Start from scratch** or **Start from a template**.
-3. From scratch: choose a trigger in **What starts this automation?** Use the rail on the left or **Search triggers…** to find one.
-4. From a template: the **Automation templates** drawer opens. Hover over a template and click **Import**. Its first card, **Start from scratch**, goes to choosing a trigger instead.
-5. The builder opens on a new draft. Click the pencil beside the title to rename it.
+1. Go to **Automations** and click **New automation**. A drawer opens with **Start from scratch** first, then the templates.
+2. From scratch: click **Start from scratch**, then choose a trigger in **What starts this automation?** Use the rail on the left or **Search triggers…** to find one.
+3. From a template: hover over a template and click **Import**.
+4. The builder opens on a new draft. Click the pencil beside the title to rename it.
 
 The templates come from the Marker CRM library on markercrm.com, so new ones appear without updating the plugin. Search them or pick a **Category**; **Preview** opens a page about the template when it has one.
 
