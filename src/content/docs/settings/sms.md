@@ -72,6 +72,12 @@ Replies and delivery updates come back through the webhook URLs. A site behind a
 localhost does not receive them.
 :::
 
+## Contacts
+
+| Setting | What it does |
+|---|---|
+| **Allow contacts with only a phone number** | Off by default. On, **Add contact** and imports take a phone number without an email, for example a WhatsApp-only list. Those contacts get texts and WhatsApp messages, never emails. Turning it off again leaves them as they are. |
+
 ## Good to know
 
 - Texts only reach contacts whose SMS or WhatsApp status is **Subscribed**. Each channel has its

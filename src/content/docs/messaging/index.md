@@ -85,6 +85,7 @@ contact does. Without it the inbox is read-only.
 
 ## Good to know
 
+- To import WhatsApp-only contacts from a CSV file, turn on **Allow contacts with only a phone number** on the settings' **Contacts** tab. A contact needs an email **or** a phone number then, and one with no email simply gets no emails. It is off by default.
 - A reply of **STOP** unsubscribes the contact from that channel. **START** subscribes them again.
 - Each contact's **Messages** tab shows every text to and from them on both channels.
 - Automations can **Send an SMS** or **Send a WhatsApp message**, and the **Message received** trigger starts one when

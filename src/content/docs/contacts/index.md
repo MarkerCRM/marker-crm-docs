@@ -49,7 +49,7 @@ The **×** at the left of the bar clears the selection.
 ## Add a contact
 
 1. Choose **New contact**. The form opens at the side of the screen.
-2. Enter the **Email**. It is the only required field.
+2. Enter the **Email**. It is the only required field. When **Allow contacts with only a phone number** is on in [SMS & WhatsApp](/messaging/) <span class="pro-tag">Pro</span> settings, a **Phone** will do instead: the contact then gets texts but no email.
 3. Fill in what else you know: **Prefix**, **First name**, **Last name**, **Phone**, **Date of birth**, and **Company** when Companies is on.
 4. Under **Segmentation**, set the **Status** and choose **Tags** and **Lists**. Type a new name to create a tag or list on the spot.
 5. Tick **Add address info** or **Add custom fields** to show those fields.

@@ -39,7 +39,7 @@ $contact = ContactService::createOrUpdate([
 - Pass `id` to update a known contact. Without `id`, a contact with the same address is found
   and updated rather than duplicated.
 - A new contact needs an email address (unless `marker_crm/require_contact_email` returns
-  `false`, when a phone number will do). A missing one throws
+  `false`, when a phone number will do; Pro's SMS & WhatsApp returns `false` when its **Allow contacts with only a phone number** setting is on). A missing one throws
   `MarkerCRM\App\Exceptions\ValidationException`.
 - `tags` and `lists` replace the whole set of that type. Leave the key out to leave them alone.
   A list left out of `lists` is not forgotten: the contact is marked as having left it.
