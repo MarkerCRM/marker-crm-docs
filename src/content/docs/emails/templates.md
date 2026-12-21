@@ -13,7 +13,7 @@ template later changes none of the emails made from it. Templates live under **E
 ## Find a template
 
 The list shows each template's **Name** with its category, how many campaigns **Used** it, and when it was **Last
-modified**. To narrow it, choose a **Category**. **Search templates…** looks at names and categories. Click the eye on a row to preview the template.
+modified**. To narrow it, choose a **Category**. **Search templates…** looks at names and categories. Click the eye on a row to preview the template as it is sent: with the footer, your logo, and each variable showing its fallback, such as "there" for the first name.
 
 Marker CRM ships no templates of its own: add ready-made ones from the [template library](#add-a-template-from-the-library-or-from-scratch),
 or make your own. Every template in the list is yours to edit, duplicate, export or delete.
@@ -47,7 +47,7 @@ Renaming moves every one of your templates in that category. Removing it keeps t
 ## Use a template
 
 - **In a new campaign:** choose **Use in a campaign** from the template's **⋮** menu.
-- **In any email:** click **Templates** in the editor toolbar, pick one and click **Use this template**.
+- **In any email:** click **Templates** in the editor toolbar. On **My templates**, pick one and click **Use this template**. On **Template library**, choose **Import** on a template from markercrm.com: it is saved among your templates and used straight away.
 
 ![The Start from a template drawer showing the Northwind templates as previews](/images/emails/template-picker.png)
 

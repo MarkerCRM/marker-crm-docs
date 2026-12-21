@@ -16,7 +16,7 @@ one contact. It has three modes, and the design, footer and merge tags work in a
 |---|---|---|
 | 1 | **+** (**Add a block**) | Opens the block library, with **Blocks**, **Patterns** (your [patterns](/emails/patterns/)) and **Media**. **Undo** and **Redo** sit beside it. |
 | 2 | **List view** | Lists the blocks. Its **Outline** tab lists headings with **Characters**, **Words** and **Minutes to read**. |
-| 3 | **Templates** | Opens **Start from a template**. **Use this template** replaces what is written; the subject, audience and schedule stay. |
+| 3 | **Templates** | Opens **Start from a template**, with **My templates** and the **Template library**. Using one replaces what is written; the subject, audience and schedule stay. |
 | 4 | **{ }** (**Insert a variable**) | Inserts a merge tag where the cursor is. |
 | 5 | **Preview width** | **Desktop** (the email's full width), **Tablet** (a 768 pixel window) or **Mobile** (a 375 pixel window). The email itself does not change. |
 | 6 | **Settings** | Shows or hides the side panel, with the **Email** and **Block** tabs. **Full screen** beside it hides the WordPress menus. |
