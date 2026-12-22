@@ -28,7 +28,7 @@ Steps are what happens to a contact after the trigger. Click any **+** on the ca
 | **Send an email** | Sends an email you write in this step. |
 | **Send a campaign's email** <span class="pro-tag">Pro</span> | Sends an existing campaign's email. Skips anyone who already had it. |
 | **Add to a sequence** / **Take out of a sequence** <span class="pro-tag">Pro</span> | Starts or stops a [sequence](/emails/sequences/) for the contact. |
-| **Send an SMS** / **Send a WhatsApp message** <span class="pro-tag">Pro</span> | Messages the contact, if their SMS or WhatsApp status is **Subscribed**. See [SMS settings](/settings/sms/). |
+| **Send an SMS** / **Send a WhatsApp message** <span class="pro-tag">Pro</span> | Messages the contact, if their SMS or WhatsApp status is **Subscribed**. With **Send to a custom number**, it messages that number instead, such as your own, for a notice; one step sends at most 20 a minute, and any more are skipped with the reason. See [SMS settings](/settings/sms/). |
 
 For **Send an email**, choose **To**: **The contact**, or **Other people** (addresses separated by commas; each copy ends with a link to the contact in the CRM). Fill in **Subject** and **Preview text**, then choose **Kind of email**: **Marketing — subscribed contacts only**, or **Account — logins, receipts, onboarding** for messages about their account. Nobody who unsubscribed gets either kind. **Use a different sender for this email** sets its own **From name**, **From email** and **Reply-to email**. Click **Write the email** to open the editor.
 
@@ -51,7 +51,7 @@ Times are in your site's timezone. A contact whose date is missing or past does 
 | **Start another automation** <span class="pro-tag">Pro</span> | Puts the contact into another automation at its first step. |
 | **Take them out of other automations** <span class="pro-tag">Pro</span> | Ends the contact's runs in the chosen automations. |
 | **End the automation** <span class="pro-tag">Pro</span> | Takes the contact out here. They count as **Completed**. |
-| **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta** <span class="pro-tag">Pro</span> | Act only on the WordPress account linked to the contact, never on one that just shares their email, and never touch an administrator. |
+| **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta** <span class="pro-tag">Pro</span> | Act only on the WordPress account linked to the contact, never on one that just shares their email, and never touch an administrator. A role is given, and user meta written, only once the account has confirmed its email address (or paid, in the run that started from that order); until then the step is skipped with the reason. |
 | **Send a webhook** <span class="pro-tag">Pro</span> | Sends the contact's details to an address you choose. Header values are blank to anyone who could not add this step. |
 
 ## Deals, stores, memberships and courses
