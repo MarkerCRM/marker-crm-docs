@@ -35,7 +35,7 @@ place the unsubscribe link, the manage-subscription link and your
 **Visual** edits it as text; **Code** shows its HTML. If you leave out the unsubscribe link or the address, they are
 added for you, because the law
 requires both. In a campaign, **Show a footer** in the email settings panel lets you use this
-**Site footer**, write one for **This email only**, or turn it off.
+**Site footer**, write one for **This email only**, or turn it off. Turned off, nothing is added under the email.
 
 ## Turn tracking on or off
 

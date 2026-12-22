@@ -27,18 +27,18 @@ one contact. It has three modes, and the design, footer and merge tags work in a
 
 ## Choose an editor
 
-New emails start in the **Block editor**. To use another, open **⋮**, choose **Change editor…**, pick one and click **Switch**:
+New emails start in the **Gutenberg Block Editor**. To use another, open **⋮**, choose **Change editor…**, pick one and click **Switch**:
 
 ![The ⋮ menu of a campaign's editor open, with Change editor… pointed out](/images/emails/editor-menu.png)
 
-![The Change editor dialog with Block editor, Text and Custom HTML](/images/emails/editor-change.png)
+![The Change editor dialog with Gutenberg Block Editor, Classic Editor and Custom HTML](/images/emails/editor-change.png)
 
-- **Block editor**: build with sections, images and buttons.
-- **Text**: write it like a document, with a toolbar for text, links and images.
+- **Gutenberg Block Editor**: build with sections, images and buttons.
+- **Classic Editor**: write it like a document, with a toolbar for text, links and images.
 - **Custom HTML**: paste or write your own code, with a live preview beside it.
 
-Switching between **Text** and **Custom HTML**, or switching an empty email, keeps what you wrote, and the dialog says
-so. Leaving the **Block editor** with something written starts the other editor blank, and the dialog warns you first.
+Switching between **Classic Editor** and **Custom HTML**, or switching an empty email, keeps what you wrote, and the dialog says
+so. Leaving the **Gutenberg Block Editor** with something written starts the other editor blank, and the dialog warns you first.
 Switch back before you leave the page to get your work back.
 
 ## Set the email's design and footer
@@ -57,8 +57,9 @@ Once you change the design, **Use the site design** appears at the bottom of the
 **Custom HTML**, the footer settings are behind the gear in the toolbar.
 
 :::caution
-The unsubscribe link and your postal address are always added, even with **Show a footer** off or a footer that leaves
-them out. The law asks for both.
+A footer that leaves out the unsubscribe link or your postal address gets them added, because the law asks for both.
+With **Show a footer** off, nothing is added under the email: put an unsubscribe link in it yourself, with the **Unsubscribe**
+link from the **{ }** merge tag menu (`##unsubscribe_url##`). The one-click unsubscribe in the email's headers is still sent.
 :::
 
 ## Add merge tags
