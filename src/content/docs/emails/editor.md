@@ -105,11 +105,9 @@ since nobody in particular gets them yet. The footer and your logo always show.
 Click **Test email**, type an address in **Send to** and click **Send** to check it in a real inbox. The test is what
 is on screen now; it is not counted against the campaign, and its links are left alone so you can follow them.
 
-**Send to** starts as your own address. A test goes only to you, or, if you have the **Send** permission for
-**Campaigns & templates**, to a teammate with access to Marker CRM. Any other address is refused with **A test goes
-to your own email address, or to a teammate’s if you may send campaigns.** You can send ten tests a minute, counted
-across campaigns, automations and one-to-one emails; after that you see **That is a lot of tests in a minute. Wait a
-moment and try again.**
+**Send to** starts as your own address, and you can change it to any email address. You can send ten tests a minute,
+counted across campaigns, automations, templates and one-to-one emails; after that you see **That is a lot of tests in
+a minute. Wait a moment and try again.**
 
 ![The Send a test email drawer with the Send to address filled in](/images/emails/editor-test.png)
 

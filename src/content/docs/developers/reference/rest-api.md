@@ -660,10 +660,8 @@ user.
 
 ### Test emails
 
-`campaigns/{id}/test`, `automations/{id}/test-email` and `contacts/{id}/direct-email/test` send only to the
-user's own address, or, for a user with `send_campaigns`, to another WordPress user with CRM access. Any other
-address answers `403`: *A test goes to your own email address, or to a teammate’s if you may send campaigns.*
-A user gets ten tests a minute across the three routes, then `429`. A test of an abandoned-cart email shows a
+`campaigns/{id}/test`, `automations/{id}/test-email`, `templates/test` and `contacts/{id}/direct-email/test` send to
+any address. A user gets ten tests a minute across the four routes, then `429`. A test of an abandoned-cart email shows a
 made-up cart, never a shopper's.
 
 ### Emails, templates and patterns
@@ -679,6 +677,7 @@ made-up cart, never a shopper's.
 | `GET` · `POST` | `templates` | List (`channel`, `type`, `category`, `search`; `meta.counts`, `meta.categories`); create | writer |
 | `POST` | `templates/bulk` | `action: delete` on up to 500 `ids`. A template in use is refused | deleter |
 | `POST` | `templates/import` | Create one from an exported `template` | writer |
+| `POST` | `templates/test` | Send `content` to `to` as a test, `title` as the subject; nothing is stored. Ten a minute | writer |
 | `GET` | `library/{type}` | The markercrm.com library, `type` `email` or `automation`, a page at a time, without content: each with its `thumbnail` (the picture's address on markercrm.com), `preview` (a page about it, or empty), its `plan` (`free`, `pro`) and `locked` (a Pro template without Pro); `search`, `category`, `page`, `per_page`; `meta.total` and `meta.categories`. 502 when it cannot be reached | writer (`email`), `edit_automations` (`automation`) |
 | `POST` | `library/{type}/{slug}/import` | Add a library template through the same import as a file: an email template is saved as the site's own, an automation as a draft (`emptied` lists what was left to choose). 403 for a Pro template without Pro, 422 when the file is refused, 502 when it cannot be downloaded | writer (`email`), `edit_automations` (`automation`) |
 | `GET` | `templates/categories` | The categories in use | writer |

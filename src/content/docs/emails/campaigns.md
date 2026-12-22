@@ -66,7 +66,7 @@ The line under the settings says in words what will happen, with the number of p
 
 ## Review and send
 
-Click **Test email** first, type an address in **Send to** and click **Send**. A test shows what is on screen now; it is not counted in the report and its links are not tracked. A test goes to your own address, or to a teammate's if you have the **Send** permission; see [Preview and test](/emails/editor/#preview-and-test).
+Click **Test email** first, type an address in **Send to** and click **Send**. A test shows what is on screen now; it is not counted in the report and its links are not tracked. It can go to any address; see [Preview and test](/emails/editor/#preview-and-test).
 
 Then click **Review & send**. The panel says how many **will receive this**, when, from whom and how many are left out, then lists the checks. A red dot on the button means something blocks sending.
 

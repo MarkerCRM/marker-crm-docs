@@ -28,6 +28,9 @@ or make your own. Every template in the list is yours to edit, duplicate, export
   **Name** and a **Category** and click **Save template**.
 - **From another template:** choose **Duplicate** from its **⋮** menu.
 
+To see it in an inbox, click **Test email** in the editor, enter an address and click **Send**. It sends what is on screen,
+saved or not, with the template's name as the subject, to any address. Nothing is saved or counted.
+
 ![A template open for editing, with the name, the Category box and Save template pointed out](/images/emails/template-editor.png)
 
 ![The Save as template drawer with Name, Category and Save template](/images/emails/template-save.png)
