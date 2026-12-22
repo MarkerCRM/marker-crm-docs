@@ -63,7 +63,7 @@ Renaming moves every one of your templates in that category. Removing it keeps t
 Click **Add template** on **Emails → Templates**. The **Add a template** drawer shows:
 
 - **Start from scratch**, the first card: a blank email in the block editor.
-- **The template library**: ready-made emails published on markercrm.com, such as a welcome, a newsletter, a sale, a review request and a birthday, each shown as a picture of the email. Search them or filter by **Category**. Point at a template to see **Import**, which adds it, and **Preview**, which opens a page on markercrm.com showing the template and when to use it (only for templates that have one). The library shows 16 templates a page, or 15 beside **Start from scratch**, so each row is full.
+- **The template library**: ready-made emails published on markercrm.com, such as a welcome, a newsletter, a sale, a review request and a birthday, each shown as a picture of the email. Search them or filter by **Category**. Point at a template to see **Import**, which adds it, and **Preview**, which opens the template's page on markercrm.com: a full picture of it, when to use it and how to make it yours. The library shows 16 templates a page, or 15 beside **Start from scratch**, so each row is full.
 
 ![The Add a template drawer with search and Category at the top, then Start from scratch and the library as pictures of each email](/images/emails/templates-import.png)
 

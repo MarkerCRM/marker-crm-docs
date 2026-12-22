@@ -35,7 +35,7 @@ Click a row to open it. A draft opens in the builder; anything else opens its [r
 3. From a template: hover over a template and click **Import**.
 4. The builder opens on a new draft. Click the pencil beside the title to rename it.
 
-The templates come from the Marker CRM library on markercrm.com, so new ones appear without updating the plugin. Search them or pick a **Category**; **Preview** opens a page about the template when it has one.
+The templates come from the Marker CRM library on markercrm.com, so new ones appear without updating the plugin. Search them or pick a **Category**; **Preview** opens the template's page on markercrm.com, with each step and when to use it.
 
 An imported template arrives as a draft with its steps and emails written. Anything only you can decide, like which list or tag, is left empty and shows in the builder's checklist as something to fix. It never runs until you switch it on.
 
