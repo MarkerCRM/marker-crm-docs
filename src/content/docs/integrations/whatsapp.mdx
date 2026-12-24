@@ -1,0 +1,312 @@
+---
+title: WhatsApp (Meta)
+description: Connect WhatsApp to Marker CRM through Meta's Cloud API. First test it with Meta's free test number, then go live with your own number.
+sidebar:
+  order: 10
+---
+
+import {Steps, Tabs, TabItem} from '@astrojs/starlight/components';
+import TabLink from '../../../components/TabLink.astro';
+
+Connect WhatsApp to Marker CRM through Meta's **WhatsApp Cloud API**. Then you can send WhatsApp messages and
+templates from Marker CRM, and replies come back into **Messaging → Inbox**.
+WhatsApp is part of the **SMS & WhatsApp** add-on in Marker CRM Pro <span class="pro-tag">Pro</span>.
+
+The setup has two parts. Finish the first before you start the second.
+
+| | What you do | You need |
+|---|---|---|
+| [**Part 1: Set up and test**](#part-1-set-up-and-test) | Create a Meta app and connect it to Marker CRM, using Meta's free test number | A Facebook account and your site online with HTTPS |
+| [**Part 2: Go live**](#part-2-go-live) | Add your own number, add a payment method, publish the app and verify your business | A phone number not used in the WhatsApp app, and a card |
+
+:::note[Meta's names]
+In Meta, a **Messaging account** holds your templates and numbers. Marker CRM calls it the **WhatsApp Business
+Account**, so when Meta shows a **Messaging account ID**, that is the ID to use.
+:::
+
+## Part 1: Set up and test
+
+### 1. Create the Meta app
+
+Your app belongs to a **business portfolio** in Meta Business. Choose the tab that fits you.
+
+<Tabs>
+<TabItem label="I have a business portfolio">
+
+<Steps>
+
+1. On [developers.facebook.com](https://developers.facebook.com), click **My Apps**, then **Create App**.
+
+   ![The My Apps page with the Create App button pointed out](/images/integrations/whatsapp/02-create-app.png)
+
+2. Enter an **App name** and your email, and click **Next**. Customers never see this name.
+
+3. Tick **Connect with customers through WhatsApp** and click **Next**.
+
+   ![Add use cases, with Connect with customers through WhatsApp ticked and Next pointed out](/images/integrations/whatsapp/04-use-case.png)
+
+4. Choose your business portfolio and click **Next**.
+
+   ![Which business portfolio do you want to connect to this app, with a portfolio selected and Next pointed out](/images/integrations/whatsapp/05-business-portfolio.png)
+
+   Your portfolio is not in the list? <TabLink tab="I don't have one yet">Create a portfolio</TabLink>
+
+5. Check the overview and click **Create app**.
+
+</Steps>
+
+</TabItem>
+<TabItem label="I don't have one yet">
+
+<Steps>
+
+1. On [developers.facebook.com](https://developers.facebook.com), click **My Apps**, then **Create App**.
+
+   ![The My Apps page with the Create App button pointed out](/images/integrations/whatsapp/02-create-app.png)
+
+2. Enter an **App name** and your email, and click **Next**. Customers never see this name.
+
+3. Tick **Connect with customers through WhatsApp** and click **Next**.
+
+4. Meta says *No businesses available*. Click **create a new one**.
+
+   ![No businesses available, with the create a new one link pointed out](/images/integrations/whatsapp/06-no-portfolio.png)
+
+5. Enter your business name, your name and a business email, and click **Create portfolio**.
+
+   ![Create a business portfolio, with the portfolio name filled in and Create portfolio pointed out](/images/integrations/whatsapp/07-create-portfolio.png)
+
+6. Click **Verify later**. You verify your business in [Part 2](#4-verify-your-business).
+
+   ![The portfolio was created, with Verify later pointed out](/images/integrations/whatsapp/08-verify-later.png)
+
+7. Choose the new portfolio, click **Next**, check the overview and click **Create app**.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+On the app's **Dashboard**, click **Customize the Connect with customers through WhatsApp use case**, then
+**Continue**. Meta gives you a free test number and a setup menu with **Step 1. Try it out**, **Step 2. Production
+setup** and **Step 3. Business verification**. You find this menu again under **Use cases → Customize**.
+
+![The WhatsApp overview with Step 1, Step 2 and Step 3 listed](/images/integrations/whatsapp/12-overview-steps.png)
+
+### 2. Send a test message
+
+<Steps>
+
+1. Open **Step 1. Try it out** and click **Generate token**. Choose **Opt in to all current and future WhatsApp
+   accounts**. This token only works on this page and expires within a day.
+
+   ![Step 1. Try it out, with the test number, Phone Number ID, Messaging account ID, Generate token and Send message](/images/integrations/whatsapp/13-try-it-out.png)
+
+2. Under **Recipient**, add your own WhatsApp number and confirm the code WhatsApp sends you. The test number can
+   only send to up to five numbers you add here.
+
+3. Click **Send message**. A message arrives on your phone.
+
+4. Note the **Phone Number ID** and **Messaging account ID** on this page. Marker CRM needs both.
+
+</Steps>
+
+### 3. Make a permanent token
+
+Marker CRM needs a token that never expires. It comes from a **system user**.
+
+:::caution[Use the Admin system user]
+Make the token from an **Admin** system user. A token from an **Employee** system user can send, but cannot read your
+templates. A business can have only one Admin system user: if you already have one, use it.
+:::
+
+<Steps>
+
+1. Open [business.facebook.com/settings](https://business.facebook.com/settings) → **Users → System users** and
+   click **Add**. Enter a name, set the role to **Admin**, and click **Create system user**.
+
+   ![Create system user, with the role set to Admin and Create system user pointed out](/images/integrations/whatsapp/16-create-system-user.png)
+
+2. Click **Assign assets** and give it two things, each with full access:
+   - **Apps**: your app, with **Manage app** turned on;
+   - **WhatsApp accounts**: your account, with **Everything** turned on.
+
+   ![Assign assets, Apps: the app ticked with Manage app turned on](/images/integrations/whatsapp/17-assign-app.png)
+
+3. Click **Generate token**. Choose your app, set the expiration to **Never**, and tick only
+   `whatsapp_business_management` and `whatsapp_business_messaging`.
+
+   ![Generate token, Assign permissions, with whatsapp_business_management and whatsapp_business_messaging ticked](/images/integrations/whatsapp/20-token-permissions.png)
+
+4. Click **Copy** and keep the token in a safe place. Meta shows it only once.
+
+</Steps>
+
+Treat the token like a password. If it leaks, click **Revoke tokens** on the system user and make a new one.
+
+### 4. Connect Marker CRM
+
+<Steps>
+
+1. In the Meta app, open **App settings → Basic**, click **Show** next to **App secret**, and copy it.
+
+2. In WordPress, open **Marker CRM → Add-ons** and turn on **SMS & WhatsApp**.
+
+   ![Marker CRM Add-ons, with the SMS & WhatsApp switch pointed out](/images/integrations/whatsapp/21-add-ons.png)
+
+3. Click **Configure** on the SMS & WhatsApp card.
+
+   ![The SMS & WhatsApp card switched on, with the Configure button pointed out](/images/integrations/whatsapp/21-configure.png)
+
+4. On the **WhatsApp** tab, turn on **Send WhatsApp messages** and fill in:
+
+   | Field | What to paste |
+   |---|---|
+   | **Provider** | **WhatsApp Business (Meta Cloud API)** |
+   | **Phone number ID** | The **Phone Number ID** |
+   | **WhatsApp Business Account ID** | The **Messaging account ID** |
+   | **Access token** | The permanent token |
+   | **App secret** | The app secret |
+
+   **Verify token** and **Callback URL** are filled in for you. You copy them in the next step.
+
+   ![The WhatsApp tab in Marker CRM, with the IDs, Access token, App secret, Verify token and Callback URL](/images/integrations/whatsapp/22-whatsapp-tab.png)
+
+5. Click **Save changes**, then **Test connection**. It names the number and the account it reached.
+
+</Steps>
+
+### 5. Connect the webhook
+
+The webhook brings replies and delivery updates into Marker CRM.
+
+<Steps>
+
+1. In the Meta app, open **Step 2. Production setup → Configure Webhooks**.
+
+2. Paste the **Callback URL** and **Verify token** from Marker CRM, and click **Verify and save**.
+
+   ![Configure Webhooks, with the Callback URL and Verify token filled in and Verify and save. Both values are hidden in this picture](/images/integrations/whatsapp/24-webhook-form.png)
+
+3. Under **Webhook fields**, subscribe to **messages** only.
+
+</Steps>
+
+:::tip[Part 1 is done]
+**Test connection** works and you can send to your own number. Replies only start arriving after you publish the app
+in Part 2.
+:::
+
+## Part 2: Go live
+
+### 1. Add your own number
+
+Use a number that is **not** in the WhatsApp or WhatsApp Business app. It can still take normal calls and texts.
+
+<Steps>
+
+1. In **Step 2. Production setup → Register your WhatsApp phone number**, click **Add phone number**.
+
+   ![Register your WhatsApp phone number, with Add phone number pointed out](/images/integrations/whatsapp/25-add-phone-number.png)
+
+2. Enter the number with its country code, choose **Text message** or **Phone call** for the code, and click
+   **Next**. Meta creates a new WhatsApp account for a first number.
+
+   ![Add your WhatsApp phone number, with the country code, the number and Text message or Phone call](/images/integrations/whatsapp/26-phone-number.png)
+
+3. Enter the **Name** customers will see (your display name), a **Category**, your **Website** and **Time zone**,
+   then the code you received.
+
+   ![Enter business information, with Name, Category, Country, Website and Time zone](/images/integrations/whatsapp/28-business-info.png)
+
+4. The number shows **Registered**. Turn on **Subscribe webhooks** in the same box.
+
+   ![The registered number with Registered, Phone Number ID, Messaging Account ID and the Subscribe webhooks switch](/images/integrations/whatsapp/29-number-registered.png)
+
+5. In Marker CRM, replace both IDs with the new number's **Phone Number ID** and **Messaging Account ID**, then
+   **Save changes** and **Test connection**. The token stays the same.
+
+</Steps>
+
+Meta reviews the display name, and until it is approved customers may see only the number. Your website should
+name the business behind it.
+
+### 2. Add a payment method
+
+Meta charges for messages you start, such as templates. Replies to a customer within 24 hours of their message are
+free, up to 1,000 a month per number.
+
+<Steps>
+
+1. Open **Add payment to send business-initiated messages** and click **Add payment method**.
+
+   ![Add payment to send business-initiated messages, with Add payment method pointed out](/images/integrations/whatsapp/30-add-payment.png)
+
+2. Choose the **Country/region**, **Currency** and **Time zone**. **These cannot be changed later**: pick the
+   country of the business that pays. The card can be changed at any time.
+
+3. Add the card and the business's name and address for invoices. Meta may hold a small amount to check the card.
+
+</Steps>
+
+### 3. Publish the app
+
+<Steps>
+
+1. Open **App settings → Basic** and fill in the **Privacy policy URL**, **App icon** (1024 × 1024), **Category**
+   and **Contact email**. Click **Save changes**.
+
+   ![App settings, Basic, with Privacy policy URL, App icon and Category filled in](/images/integrations/whatsapp/31-app-settings.png)
+
+2. Click **Publish** in the left menu, then **Publish**.
+
+   ![The Publish page with the Publish button pointed out](/images/integrations/whatsapp/32-publish.png)
+
+3. Send "hi" from your phone to your number. It appears in **Messaging → Inbox**.
+
+</Steps>
+
+### 4. Verify your business
+
+Open **Step 3. Business verification** and send your company documents. Send them once, then wait for Meta's
+review. Everything works before verification, with limits:
+
+| | Before verification | After verification |
+|---|---|---|
+| Customers you can message first, per day | 250 | Higher, rising while quality stays good |
+| Phone numbers | Up to 2 | Up to 20 |
+
+:::tip[You're live]
+Create your templates next, then send your first campaign.
+:::
+
+## Templates
+
+Outside the 24 hours after a contact's last message, WhatsApp only delivers **approved templates**.
+
+- Each WhatsApp account has its own templates. A new number starts with none.
+- Create one in **Messaging → Templates → New template → WhatsApp**: saving it sends it to Meta for review.
+- When it is approved, click **Sync WhatsApp templates**. Templates no longer in the account go back to **Draft**.
+- **Utility** templates, such as order updates, are usually approved faster and cost less than **Marketing** ones.
+
+More on sending and the inbox: [SMS & WhatsApp](/messaging/). Every field: [SMS & WhatsApp settings](/settings/sms/).
+
+## Good to know
+
+- Only contacts whose **WhatsApp status** is **Subscribed** get messages. Subscribe only people who agreed: blocks and
+  reports lower your number's quality rating, and Meta can limit it.
+- A contact who replies **STOP** is unsubscribed from WhatsApp at once.
+- Marker CRM sends from one number at a time. To switch, change the **Phone number ID**; past conversations stay.
+- A number on the Cloud API cannot be used in the WhatsApp app until you delete it in WhatsApp Manager.
+
+## If something goes wrong
+
+- **"Meta cannot open … with this access token"**: make the token from your **Admin** system user, and check the
+  **WhatsApp Business Account ID** is the **Messaging account ID**.
+- **"Meta refused the access token"**: it is wrong, revoked or expired. Make a new one with expiration **Never**.
+- **"WhatsApp has no approved template by this name"**: the template is in another account, often after moving to a
+  new number. Click **Sync WhatsApp templates** and create the template again.
+- **Verify and save fails in Meta**: paste the full callback URL, starting with `https://`, and check no security
+  plugin, firewall or maintenance mode blocks it.
+- **Replies never arrive**: publish the app, turn on **Subscribe webhooks** for your number, and subscribe to
+  **messages**. A refused webhook is noted in the [system log](/settings/tools/#use-the-system-log) while logging is on.

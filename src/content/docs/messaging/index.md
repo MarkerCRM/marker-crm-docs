@@ -64,7 +64,10 @@ Open **Messaging → Templates** and click **New template**. Choose the **Channe
 - A WhatsApp template must be approved by WhatsApp. Set its **Category** and **Language**, add a **Header**, **Footer**
   or **Buttons** if you need them, fill in each **Example for review**, and click **Send for review**. Its badge shows
   **In review**, **Approved** or **Rejected**.
-- **Sync WhatsApp templates** brings in templates already approved in your WhatsApp account.
+- **Sync WhatsApp templates** brings in templates already approved in your WhatsApp account, and says how many it added or
+  updated, or that it found none. A template that is no longer in the account (deleted at Meta, or left in another account
+  after you moved to a new number) goes back to **Draft**: it is kept, is no longer offered for sending, and can be
+  submitted again.
 
 ![An SMS template open, with its body, the character count, Add opt-out line and a phone preview](/images/messaging/text-template.png)
 

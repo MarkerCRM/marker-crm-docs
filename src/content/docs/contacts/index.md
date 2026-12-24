@@ -55,6 +55,8 @@ The **×** at the left of the bar clears the selection.
 5. Tick **Add address info** or **Add custom fields** to show those fields.
 6. Choose **Add**, or press **⌘/Ctrl + Enter**.
 
+A **Phone** added here starts as **Subscribed** for SMS, and for WhatsApp when <span class="pro-tag">Pro</span> messaging is on. Change it on the contact's page if they have not agreed to messages.
+
 ![The New contact form, with Basic information, Segmentation, and the Add address info and Add custom fields boxes](/images/contacts/contact-new.png)
 
 You can type a date instead of picking it: 05/14/1990, 14.05.1990 and May 14, 1990 all work. In 05/04/1990, day or month comes first to match your site's date format.

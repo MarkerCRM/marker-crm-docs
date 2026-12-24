@@ -61,7 +61,7 @@ add-on reads, keep your own table, keyed by `contact_id`.
 ## Subscriptions and consent
 
 Each contact has one subscription per channel (`Models\ContactSubscription`): `email`, and
-`sms`. A new SMS subscription starts as `no_consent`. A subscription holds the address, a status, and when and how consent was given
+`sms`. A new SMS subscription starts as `no_consent`, unless whoever adds it gives a status: the New contact form gives `subscribed`, on SMS and on WhatsApp. A subscription holds the address, a status, and when and how consent was given
 (`consent_at`, `consent_source`, `consent_ip`).
 
 | Email status | Meaning | Marketing email | Account email |

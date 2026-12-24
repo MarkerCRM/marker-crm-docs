@@ -49,19 +49,21 @@ Your provider's own console, where the number and keys come from, is outside Mar
 
 1. On the **WhatsApp** tab, turn on **Send WhatsApp messages**.
 2. Choose a **Provider** and fill in its fields.
-3. Click **Test connection**, then **Save changes**.
+3. Click **Test connection**, then **Save changes**. With Meta it checks both the phone number ID and the WhatsApp Business
+   Account ID, and names the number and the account it found.
 4. Paste the **Callback URL** into your provider's webhook settings.
 
 ![The WhatsApp tab: Send WhatsApp messages turned on with Test connection, Provider set to WhatsApp Business (Meta Cloud API), Phone number ID, WhatsApp Business Account ID, Access token, App secret, Verify token and Callback URL](/images/settings/whatsapp.png)
 
-![The Meta app's WhatsApp webhook settings, where the callback URL and verify token are pasted and messages is subscribed](/images/placeholder.svg)
+Setting up Meta from the start, with the token, the webhook and your own number, is a guide of its own:
+[WhatsApp (Meta)](/integrations/whatsapp/).
 
 | Setting | What it does |
 |---|---|
 | **Provider** | **WhatsApp Business (Meta Cloud API)** or **Twilio**. |
 | **Phone number ID** | Meta: under **WhatsApp → API Setup** in your Meta app. |
-| **WhatsApp Business Account ID** | Meta: beside the phone number ID. Needed to send templates for review and bring approved ones in. |
-| **Access token** | Meta: a system user's permanent token. The temporary one expires within a day. |
+| **WhatsApp Business Account ID** | Meta: beside the phone number ID, where Meta now calls it **Messaging account ID**. Needed to send templates for review and bring approved ones in. |
+| **Access token** | Meta: a permanent token from your business's **Admin** system user. The temporary one expires within a day. |
 | **App secret** | Meta: under **App settings → Basic**. Proves a webhook came from Meta. Until it is saved, replies and delivery receipts from Meta are refused. |
 | **Verify token** | Meta: paste it beside the callback URL when you set up the webhook. |
 | **Account SID**, **Auth token**, **WhatsApp sender** | Twilio: your account and approved WhatsApp sender. To try it first, use the sandbox `+14155238886`. |
@@ -94,5 +96,13 @@ localhost does not receive them.
   provider.
 - **Test connection fails**: the message shows the provider's reason. Check each field against
   your provider's console.
+- **"Meta cannot open … with this access token"**: the system user behind the token cannot reach your WhatsApp
+  account. An **Employee** system user only reaches what it was given, and the templates sit on the messaging
+  account, not on the number. Make the token from your **Admin** system user instead; a business has only one.
+- **"Meta refused the access token"**: the token is wrong, was revoked or has expired. Make a new permanent token for
+  your system user and paste it.
+- **"WhatsApp has no approved template by this name"**: the template is not in the WhatsApp account your phone
+  number belongs to, often after moving to a new number. Click **Sync WhatsApp templates**, then send a template listed
+  as approved, or create the template again for the new number.
 - **Replies do not arrive**: check the incoming URL is pasted exactly. While logging is on, a
   refused webhook is noted in the [system log](/settings/tools/#use-the-system-log).

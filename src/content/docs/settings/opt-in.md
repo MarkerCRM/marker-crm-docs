@@ -15,10 +15,10 @@ contact sees when they confirm, unsubscribe or choose their lists. Open it from
 
 Under **Double opt-in**, **New contacts start as** has two choices:
 
-- **Pending (Recommended)**: new subscribers get an email asking them to confirm. Campaigns skip
-  them until they do. This is the default.
 - **Subscribed**: no confirmation email is sent. Use it only if you already have their consent
-  somewhere else.
+  somewhere else. This is the default.
+- **Pending**: new subscribers get an email asking them to confirm. Campaigns skip
+  them until they do.
 
 A Pending contact confirms by opening the link and pressing the button on the page. Opening the
 link alone confirms nothing, so a mail scanner cannot sign someone up. The time and
