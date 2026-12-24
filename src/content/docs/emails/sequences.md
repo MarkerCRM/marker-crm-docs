@@ -3,6 +3,7 @@ title: Sequences
 description: A series of emails with waits between them, which each contact receives on their own clock from the moment they are added.
 sidebar:
   order: 5
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -58,12 +59,8 @@ A new email starts with the sender, hours and UTM of the one before it. Click **
 
 ## Decide what happens on re-entry
 
-**If someone is added again** sets what happens to a contact added while in the sequence, or after finishing:
-
-- **Skip them**
-- **Let them go through it again once they finish**
-- **Let them go through it again after** a number of **days after they last started**
-- **Start them over from the first step**
+**If someone is added again** sets what happens to a contact added while in the sequence, or after finishing. The
+choices are the same as an automation's; see [If someone triggers it again](/automations/#if-someone-triggers-it-again).
 
 ## Turn it on and add contacts
 
@@ -99,7 +96,7 @@ Click the chart icon in the editor, or **View report** in the list.
 
 - Sequence emails are marketing email. They go only to subscribed contacts, and unsubscribing takes a contact out of
   every sequence.
-- On the report's **Contacts** tab, **Take them out** stops people where they are. **Remove from automation** also
-  deletes their history, so they can enter again.
+- On the report's **Contacts** tab, **Take them out** stops people where they are. On a finished run, **Remove from
+  automation** deletes their history, so they can enter again.
 - The **Finishes a sequence** trigger starts an automation when someone has had every email.
 - Deleting a sequence removes its emails and report; anyone part-way through gets nothing more. Emails already sent stay in the [Email log](/emails/log/).

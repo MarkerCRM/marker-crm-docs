@@ -27,8 +27,8 @@ Most actions are fired through a guard: when your listener throws, the exception
 and the work it was told about stands. Filters are not guarded, and neither are these
 actions: `loaded`, `routes`, `before_enqueue_admin_assets`, `admin_assets_enqueued`,
 `custom_field_deleting`, `template_created`, `template_updated`, `integration_enabled`,
-`integration_disabled`, and every Pro action except `send_batch_started`,
-`send_batch_finished`, `message_received` and the deal close-date actions. Wrap those
+`integration_disabled`, and every Pro action except `message_received` and the deal close-date
+actions. `send_batch_started` and `send_batch_finished` are guarded wherever they fire. Wrap those
 callbacks in `try`/`catch`. An exception there reaches whatever caused the event, such as a
 checkout or a form submission.
 :::
@@ -436,6 +436,7 @@ From the AI add-on.
 | `marker_crm/ai_prompt` | Any instruction the AI add-on sends. `$name` is `improve_system`, `improve`, `draft_system`, `draft`, `subjects_system`, `subjects`, `summary_system` or `summary`; `$variant` is the action or record type | `string $prompt, string $name, string $variant` |
 | `marker_crm/ai_text` | Return a string to answer an AI request yourself, without WordPress's AI client | `null`, `string $prompt, array $options` (`system`, `max_tokens`, `json`, `connection`) |
 | `marker_crm/ai_requests_per_minute` | AI requests one person may make a minute | `int` (`20`) |
+| `marker_crm/mcp_abilities` | The tools the MCP server and the Abilities API offer. See [MCP](/developers/extending/mcp/) | `array $tools` |
 | `marker_crm/ai_summary_context` | What an AI summary is written from. Marker CRM Pro adds `purchases` to a contact's | `array $facts, string $type, Contact\|Company\|Deal $record` |
 
 ### Queue and maintenance

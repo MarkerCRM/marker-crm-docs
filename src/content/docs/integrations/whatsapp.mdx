@@ -3,14 +3,18 @@ title: WhatsApp (Meta)
 description: Connect WhatsApp to Marker CRM through Meta's Cloud API. First test it with Meta's free test number, then go live with your own number.
 sidebar:
   order: 10
+  badge: {text: Pro, variant: note}
 ---
 
 import {Steps, Tabs, TabItem} from '@astrojs/starlight/components';
 import TabLink from '../../../components/TabLink.astro';
 
+:::note[Marker CRM Pro]
+WhatsApp is part of the **SMS & WhatsApp** add-on in Marker CRM Pro. Without Pro, the add-on shows what it would add.
+:::
+
 Connect WhatsApp to Marker CRM through Meta's **WhatsApp Cloud API**. Then you can send WhatsApp messages and
 templates from Marker CRM, and replies come back into **Messaging → Inbox**.
-WhatsApp is part of the **SMS & WhatsApp** add-on in Marker CRM Pro <span class="pro-tag">Pro</span>.
 
 The setup has two parts. Finish the first before you start the second.
 
@@ -19,10 +23,8 @@ The setup has two parts. Finish the first before you start the second.
 | [**Part 1: Set up and test**](#part-1-set-up-and-test) | Create a Meta app and connect it to Marker CRM, using Meta's free test number | A Facebook account and your site online with HTTPS |
 | [**Part 2: Go live**](#part-2-go-live) | Add your own number, add a payment method, publish the app and verify your business | A phone number not used in the WhatsApp app, and a card |
 
-:::note[Meta's names]
 In Meta, a **Messaging account** holds your templates and numbers. Marker CRM calls it the **WhatsApp Business
 Account**, so when Meta shows a **Messaging account ID**, that is the ID to use.
-:::
 
 ## Part 1: Set up and test
 
@@ -172,7 +174,7 @@ Treat the token like a password. If it leaks, click **Revoke tokens** on the sys
 
    ![The WhatsApp tab in Marker CRM, with the IDs, Access token, App secret, Verify token and Callback URL](/images/integrations/whatsapp/22-whatsapp-tab.png)
 
-5. Click **Save changes**, then **Test connection**. It names the number and the account it reached.
+5. Click **Test connection**, then **Save changes**. The test names the number and the account it reached.
 
 </Steps>
 
@@ -192,10 +194,8 @@ The webhook brings replies and delivery updates into Marker CRM.
 
 </Steps>
 
-:::tip[Part 1 is done]
-**Test connection** works and you can send to your own number. Replies only start arriving after you publish the app
-in Part 2.
-:::
+Part 1 is done: **Test connection** works and you can send to your own number. Replies only start arriving after
+you publish the app in Part 2.
 
 ## Part 2: Go live
 
@@ -224,7 +224,7 @@ Use a number that is **not** in the WhatsApp or WhatsApp Business app. It can st
    ![The registered number with Registered, Phone Number ID, Messaging Account ID and the Subscribe webhooks switch](/images/integrations/whatsapp/29-number-registered.png)
 
 5. In Marker CRM, replace both IDs with the new number's **Phone Number ID** and **Messaging Account ID**, then
-   **Save changes** and **Test connection**. The token stays the same.
+   **Test connection** and **Save changes**. The token stays the same.
 
 </Steps>
 
@@ -234,7 +234,7 @@ name the business behind it.
 ### 2. Add a payment method
 
 Meta charges for messages you start, such as templates. Replies to a customer within 24 hours of their message are
-free, up to 1,000 a month per number.
+free.
 
 <Steps>
 
@@ -276,18 +276,18 @@ review. Everything works before verification, with limits:
 | Customers you can message first, per day | 250 | Higher, rising while quality stays good |
 | Phone numbers | Up to 2 | Up to 20 |
 
-:::tip[You're live]
-Create your templates next, then send your first campaign.
-:::
+You're live. Create your templates next, then send your first campaign.
 
 ## Templates
 
 Outside the 24 hours after a contact's last message, WhatsApp only delivers **approved templates**.
 
 - Each WhatsApp account has its own templates. A new number starts with none.
-- Create one in **Messaging → Templates → New template → WhatsApp**: saving it sends it to Meta for review.
+- Create one in **Messaging → Templates → New template**, choose **WhatsApp**, click **Save template**, then
+  **Send for review**. Saving alone sends nothing to Meta.
 - When it is approved, click **Sync WhatsApp templates**. Templates no longer in the account go back to **Draft**.
 - **Utility** templates, such as order updates, are usually approved faster and cost less than **Marketing** ones.
+  WhatsApp moves a promotion sent as **Utility** to **Marketing**.
 
 More on sending and the inbox: [SMS & WhatsApp](/messaging/). Every field: [SMS & WhatsApp settings](/settings/sms/).
 
@@ -301,12 +301,12 @@ More on sending and the inbox: [SMS & WhatsApp](/messaging/). Every field: [SMS 
 
 ## If something goes wrong
 
-- **"Meta cannot open … with this access token"**: make the token from your **Admin** system user, and check the
-  **WhatsApp Business Account ID** is the **Messaging account ID**.
-- **"Meta refused the access token"**: it is wrong, revoked or expired. Make a new one with expiration **Never**.
-- **"WhatsApp has no approved template by this name"**: the template is in another account, often after moving to a
-  new number. Click **Sync WhatsApp templates** and create the template again.
+- **"Meta cannot open … with this access token"**: make the token from your **Admin** system user, not an
+  **Employee** one, and check the **WhatsApp Business Account ID** is the **Messaging account ID**.
 - **Verify and save fails in Meta**: paste the full callback URL, starting with `https://`, and check no security
   plugin, firewall or maintenance mode blocks it.
 - **Replies never arrive**: publish the app, turn on **Subscribe webhooks** for your number, and subscribe to
-  **messages**. A refused webhook is noted in the [system log](/settings/tools/#use-the-system-log) while logging is on.
+  **messages**.
+
+Other errors, such as a refused token or a missing template, are in
+[SMS & WhatsApp settings](/settings/sms/#if-something-goes-wrong).

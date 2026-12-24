@@ -50,8 +50,8 @@ contact for good.
 
 ## Who will receive my campaigns?
 
-Only contacts whose email status is **Subscribed**. Pending, transactional, unsubscribed,
-bounced and suppressed contacts are left out. See [Key ideas](/getting-started/key-ideas/).
+Only contacts whose email status is **Subscribed**. Everyone else, and any address on the
+suppression list, is left out. See [Key ideas](/getting-started/key-ideas/).
 
 ## What happens when I deactivate the plugin?
 
@@ -76,7 +76,8 @@ for example, come back as they were when Pro is active again.
 ## What else do I need on my server?
 
 WordPress 6.4 or newer and PHP 8.0 or newer. Deals need the PHP `bcmath` extension, which
-most hosts have on. The AI Assistant needs WordPress 7.0 or newer.
+most hosts have on. The AI Assistant's **WordPress AI** provider needs WordPress 7.0 or newer; the
+other providers work with an API key.
 
 ## Good to know
 

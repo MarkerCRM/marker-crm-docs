@@ -15,24 +15,32 @@ It is part of the [AI Assistant](/ai/assistant/), off until you turn it on, and 
 
 ## What an AI client can do
 
-| It can | It cannot |
-|---|---|
-| Find contacts, read one with their emails and notes, and count who is in a list or tag | Delete a contact |
-| Create a contact and change their details | Change settings or permissions |
-| Add or remove tags and lists on contacts it picks by search, tag, list or status: first counting them and naming the automations that would start, then 2,000 at a time | See a contact's private link key |
-| Make a tag or list, or rename one | |
-| Write a note, call, meeting or logged email on a contact | |
-| Find companies and the people at them, when **Companies** is on | |
-| List campaigns, read a campaign's report, and preview it as a contact sees it | |
-| Send you a test of a campaign, to your own address only | |
-| Write a campaign as a draft | |
-| **Send or schedule a campaign** ✋ | |
-| **Email one contact** ✋ | |
-| **Delete tags or lists, or a campaign** ✋ | |
-| List automations and read an automation's report | |
-| Read the dashboard's numbers | |
-| List your tasks, add a task on a contact, company or deal, and mark one done, when **Tasks** is on | Delete a task |
-| Find deals, move one to another stage, and mark it won or lost, when **Deals** is on | Delete a deal or reopen a closed one |
+It can:
+
+- Find contacts, read one with their emails and notes, and count who is in a list or tag
+- Create a contact and change their details
+- Add or remove tags and lists on contacts it picks by search, tag, list or status: first counting them and naming the automations that would start, then 2,000 at a time
+- Make a tag or list, or rename one
+- Write a note, call, meeting or logged email on a contact
+- Find companies and the people at them, when **Companies** is on
+- List campaigns, read a campaign's report, and preview it as a contact sees it
+- Send you a test of a campaign, to your own address only
+- Write a campaign as a draft
+- **Send or schedule a campaign** ✋
+- **Email one contact** ✋
+- **Delete tags or lists, or a campaign** ✋
+- List automations and read an automation's report
+- Read the dashboard's numbers
+- List your tasks, add a task on a contact, company or deal, and mark one done, when **Tasks** is on
+- Find deals, move one to another stage, and mark it won or lost, when **Deals** is on
+
+It cannot:
+
+- Delete a contact
+- Change settings or permissions
+- See a contact's private link key
+- Delete a task
+- Delete a deal or reopen a closed one
 
 Your AI client may also offer four ready-made tasks (MCP prompts), usually from a **+** or **/**
 menu: **Weekly CRM report**, **Review a campaign**, **Explain an automation** and **Brief me

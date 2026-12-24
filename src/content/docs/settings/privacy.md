@@ -26,7 +26,7 @@ settings.
 | Setting | Choices | Default | What is deleted |
 |---|---|---|---|
 | **Finished jobs** | 1 day to 1 year | 7 days | Background jobs that already ran. Failed jobs are kept longer. |
-| **System logs** | 1 day to 1 year | 30 days | Entries in the [system log](/settings/tools/). |
+| **System logs** | 1 day to 1 year | 30 days | Entries in the [system log](/settings/tools/), written only while **Recording** is on there. |
 | **Uploaded files** | 1 hour to 30 days | 24 hours | Import and export files, which hold everything about their contacts. |
 | **Email history** | 30 days to 10 years, or **Forever** | 1 year | Who each email went to, and who opened and clicked it. |
 | **Automation history** | 30 days to 10 years | 1 year | The steps a finished automation run went through. |

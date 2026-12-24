@@ -25,7 +25,7 @@ The free plugin covers the everyday work. Marker CRM Pro is a second plugin that
 |---|---|---|
 | Contacts | Contacts, tags, lists, custom fields, companies, CSV import, moving in from Mailchimp, Kit, MailerLite, ActiveCampaign, FluentCRM and Jetpack CRM | Segments, the advanced filter and export |
 | Email | Campaigns sent now or at a set time, templates, patterns, the email log | Sequences, recurring campaigns, A/B tests of the subject line |
-| Automations | The builder, Free library templates, and the core triggers and steps | More triggers and steps, such as birthdays, email opens and clicks, and webhooks |
+| Automations | The builder, the free library templates, and the core triggers and steps | More triggers and steps, such as birthdays, email opens and clicks, and webhooks |
 | Sales | Deals, tasks and files | Deal reports |
 | Reports | None | Contact and email reports, store reports |
 | Integrations | WordPress sign-ups, and WooCommerce purchase history on contacts | WooCommerce, FluentCart, Easy Digital Downloads, SureCart, form plugins, LMS and membership plugins, SMS & WhatsApp, abandoned carts |

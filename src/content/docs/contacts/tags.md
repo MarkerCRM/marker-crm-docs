@@ -7,16 +7,7 @@ sidebar:
 
 Tags are private labels for your own sorting. Contacts never see them. Use a tag for anything you want to group people by, such as *VIP* or *Asked for a demo*. Go to **Contacts → Tags**.
 
-## Tag or list?
-
-| | Tags | [Lists](/contacts/lists/) |
-|---|---|---|
-| What it is | A label for you | Something people subscribe to |
-| Seen by the contact | Never | When shown on the preference page |
-| Removing someone | The tag is gone from them | They are marked unsubscribed, and the history is kept |
-| Colour | Yes | No |
-
-If a contact should be able to leave it, make it a list. If it is a note to yourself, make it a tag.
+Not sure whether you need a tag or a [list](/contacts/lists/)? See [Key ideas](/getting-started/key-ideas/#lists-tags-and-segments).
 
 ![The Tags screen with the New tag button pointed out, and a coloured dot beside each tag's name](/images/contacts/tags-list.png)
 

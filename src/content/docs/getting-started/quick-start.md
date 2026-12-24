@@ -32,8 +32,9 @@ Choose one:
   your list under **Lists**.
 
 :::caution[Consent]
-Import people as **Subscribed** only if they agreed to get your email. Campaigns go to
-Subscribed contacts only.
+Import or add people as **Subscribed** only if they agreed to get your email. New contacts start
+as Subscribed unless **New contacts start as** is set to **Pending** under
+**Settings → Opt-in & unsubscribe**. Campaigns go to Subscribed contacts only.
 :::
 
 ## 3. Design the email
@@ -49,7 +50,7 @@ Subscribed contacts only.
 
 ![The campaign composer on the Design step, with the Design step, Templates, Variables, Test email and Next: Audience numbered](/images/getting-started/quick-start-design.png)
 
-The editor can switch between **Block editor**, **Text** and **Custom HTML** (**⋯ → Change editor…**). Your work saves as you go.
+The editor can switch between **Gutenberg Block Editor**, **Classic Editor** and **Custom HTML** (**⋯ → Change editor…**). Your work saves as you go.
 
 ![The Send a test email panel with Send to filled in with your own address](/images/getting-started/quick-start-test.png)
 

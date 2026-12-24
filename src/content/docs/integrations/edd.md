@@ -3,6 +3,7 @@ title: Easy Digital Downloads
 description: Bring Easy Digital Downloads customers into the CRM with their orders, tags per download and automation triggers.
 sidebar:
   order: 3
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -21,8 +22,6 @@ automations on their orders, renewals and licenses. It starts on its own while E
 4. Click **Save changes** in the bar at the bottom of the screen.
 5. If the page says past customers are not imported yet, click **Import now**. It runs in the background and starts
    no automations for their past orders.
-
-![Settings → Integrations filtered to E-commerce, listing WooCommerce, Easy Digital Downloads, FluentCart, SureCart and Voxel with their status](/images/integrations/integrations-ecommerce.png)
 
 From then on, everyone whose order is completed becomes a contact.
 

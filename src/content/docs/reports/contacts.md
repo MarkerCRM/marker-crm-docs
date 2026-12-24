@@ -3,6 +3,7 @@ title: Contact reports
 description: How fast your list grows and shrinks, where new contacts come from, and how engaged your list is.
 sidebar:
   order: 1
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -58,7 +59,7 @@ edit segments.
 
 :::caution[Opens are approximate]
 Some mail apps open every email by themselves, and others block the tracking image. Nothing is recorded while
-tracking is off in [Settings → Email defaults](/settings/email/).
+tracking is off in [Settings → Email settings](/settings/email/).
 :::
 
 ## See status, tags and lists

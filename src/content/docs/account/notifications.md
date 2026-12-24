@@ -31,7 +31,7 @@ button.
 
 If a switch is greyed out and says **Turned off for the whole team in the deal settings**, an
 administrator has turned that email off for everyone. Ask them to turn it back on under
-**Settings → Add-ons → Deals**.
+**Add-ons → Deals**.
 
 ## What you can get
 

@@ -22,7 +22,7 @@ your sending reputation. Set it up once, after your [email sending](/settings/em
 
 4. In your email service, add a webhook with that URL and turn on the events in the table below.
 5. Send a test campaign to an address you own. When your service reports it, its row in
-   **Emails → Log** changes from **Sent** to **Delivered**.
+   **Emails → Email log** changes from **Sent** to **Delivered**.
 
 :::caution[Keep the webhook URL private]
 The URL has a secret key in it. Anyone who has it can report bounces for your site.

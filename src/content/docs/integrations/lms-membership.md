@@ -3,6 +3,7 @@ title: LMS and membership
 description: Bring students and members into the CRM, and start automations when they enrol, make progress, join, renew or lapse.
 sidebar:
   order: 7
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]

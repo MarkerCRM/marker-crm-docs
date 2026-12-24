@@ -3,6 +3,7 @@ title: Email reports
 description: How much email went out in a period, how much was delivered, opened and clicked, the best time to send, and every campaign side by side.
 sidebar:
   order: 2
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -59,7 +60,7 @@ The **Campaigns** table lists the email campaigns sent in the period, with **Sen
 
 ![The Campaigns table, listing three Northwind campaigns with their sent count and rates](/images/reports/email-campaigns.png)
 
-- Click a column heading to sort by it.
+- Click **Sent**, **Open rate**, **Click rate** or **Unsubscribed** to sort by it.
 - Use **Search campaigns…** to find one by name.
 - Click a name to open the campaign. See [Campaigns](/emails/campaigns/) for its own report.
 

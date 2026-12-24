@@ -20,7 +20,7 @@ Nothing is sent or changed. The panel lists each step they would reach, and the 
 ## Turn it on
 
 1. Click **Review** at the top right, or choose **Active** from the state menu beside the title.
-2. Read the list. Red items (**to fix**) must be fixed; the slider reads **Fix the red items to go live** until they are. Amber items (**to check**) are warnings you can go live with.
+2. Read the list. Red items (**to fix**) must be fixed; the slider reads **Fix the red items to go live** until they are. Amber items (**to review**) are warnings you can go live with.
 3. Click **Fix** or **Show** beside an item to jump to it.
 4. When nothing is red, drag **Slide to activate** to the end.
 
@@ -75,7 +75,7 @@ There is no publish step while it is paused. Anyone inside follows the new flow 
 - The test does not fire the trigger. It starts from the moment the contact enters.
 - An **A/B split** in a test shows one path, not the one a real run would pick.
 - If a step breaks after going live (the tag it adds is deleted, say), contacts who reach it fail there. Check [Activity](/automations/activity/) for **Failed** runs.
-- You can change the trigger of a live automation. The change waits in the draft until you publish.
+- You can change the trigger of a live automation. See [Triggers](/automations/triggers/#good-to-know).
 
 ## If something goes wrong
 

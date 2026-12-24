@@ -3,6 +3,7 @@ title: Abandoned carts
 description: Remind shoppers who leave items in their WooCommerce or FluentCart cart, and see which carts you win back.
 sidebar:
   order: 4
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -65,7 +66,7 @@ Shared by every store:
 |---|---|
 | **A cart is abandoned after** | Minutes a cart can sit untouched. 30 to begin with. |
 | **A cart is lost after** | Days an abandoned cart can still be won back. 10 to begin with. |
-| **Cool-off after an order** | Someone who ordered this recently is not reminded. 0 reminds everyone. |
+| **Cool-off after an order** | Someone who ordered this recently is not reminded. 10 days to begin with; 0 reminds everyone. |
 | **Tell shoppers at checkout, with a way to opt out** | A line under the checkout's email field, with a **No thanks** link. |
 | **Message** | The line's words. `{{opt_out label="No thanks"}}` places the opt-out link. |
 | **Signed-in users with these roles** | Their carts are never kept, such as your staff testing the store. |

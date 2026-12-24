@@ -96,7 +96,7 @@ Once a campaign starts, its name opens the report. The tiles at the top (**Sent*
 
 ![The Recipients tab showing only people who opened, with Tag these people at the right](/images/emails/campaign-recipients.png)
 
-With a group shown, **Tag these people** <span class="pro-tag">Pro</span> and **Resend to these** <span class="pro-tag">Pro</span> act on all of them, not just one page. On a row, the eye shows what that person got and the arrow sends it again. **Resend to … who didn’t open** <span class="pro-tag">Pro</span> at the top of a sent campaign sends the same email again to everyone it reached who has not opened it. See also [Email reports](/reports/email/).
+With a group shown, **Tag these people** <span class="pro-tag">Pro</span> and **Resend to these** <span class="pro-tag">Pro</span> act on all of them, not only one page. On a row, the eye shows what that person got and the arrow sends it again. **Resend to … who didn’t open** <span class="pro-tag">Pro</span> at the top of a sent campaign sends the same email again to everyone it reached who has not opened it. See also [Email reports](/reports/email/).
 
 ## Good to know
 

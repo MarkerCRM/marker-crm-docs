@@ -299,30 +299,8 @@ Your components render inside the app, so its global styles and helpers apply to
 
 ## Keys
 
-| Key | Type | Required | What it does |
-|---|---|---|---|
-| `menu.name` | `string` | Yes | Unique id; other items' `after` refers to it |
-| `menu.to` | `string` | Yes | Path the item opens, with a leading slash |
-| `menu.label` | `string` | Yes | Text in the sidebar |
-| `menu.icon` | component | Yes | A lucide icon component |
-| `menu.cap` | `string` | No | Capability the user needs to see it |
-| `menu.module` | `string` | No | Shown only while this module is on |
-| `menu.after` | `string` | No | `name` of the item to follow. Default: before **Reports** |
-| `menu.tabs` | `array` | No | `{name, to, label, cap, module}` for a tab bar under it |
-| `route.path` | `string` | Yes | Path without the leading slash; vue-router params allowed |
-| `route.name` | `string` | Yes | Unique route name |
-| `route.component` | component or loader | Yes | The page |
-| `route.meta.title` | `string` | No | Breadcrumb text |
-| `route.meta.cap` | `string` | No | Capability the router asks for |
-| `route.meta.module` | `string` | No | Refused while this module is off |
-| `route.meta.parent` | `{label, to}` | No | Breadcrumb parent, for a detail page |
-| `addonPage.name` | `string` | Yes | The page's path is `/add-ons/{name}`; match the module's `section` |
-| `addonPage.label` | `string` | Yes | Title in the breadcrumb and the header search |
-| `addonPage.component` | component | Yes | What the page draws |
-| `addonPage.cap` | `string` | No | Default `manage_settings` |
-| `addonPage.module` | `string` | No | Refused while this module is off |
-| `addonPage.bare` | `boolean` | No | `false` spaces its parts as cards. Default `false` |
-| `docs(path, {label, url})` | `string`, `object` | — | Header docs link for `path` and every page under it |
+Every key `menu()`, `route()`, `addonPage()` and `docs()` take is in the
+[Admin JS API](/developers/reference/admin-api/#navigation-and-pages).
 
 ## Good to know
 

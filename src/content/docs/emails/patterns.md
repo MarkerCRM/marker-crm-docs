@@ -66,7 +66,7 @@ To delete, choose **Delete** from the **⋮** menu, or tick several and use the 
 
 ## Good to know
 
-- Patterns work only in the block editor, not in Classic or HTML.
+- Patterns work only in the **Gutenberg Block Editor**, not in the **Classic Editor** or **Custom HTML**.
 - Changing a copied pattern affects only the emails you insert it into from now on.
 - Deleting a pattern cannot be undone.
 - Changing or deleting a synced pattern also needs the right to change every email that holds it, inside another

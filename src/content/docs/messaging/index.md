@@ -3,6 +3,7 @@ title: SMS and WhatsApp
 description: Text contacts from campaigns, templates and automations, and read and answer their replies in one inbox.
 sidebar:
   order: 1
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -22,9 +23,8 @@ campaigns, start from saved templates, and answer replies from one inbox. Everyt
    or **Amazon (AWS End User Messaging)**. WhatsApp uses **WhatsApp Business (Meta Cloud API)** or **Twilio**.
 3. Click **Test connection**, then save.
 
-![The SMS & WhatsApp add-on settings, with Send SMS turned on and the provider's details](/images/placeholder.svg)
-
-Every setting is explained in [SMS & WhatsApp settings](/settings/sms/).
+Every setting is explained in [SMS & WhatsApp settings](/settings/sms/). Connecting WhatsApp through Meta, step by step:
+[WhatsApp (Meta)](/integrations/whatsapp/).
 
 :::caution
 A contact is texted only when their SMS or WhatsApp status is **Subscribed**. Set it on their **Messages** tab. Consent
@@ -64,10 +64,12 @@ Open **Messaging → Templates** and click **New template**. Choose the **Channe
 - A WhatsApp template must be approved by WhatsApp. Set its **Category** and **Language**, add a **Header**, **Footer**
   or **Buttons** if you need them, fill in each **Example for review**, and click **Send for review**. Its badge shows
   **In review**, **Approved** or **Rejected**.
-- **Sync WhatsApp templates** brings in templates already approved in your WhatsApp account, and says how many it added or
+- **Sync WhatsApp templates** brings in every template in your WhatsApp account with its status (**In review**, **Approved** or **Rejected**), and says how many it added or
   updated, or that it found none. A template that is no longer in the account (deleted at Meta, or left in another account
   after you moved to a new number) goes back to **Draft**: it is kept, is no longer offered for sending, and can be
   submitted again.
+- Deleting a WhatsApp template also deletes it from your WhatsApp account. If WhatsApp refuses, the template is kept and
+  the message says why.
 
 ![An SMS template open, with its body, the character count, Add opt-out line and a phone preview](/images/messaging/text-template.png)
 
@@ -88,10 +90,16 @@ contact does. Without it the inbox is read-only.
 
 ## Good to know
 
-- To import WhatsApp-only contacts from a CSV file, turn on **Allow contacts with only a phone number** on the settings' **Contacts** tab. A contact needs an email **or** a phone number then, and one with no email simply gets no emails. It is off by default.
+- To import WhatsApp-only contacts from a CSV file, turn on **Allow contacts with only a phone number** on the settings' **Contacts** tab. A contact needs an email **or** a phone number then, and one with no email gets no emails. It is off by default.
 - A reply of **STOP** unsubscribes the contact from that channel. **START** subscribes them again.
 - Each contact's **Messages** tab shows every text to and from them on both channels.
 - Automations can **Send an SMS** or **Send a WhatsApp message**, and the **Message received** trigger starts one when
   a contact texts you. See [Automations](/automations/).
 - Every text sent and received is listed in [SMS log](/messaging/log/).
 - Replies and delivery receipts need your site to be reachable from the internet.
+
+## If something goes wrong
+
+Connection, token and template errors are explained, with what to do for each, in
+[SMS & WhatsApp settings](/settings/sms/#if-something-goes-wrong) and
+[WhatsApp](/integrations/whatsapp/#if-something-goes-wrong).

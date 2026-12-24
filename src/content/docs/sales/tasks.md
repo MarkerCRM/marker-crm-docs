@@ -56,17 +56,15 @@ Open **Tasks** in the Marker CRM menu. Narrow the list with:
 Click a name to edit the task. Tick tasks to **Mark done** or **Delete selected** at once. **Related to** links to
 each record the task is about.
 
-### See tasks as a board
+## See tasks as a board
 
 Click the board icon beside the filters to see your tasks in three columns: **Open**, **In progress** and **Done**.
 Drag a card to another column to change its status. Dropping it on **Done** ticks it off, and dragging it out of
 **Done** reopens it. In **Open** and **In progress** the soonest due comes first; in **Done**, the most recently
 done. You can't reorder cards within a column.
 
-**Priority**, **Type**, **Assigned to** and the search work on the board too. Each column shows how many tasks it
-holds, and **Show more** loads the next ones. A card you aren't allowed to change stays where it is. Click a card's
-name to edit it. The list icon takes you back to the list. A reload or **Back** keeps the board; opening
-**Tasks** from the menu starts on the list.
+**Priority**, **Type**, **Assigned to** and the search work on the board too, and **Show more** loads the next
+cards in a column. A reload keeps the board; opening **Tasks** from the menu starts on the list.
 
 ## Get your tasks by email each morning
 

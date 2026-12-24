@@ -3,6 +3,7 @@ title: License
 description: Activate Marker CRM Pro on your site with its license key, see when it expires, check it and move it to another site.
 sidebar:
   order: 12
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -35,7 +36,6 @@ If the key is not accepted, the reason from the license server shows under the f
 |---|---|
 | **License not found** | Check the key for a missing or extra character. Copy it again from your purchase email. |
 | A message about the site limit | Your license is active on as many sites as it allows. Deactivate it on a site you no longer use, or upgrade your plan. |
-| **Enter your license key.** | The field was empty. Paste the key first. |
 | **The license server could not be reached. Try again in a minute.** | Your site could not connect to the license server. Try again; if it keeps happening, ask your host whether outgoing connections are blocked. |
 
 ## Read your license

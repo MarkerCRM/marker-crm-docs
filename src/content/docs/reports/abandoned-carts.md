@@ -3,6 +3,7 @@ title: Abandoned carts report
 description: What shoppers left at the checkout, what your reminders won back, and the products left behind most.
 sidebar:
   order: 5
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]

@@ -27,7 +27,7 @@ Each row shows the field's **Label**, **Slug**, **Group**, **Type** and when it 
 
 ![The New field form for a Dropdown called Grind size, with Help text and three options filled in and Add option pointed out](/images/contacts/custom-field-new.png)
 
-You can also manage contact fields from a contact's **Overview** tab: choose **configure** beside the custom fields.
+You can also manage contact fields from a contact's **Overview** tab: choose **Configure** beside the custom fields.
 
 ## Field types
 

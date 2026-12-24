@@ -3,6 +3,7 @@ title: Deal reports
 description: Your forecast, win rate, why deals are lost, how deals move through each stage, and who is closing them.
 sidebar:
   order: 3
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -37,8 +38,8 @@ Open deals are read as they are now, whatever the dates. Closed deals are read o
 
 - **Weighted** splits each month into weighted value and the rest of the annual value.
 - **By category** splits it by each stage's forecast category: **Pipeline**, **Best case**, **Commit** or
-  **Omitted**. Set the category per stage in the **Forecast** column under **Settings → Add-ons → Deals →
-  Pipelines**.
+  **Omitted**. Set the category per stage in the **Forecast** column under **Add-ons → Deals → Pipelines** (see
+  [Deal settings](/sales/deals/#deal-settings)).
 
 Open deals without an expected close date are not in this chart.
 

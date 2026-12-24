@@ -64,10 +64,6 @@ connection to your email service and its login. Open **Settings → SMTP setting
 
 ![The Mailer card on SMTP settings: SendGrail marked Connected with Configure pointed out, then Emails per second and Emails per hour](/images/settings/smtp-mailer.png)
 
-The mailer plugin's own settings, and your email service's dashboard, are outside Marker CRM:
-
-![The mailer plugin's settings screen, where the email service and its credentials are entered](/images/placeholder.svg)
-
 ### Sending speed
 
 | Setting | What it does |
@@ -75,15 +71,10 @@ The mailer plugin's own settings, and your email service's dashboard, are outsid
 | **Emails per second** | The rate your email service allows, from 1 to 200. Default 15. Amazon SES starts accounts at 14. |
 | **Emails per hour** | A cap per hour, up to 100,000. Leave it at **0** (no cap) unless your host limits outgoing email. |
 
-## Set up bounce handling
-
-The **Bounce handling** card on this screen lets your email service tell Marker CRM when an
-address bounces or reports spam, so it is not emailed again. See
-[Bounce handling](/settings/bounce-handling/) for the steps and the events to turn on for each
-service.
-
 ## Good to know
 
+- The **Bounce handling** card on **Settings → SMTP settings** stops emailing addresses that bounce or
+  report spam. See [Bounce handling](/settings/bounce-handling/).
 - To keep your email out of spam, set up your domain as in
   [Get your emails into the inbox](/help/deliverability/).
 - If you send through your web host's own mail server, set **Emails per hour** to the host's

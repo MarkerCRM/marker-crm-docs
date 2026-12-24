@@ -26,7 +26,7 @@ Steps are what happens to a contact after the trigger. Click any **+** on the ca
 | Action | What it does |
 |---|---|
 | **Send an email** | Sends an email you write in this step. |
-| **Send a campaign's email** <span class="pro-tag">Pro</span> | Sends an existing campaign's email. Skips anyone who already had it. |
+| **Send a campaign’s email** <span class="pro-tag">Pro</span> | Sends an existing campaign's email. Skips anyone who already had it. |
 | **Add to a sequence** / **Take out of a sequence** <span class="pro-tag">Pro</span> | Starts or stops a [sequence](/emails/sequences/) for the contact. |
 | **Send an SMS** / **Send a WhatsApp message** <span class="pro-tag">Pro</span> | Messages the contact, if their SMS or WhatsApp status is **Subscribed**. With **Send to a custom number**, it messages that number instead, such as your own, for a notice; one step sends at most 20 a minute, and any more are skipped with the reason. See [SMS settings](/settings/sms/). |
 
@@ -37,8 +37,8 @@ For **Send an email**, choose **To**: **The contact**, or **Other people** (addr
 | Step or setting | What it does |
 |---|---|
 | **Wait** | Holds the contact for **A length of time**, until **A date and time**, until **The next day of the week**, or until **A date on the contact** (with **Days before or after** and **Wait for the next anniversary**). |
-| **Wait for an event** <span class="pro-tag">Pro</span> | Holds them until they do something (**Choose an event**), for at most **Give up after**. If it already happened since they entered, they move on at once. Turn on **Do something different if it doesn't happen** to get two paths: **It happened** and **Time ran out**. |
-| **Send** (in an email step) | **As soon as it's reached**, **Only on certain days and hours** (the days, then **All day** or **Between** two times), or **On a specific date**. For a date, choose **Send right away** or **Skip this email** if it has passed. |
+| **Wait for an event** <span class="pro-tag">Pro</span> | Holds them until they do something (**Choose an event**), for at most **Give up after**. If it already happened since they entered, they move on at once. Turn on **Do something different if it doesn’t happen** to get two paths: **It happened** and **Time ran out**. |
+| **Send** (in an email step) | **As soon as it’s reached**, **Only on certain days and hours** (the days, then **All day** or **Between** two times), or **On a specific date**. For a date, choose **Send right away** or **Skip this email** if it has passed. |
 
 ![The settings of a Wait step set to A length of time, 5 Days](/images/automations/builder-wait.png)
 
@@ -51,7 +51,7 @@ Times are in your site's timezone. A contact whose date is missing or past does 
 | **Start another automation** <span class="pro-tag">Pro</span> | Puts the contact into another automation at its first step. |
 | **Take them out of other automations** <span class="pro-tag">Pro</span> | Ends the contact's runs in the chosen automations. |
 | **End the automation** <span class="pro-tag">Pro</span> | Takes the contact out here. They count as **Completed**. |
-| **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta** <span class="pro-tag">Pro</span> | Act only on the WordPress account linked to the contact, never on one that just shares their email, and never touch an administrator. A role is given, and user meta written, only once the account has confirmed its email address (or paid, in the run that started from that order); until then the step is skipped with the reason. |
+| **Create a WordPress user**, **Change their WordPress role**, **Remove a WordPress role**, **Update WordPress user meta** <span class="pro-tag">Pro</span> | Act only on the WordPress account linked to the contact, never on one that only shares their email, and never touch an administrator. A role is given, and user meta written, only once the account has confirmed its email address (or paid, in the run that started from that order); until then the step is skipped with the reason. |
 | **Send a webhook** <span class="pro-tag">Pro</span> | Sends the contact's details to an address you choose. Header values are blank to anyone who could not add this step. |
 
 ## Deals, stores, memberships and courses
@@ -78,7 +78,7 @@ Adding a step needs the same permission as doing the same thing by hand. The ste
 | **Add to a company** / **Remove from a company** | **Companies → Edit** |
 | **Create a task** / **Complete tasks** | **Tasks → Edit** |
 | Every deal step | **Deals → Edit** |
-| **Send a campaign's email**; **Send an email** to **Other people** or with **Use a different sender for this email**; an SMS or WhatsApp message to **Send to a custom number** | **Campaigns & templates → Send** |
+| **Send a campaign’s email**; **Send an email** to **Other people** or with **Use a different sender for this email**; an SMS or WhatsApp message to **Send to a custom number** | **Campaigns & templates → Send** |
 | **Send a webhook** | **Contacts → Export** |
 | The WordPress user steps | The WordPress right to create users or change roles |
 | WooCommerce steps | The WordPress right to edit orders, or coupons for **Create a coupon** |

@@ -3,6 +3,7 @@ title: FluentCart
 description: Bring FluentCart customers into the CRM with their orders and subscriptions, ask for consent at checkout, and start automations.
 sidebar:
   order: 4
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -26,16 +27,15 @@ automations on their orders and subscriptions. It starts on its own while Fluent
 
 Contacts already in the CRM keep their status and their name.
 
-![Settings → Integrations filtered to E-commerce, listing WooCommerce, Easy Digital Downloads, FluentCart, SureCart and Voxel with their status](/images/integrations/integrations-ecommerce.png)
-
 ## Ask for consent at checkout
 
-Turn on **Ask for consent at checkout** to add a box labelled "Email me news and offers" to the checkout. It starts
-unticked, and customers already subscribed do not see it. A customer who ticks the box is subscribed when the order
-is placed, or asked to confirm first when double opt-in is on. With the setting off, the box is ignored even if it
-is still on the checkout. Ticking it never brings back someone who unsubscribed, bounced or complained. **Fill in checkout for people who came from an
-email** fills in name and email for a visitor who clicked one of your emails. See
-[WooCommerce](/integrations/woocommerce/#ask-for-consent-at-checkout) for how both behave.
+| Setting | What it does |
+|---|---|
+| **Ask for consent at checkout** | Adds a box labelled "Email me news and offers" to the checkout. A customer who ticks it is subscribed when the order is placed, or asked to confirm first when double opt-in is on. The box starts unticked, and customers already subscribed do not see it. With the setting off, the box is ignored even if it is still on the checkout. |
+| **Fill in checkout for people who came from an email** | Fills in name and email for a visitor who clicked one of your emails. |
+
+Ticking the box never brings back someone who unsubscribed, bounced or complained. See
+[WooCommerce](/integrations/woocommerce/#ask-for-consent-at-checkout) for the details.
 
 ## Lists and tags per product
 
@@ -79,7 +79,7 @@ coupons**. Ready segments: **FluentCart customers** and **FluentCart repeat cust
 
 Merge tags, under **Store**: `{{customer.total_spent}}`, `{{customer.order_count}}`,
 `{{customer.last_order_date}}`, `{{order.number}}`, `{{order.date}}`, `{{order.total}}`, `{{order.items}}`, and
-`{{coupon.code}}` after a **Create a coupon** step.
+`{{coupon.code}}`, `{{coupon.amount}}` and `{{coupon.expires}}` after a **Create a coupon** step.
 
 ## Good to know
 

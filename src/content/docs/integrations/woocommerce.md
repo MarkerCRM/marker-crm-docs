@@ -79,8 +79,8 @@ segments: **WooCommerce customers**, **Repeat customers** and **Active subscribe
 
 Merge tags <span class="pro-tag">Pro</span>, under **Store**: `{{customer.total_spent}}`,
 `{{customer.order_count}}`, `{{customer.last_order_date}}`, `{{order.number}}`, `{{order.date}}`,
-`{{order.total}}`, `{{order.items}}`, `{{order.items_html}}`, `{{order.reviews_html}}`, `{{coupon.code}}` and
-the link `##order_url##`. The **Products** block shows the newest, best-selling, on-sale or category products.
+`{{order.total}}`, `{{order.items}}`, `{{order.items_html}}`, `{{order.reviews_html}}`, `{{coupon.code}}`,
+`{{coupon.amount}}`, `{{coupon.expires}}` and the link `##order_url##`. The **Products** block shows the newest, best-selling, on-sale or category products.
 
 ## Good to know
 

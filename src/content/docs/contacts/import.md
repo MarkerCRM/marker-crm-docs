@@ -32,7 +32,7 @@ Import brings contacts in from a CSV file, from your own site (WordPress users, 
 
 ### Mapping rules
 
-- **Email** must be mapped. It is how contacts are matched, so **Continue** stays disabled until it is.
+- **Email** must be mapped. It is how contacts are matched, so **Continue** stays disabled until it is. When **Allow contacts with only a phone number** is on in [SMS & WhatsApp](/messaging/) <span class="pro-tag">Pro</span> settings, a phone column will do instead.
 - **Tags** and **Lists** take one or more names in a cell, separated by `|`, `;` or `,`. Names that do not exist yet are created.
 - **Company** links each contact to the company of that name, creating it if needed (when [Companies](/contacts/companies/) is on).
 - A *Phone* column is matched to **SMS**, the contact's text-message number.
@@ -62,11 +62,11 @@ With FluentCRM active, a WordPress administrator sees **FluentCRM** under **From
 | **Incoming webhooks** | Those that create contacts, with their lists, tags and status. Each gets a new URL: paste it into whatever sends to it. |
 | **Settings** | Business details, sender, email footer, sending speed and adding new WordPress users as contacts. Only what you have not set here is filled. |
 
-Every contact comes across with their status. Automations, sequences, segments and campaigns already sent stay
-in FluentCRM: rebuild them here. Running the move again adds only notes written since the last time.
-
-Each contact keeps the status they had in FluentCRM. Anyone still waiting to confirm stays **pending** and is not
+Each contact keeps the status they had in FluentCRM. Anyone still waiting to confirm stays **Pending** and is not
 sent a confirmation email again: FluentCRM already asked them. The same goes for a move from Jetpack CRM.
+
+Automations, sequences, segments and campaigns already sent stay in FluentCRM: rebuild them here. Running the
+move again adds only notes written since the last time.
 
 ## Import options
 

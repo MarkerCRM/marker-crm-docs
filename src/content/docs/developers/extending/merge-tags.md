@@ -62,7 +62,7 @@ add_filter('marker_crm/merge_tag_groups', function (array $groups) {
 | `contact` | `Models\Contact` | When a contact is known — not when rendering a footer on its own |
 | `address` | `string`, the address the email goes to | With `contact` |
 | `send` | `Models\Send`, the email being sent | When rendering an email |
-| `run` | `Models\AutomationSubscriber`, the automation run | When the email was sent by an automation, or text is rendered through `RunContext::mergeData()` |
+| `run` | `Models\AutomationSubscriber`, the automation run | When the email was sent by an automation, or text is rendered through `$run->mergeData($contact)` |
 
 Any key can be missing. Read with `?? ''`, the way the core tags do.
 
@@ -147,7 +147,7 @@ its token when you give no label. Core registers `unsubscribe_url` and
 - Campaign and automation emails: subject, preview text and body.
 - The footer.
 - Automation steps that write text: the team email, notes, **Update contact fields** values,
-  user meta, webhook fields — through `RunContext::mergeData()`.
+  user meta, webhook fields — through `$run->mergeData($contact)`.
 - Your own steps, with `MergeTagService::text($text, $run->mergeData($contact))`.
 
 The `{{today}}` (`Y-m-d`) and `{{now}}` (`Y-m-d H:i`) tags are on the site's clock.

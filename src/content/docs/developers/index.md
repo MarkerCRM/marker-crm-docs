@@ -80,14 +80,9 @@ add_action('marker_crm/loaded', function () {
 
 ## Ground rules
 
-- **One write path for contacts.** Anything that creates or changes a contact goes through
-  `ContactService::createOrUpdate()`. It de-duplicates by address, fires the events
-  automations listen to, and keeps the contact's status in step with its subscriptions.
-- **Consent is not implied.** A purchase or an account is not permission to send marketing
-  email. Give a contact you create the `transactional` status unless the person actually
-  opted in. See [Concepts](/developers/start/concepts/).
-- **Never break the host.** Wrap your own hook callbacks so an exception in your add-on
-  cannot stop a checkout or a login.
+- **One write path for contacts:** `ContactService::createOrUpdate()`. See [Concepts](/developers/start/concepts/#creating-and-updating-contacts).
+- **Consent is not implied:** a purchase is not an opt-in. See [Concepts](/developers/start/concepts/#subscriptions-and-consent).
+- **Never break the host:** wrap your hook callbacks. See [Integrations](/developers/extending/integrations/#never-break-the-host).
 - **Never alter our tables.** Keep your own data in your own tables or in meta.
 
 ## Where to start

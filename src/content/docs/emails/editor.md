@@ -6,7 +6,7 @@ sidebar:
 ---
 
 The email editor is where you write every email: campaigns, sequence and automation emails, templates, and emails to
-one contact. It has three modes, and the design, footer and merge tags work in all of them.
+one contact. It has three editors, and the design, footer and merge tags work in all of them.
 
 ## Use the toolbar
 
@@ -16,7 +16,7 @@ one contact. It has three modes, and the design, footer and merge tags work in a
 |---|---|---|
 | 1 | **+** (**Add a block**) | Opens the block library, with **Blocks**, **Patterns** (your [patterns](/emails/patterns/)) and **Media**. **Undo** and **Redo** sit beside it. |
 | 2 | **List view** | Lists the blocks. Its **Outline** tab lists headings with **Characters**, **Words** and **Minutes to read**. |
-| 3 | **Templates** | Opens **Start from a template**, with **My templates** and the **Template library**. Using one replaces what is written; the subject, audience and schedule stay. |
+| 3 | **Templates** | Opens **Start from a template**, with **My templates** and the **Template library**. Using one replaces what is written; the subject, audience and schedule stay. Only in the **Gutenberg Block Editor**. |
 | 4 | **{ }** (**Insert a variable**) | Inserts a merge tag where the cursor is. |
 | 5 | **Preview width** | **Desktop** (the email's full width), **Tablet** (a 768 pixel window) or **Mobile** (a 375 pixel window). The email itself does not change. |
 | 6 | **Settings** | Shows or hides the side panel, with the **Email** and **Block** tabs. **Full screen** beside it hides the WordPress menus. |
@@ -53,8 +53,8 @@ Open **Settings** and the **Email** tab:
 - **Footer**: **Show a footer** turns it on or off. Choose **Site footer** (from [Email settings](/settings/email/))
   or **This email only**; a footer of its own has **Edit footer**.
 
-Once you change the design, **Use the site design** appears at the bottom of the panel to clear your changes. In **Text** and
-**Custom HTML**, the footer settings are behind the gear in the toolbar.
+Once you change the design, **Use the site design** appears at the bottom of the panel to clear your changes. In the **Classic Editor**
+and **Custom HTML**, the footer settings are behind the gear in the toolbar.
 
 :::caution
 A footer that leaves out the unsubscribe link or your postal address gets them added, because the law asks for both.

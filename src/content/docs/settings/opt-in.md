@@ -20,6 +20,8 @@ Under **Double opt-in**, **New contacts start as** has two choices:
 - **Pending**: new subscribers get an email asking them to confirm. Campaigns skip
   them until they do.
 
+Choose **Pending** to see the confirmation email and **Contacts who never confirm** below it.
+
 A Pending contact confirms by opening the link and pressing the button on the page. Opening the
 link alone confirms nothing, so a mail scanner cannot sign someone up. The time and
 [part of their IP address](/settings/privacy/) are saved as proof of consent.
@@ -52,7 +54,8 @@ such as by ticking a form's box, is never deleted by the clean-up.
 
 - **Let them choose**: the unsubscribe page also offers the
   [preference page](/settings/preference-page/), so people can keep the lists they want.
-- **Unsubscribe from everything**: they confirm once and get no more marketing email.
+- **Unsubscribe from everything**: they confirm once and get no more marketing email. This is the
+  default.
 
 **One-click unsubscribe** is **Always on**. Gmail and Yahoo show their own **Unsubscribe**
 button beside your email, and a click there unsubscribes the contact at once.

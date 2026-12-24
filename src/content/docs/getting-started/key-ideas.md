@@ -30,7 +30,7 @@ A purchase or a form entry is not permission to send marketing email. Bring such
 **Transactional**, or ask them to opt in.
 :::
 
-See [Contacts](/contacts/#email-statuses) for how to change a status.
+Change a status from the contact's header, or for many at once with **Status** in the bulk bar. See [Contacts](/contacts/#email-statuses).
 
 ## Lists, tags and segments
 

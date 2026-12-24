@@ -3,6 +3,7 @@ title: Form plugins
 description: Turn submissions from Contact Form 7, WPForms, Ninja Forms, Fluent Forms and Kadence Blocks into contacts, with consent read from the form.
 sidebar:
   order: 6
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -28,8 +29,8 @@ no one.
 
 4. Turn on **Add submitters to the CRM**.
 5. Under **Fields**, choose where each form field goes. The email field is required; the rest are up to you.
-6. Choose the **Status for new contacts** and, if the form has one, the consent box under **Only if they tick**.
-   Turn on **Fill in existing contacts** if you want details added to contacts already in the CRM.
+6. Choose **Status for new contacts**, **Only if they tick** and **Fill in existing contacts** (see
+   [Consent and status](#consent-and-status)).
 7. Click **Save**.
 
 ![The form drawer for Contact Form Demo: Add submitters to the CRM, the Fields mapping with Email, First Name and Last Name matched and Other fields (8) folded, Status for new contacts, Only if they tick, Fill in existing contacts and the Use in emails tags](/images/integrations/form-connection.png)

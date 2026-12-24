@@ -25,7 +25,7 @@ Every add-on is off on a new site. Open **Add-ons** in the Marker CRM menu. You 
 | **Files** | Files on contacts, companies and deals, with previews and share links. See [Files](/add-ons/files/). |
 | **Frontend portal** | The whole CRM at an address on your site, without the WordPress dashboard. See [Frontend portal](/add-ons/portal/). |
 | **AI Assistant** | Writes and improves emails, summarises records, and lets AI apps such as Claude, ChatGPT and Cursor work with your CRM. See [AI & MCP](/ai/assistant/). |
-| **SMS & WhatsApp** <span class="pro-tag">Pro</span> | Text messages from campaigns, automations and a contact's page. See [SMS & WhatsApp](/settings/sms/). |
+| **SMS & WhatsApp** <span class="pro-tag">Pro</span> | Text messages from campaigns, automations and a contact's page. See [SMS & WhatsApp settings](/settings/sms/). |
 | **Abandoned carts** <span class="pro-tag">Pro</span> | Reminders for shoppers who leave a cart. Needs WooCommerce or FluentCart. See [Abandoned carts](/add-ons/abandoned-carts/). |
 
 ## Turn an add-on on or off

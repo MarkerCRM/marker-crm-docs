@@ -2,6 +2,7 @@
 title: Export contacts
 description: Download contacts or companies as a CSV or JSON file, with the people and columns you choose.
 sidebar:
+  badge: {text: Pro, variant: note}
   order: 8
 ---
 

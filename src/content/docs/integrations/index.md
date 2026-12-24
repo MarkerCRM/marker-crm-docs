@@ -65,7 +65,9 @@ An integration with nothing to set, such as Voxel, has no **Manage** button.
 | [Form plugins](/integrations/forms/) <span class="pro-tag">Pro</span> | Forms | Contact Form 7, WPForms, Ninja Forms, Fluent Forms, Kadence Blocks |
 | [LMS and membership](/integrations/lms-membership/) <span class="pro-tag">Pro</span> | LMS, Membership | LearnDash, LearnPress, LifterLMS, MasterStudy LMS, Tutor LMS, FluentCommunity, MemberPress, Paid Memberships Pro, Restrict Content Pro, SureMembers |
 | [Incoming webhooks](/integrations/webhooks/) | — | Any other tool sends contacts to a private URL |
-| [WhatsApp (Meta)](/integrations/whatsapp/) <span class="pro-tag">Pro</span> | Messaging | Send WhatsApp messages and templates, and get replies in the inbox |
+
+WhatsApp <span class="pro-tag">Pro</span> is set up through the **SMS & WhatsApp** add-on, not this screen. See
+[WhatsApp (Meta)](/integrations/whatsapp/).
 
 :::tip[Your site keeps working]
 A failure in an integration never stops the other plugin. A checkout goes through even if Marker CRM cannot record

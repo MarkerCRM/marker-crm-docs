@@ -113,7 +113,7 @@ counts this under **A deal is rotting after**:
 
 ## Deal settings
 
-Open **Add-ons** and choose **Deals**. You need permission to manage pipelines.
+Open **Add-ons → Deals**. You need permission to manage pipelines.
 
 ![The Deals add-on settings on the General tab](/images/sales/deal-settings-general.png)
 

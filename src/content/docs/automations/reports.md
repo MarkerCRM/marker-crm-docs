@@ -51,11 +51,11 @@ Tick several rows to do either for all of them at once. To work across all autom
 
 They start at the first step. They skip the trigger's **Only if** rules, but the re-entry setting still applies. Large selections are added in the background.
 
-You can also add one contact from their record: open the contact, go to the **Automations** tab, and add them to an automation that is on.
+You can also add one contact from their record: open the contact, go to the **Automations** tab, and click **Add to an automation or sequence**.
 
 ## Good to know
 
 - Open and click rates leave out mail scanners and privacy proxies, and emails sent while tracking was off.
 - A contact who enters twice has two runs, and counts twice in **Entered**.
-- The step-by-step history of finished runs is cleared after the time set in **Automation history** under [Settings → Privacy](/settings/privacy/). The run still counts in the totals.
+- Finished runs' history is cleared after a while (see [Activity](/automations/activity/#good-to-know)); the run still counts in the totals.
 - Emails sent stay in the [Email log](/emails/log/) even after their run is removed.

@@ -31,9 +31,8 @@ Click a row to open it. A draft opens in the builder; anything else opens its [r
 ## Start an automation
 
 1. Go to **Automations** and click **New automation**. A drawer opens with **Start from scratch** first, then the templates.
-2. From scratch: click **Start from scratch**, then choose a trigger in **What starts this automation?** Use the rail on the left or **Search triggers…** to find one.
-3. From a template: hover over a template and click **Import**.
-4. The builder opens on a new draft. Click the pencil beside the title to rename it.
+2. Click **Start from scratch** and choose a trigger in **What starts this automation?** (use the rail on the left or **Search triggers…**), or point at a template and click **Import**.
+3. The builder opens on a new draft. Click the pencil beside the title to rename it.
 
 The templates come from the Marker CRM library on markercrm.com, so new ones appear without updating the plugin. Search them or pick a **Category**; **Preview** opens the template's page on markercrm.com, with each step and when to use it.
 
@@ -53,6 +52,7 @@ If the library can't be reached, the screen says so with **Try again**; **Start 
 - A step whose tag, list or other required choice your site does not have is kept with that choice empty. The builder's checklist shows it, and the automation cannot be turned on until you pick one.
 - A rule (**Only if**, an **If / else** path, **Stop early**), or an optional choice such as **Only these roles**, that names something your site does not have stops the import, and the message names them. Create them, then import again: left out, they would let everyone through.
 - A file that uses a trigger or step your site cannot run, such as one from a plugin that is not active, is not imported. The message names what it needs.
+- Files over 2 MB, files not exported from Marker CRM, and files from a newer Marker CRM are refused with a message saying so.
 
 ## Draft, Active and Paused
 
@@ -72,7 +72,7 @@ Open **Settings** in the builder header and choose **If someone triggers it agai
 |---|---|
 | **Skip them** | Each contact goes through once, ever. This is the default. |
 | **Let them go through it again once they finish** | They can enter again after their last run has ended. |
-| **Let them go through it again after** *N* **days** | They can enter again once that many days have passed and they have finished. |
+| **Let them go through it again after** *N* **days** | They can enter again once their last run has ended and that many days have passed since it started. |
 | **Start them over from the first step** | A run still going is ended and a fresh one starts at the top. |
 
 The setting also applies when another automation starts this one, or when you add contacts by hand.
@@ -85,6 +85,6 @@ A birthday automation fires every year, but with **Skip them** each contact only
 
 - Deleting an automation removes its flow and history. Anyone part-way through stops where they are. This cannot be undone.
 - **Duplicate** makes a draft copy named "… (copy)" and opens it in the builder.
-- **Activate** from the list runs the same checks as the builder. If something is unfinished, the automation stays off and the message names what to finish.
+- **Activate** from the list runs the same checks as the builder. See [Turn it on](/automations/going-live/#turn-it-on).
 - An automation that uses a trigger or step from a deactivated plugin cannot be turned on until that plugin is back.
 - If that plugin, or Marker CRM Pro, is turned off while contacts are in the automation, each one waits at the step that needs it, and its run says **Waiting** and why. They go on from that step when it is back. To let them go on without it, remove the step: everyone waiting there moves to the next one.

@@ -588,6 +588,7 @@ value.
 | `GET` | `imports/{id}/tally` | Before it runs: `{found, new, existing}`; `new` and `existing` are `null` for an online service | `import_{type}` |
 | `POST` | `imports/{id}/start` · `imports/{id}/cancel` | Start, cancel | `import_{type}` |
 | `GET` | `imports/{id}/errors` | The rows that failed, as CSV text | `import_{type}` |
+| `GET` | `imports/running` | The import of this `type` that is running now, or `null` | `import_{type}` |
 | `GET` <span class="pro-tag">Pro</span> | `exports/columns` | The columns an export can include | `export_{type}` |
 | `POST` <span class="pro-tag">Pro</span> | `exports/count` | How many records an export would hold | `export_{type}` |
 | `POST` <span class="pro-tag">Pro</span> | `exports` | Start an export | `export_{type}` |
@@ -751,6 +752,8 @@ more than the minute's allowance is `429`.
 | `POST` | `ai/draft` | `brief`, `tone`, `length` (`short`, `medium`, `long`) → `body` (HTML), `subjects` (up to five), `preview`, `warnings` | as `ai/improve` |
 | `POST` | `ai/subjects` | `content` (the email), `subject`, `preview` → `subjects` (up to five), `previews` (up to three) | as `ai/improve` |
 | `GET` · `POST` | `ai/summaries/{type}/{id}` | The saved summary of a `contact`, `company` or `deal`, or `null`; `POST` writes a new one. A record you may not see answers `404` | `view_` on that record type |
+| `POST` | `ai/mcp-tokens` | Create an MCP token for the signed-in user. See [MCP](/developers/extending/mcp/) | CRM access |
+| `DELETE` | `ai/mcp-tokens/{id}` | Revoke one of the signed-in user's own tokens. See [MCP](/developers/extending/mcp/) | CRM access |
 
 ### Settings and administration
 
@@ -796,5 +799,17 @@ Every route here needs `manage_settings`.
 ## Adding routes
 
 An add-on adds its routes on `marker_crm/routes`. That action fires inside the authenticated group, so your
-routes get the same `401` and `403` answers as the core ones. Check your own capability in the controller.
-See [Integrations](/developers/extending/integrations/).
+routes get the same `401` and `403` answers as the core ones.
+
+```php
+use MarkerCRM\Framework\Support\Facades\Route;
+
+add_action('marker_crm/routes', function () {
+    Route::group(['prefix' => 'acme'], function () {
+        Route::get('points/{id}', [Acme\PointsController::class, 'show']);
+    });
+});
+```
+
+Check your capability in the controller and answer through `MarkerCRM\Framework\Http\Response`
+(`success`, `created`, `deleted`, `notFound`, `forbidden`, `validationError`).

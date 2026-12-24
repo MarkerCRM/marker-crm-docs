@@ -10,7 +10,6 @@ CRM, with the same data and permissions, on a page of its own: no WordPress menu
 team who only need the CRM, or when your site keeps some people out of the WordPress dashboard, as many stores and
 membership sites do. It is free.
 
-
 ## Turn the portal on
 
 1. Open **Add-ons**.

@@ -46,8 +46,8 @@ Gmail and Yahoo require these from anyone sending to many of their users:
 
 - Email only people who asked for it. Use [double opt-in](/settings/opt-in/) so every address
   is confirmed.
-- Set up [bounce handling](/settings/bounce-handling/): addresses that bounce or complain are
-  then never emailed again.
+- Set up [bounce handling](/settings/bounce-handling/): addresses that hard-bounce, soft-bounce
+  three times in a row, or complain are then never emailed again.
 - Do not buy or rent lists, and remove people who have not opened anything for months before
   they become complaints.
 
@@ -69,4 +69,4 @@ volume over two to four weeks. Set **Emails per second** and **Emails per hour**
 - **Everything lands in spam**: check that all three records pass, and that the From address
   is on the domain you verified with your service.
 - **Two SPF or two DMARC records**: receivers ignore both. Merge them into one.
-- **Emails are not sent at all**: see [Emails are not sending](/help/emails-not-sending/).
+- **Emails are not sent at all**: see [Emails not sending](/help/emails-not-sending/).

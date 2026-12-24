@@ -74,6 +74,8 @@ reads as something else.
 | `rows` | A repeating group of fields. See [Rows](#rows) | An array of arrays |
 | `note` | No input — shows `description` as a line of help text | Nothing |
 
+`message` and `variables` are Marker CRM Pro's messaging types, not a stable extension point.
+
 :::caution
 Without a `sanitize` callable, settings are cleaned field by field: `html` and `body` go
 through `wp_kses_post()`, and everything else through `sanitize_text_field()`, which strips

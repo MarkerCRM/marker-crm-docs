@@ -36,7 +36,7 @@ Click a card to open its settings. Every step has an **Internal name** (shown on
 
 ![The settings of a Send an email step: Internal name, the email's subject with Edit the email and Send a test, and Next step](/images/automations/builder-step-settings.png)
 
-A card with a warning triangle still needs something; hover over the triangle to see what. For an email step, **Write the email** (or **Edit the email** once it has content) opens the email editor, **Send a test** sends it to you, and the eye icon previews it.
+A card with a warning triangle still needs something; hover over the triangle to see what. For an email step, **Write the email** (or **Edit the email** once it has content) opens the email editor, **Send a test** sends it to any address you type in **Send to** (if the address belongs to a contact, their details fill the merge tags), and the eye icon previews it.
 
 ## Split contacts into paths
 
@@ -75,4 +75,4 @@ To see how a live automation is doing, click **Stats**:
 
 - Press <kbd>1</kbd> to fit the whole flow on screen.
 - Duplicating a step that has paths copies the paths and their steps too.
-- If someone else saved the same automation after you opened it, your save is refused and the label reads **Not saved**. Reload the page, then make your changes again.
+- If the label reads **Not saved**, see [If something goes wrong](/automations/going-live/#if-something-goes-wrong).

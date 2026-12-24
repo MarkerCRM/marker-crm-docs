@@ -24,7 +24,7 @@ sort themselves, for example "Interested in the webinar? Click here" adds a `web
 
 ![The New action link drawer: Where it goes with Name and Target URL, What it does with Add tags, Remove tags, Add to lists and Remove from lists, and Notes](/images/settings/action-link-new.png)
 
-A link that changes nothing still works as a plain redirect. The list calls it **Redirect only**.
+A link that changes nothing still works as a plain redirect. Its panel says **Redirect only**.
 
 ## Put it in an email
 

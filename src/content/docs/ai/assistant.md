@@ -17,7 +17,7 @@ is a free add-on. It uses an AI provider you connect: the AI built into WordPres
      Anthropic, OpenAI or Google under **Settings → Connectors** in WordPress first. **Manage connectors** opens it.
    - **OpenAI**, **Anthropic Claude**, **Google Gemini** or **OpenRouter** use an **API key** of your own. Use one
      of these on an older WordPress, or to give Marker CRM its own key.
-4. Choose a **Model**, or leave **Default (let WordPress choose)**.
+4. Choose a **Model**. With WordPress AI you can leave **Default (let WordPress choose)**.
 5. Click **Test connection**. It tries what is on the page before you save.
 6. Click **Save changes** in the bar at the bottom of the screen.
 

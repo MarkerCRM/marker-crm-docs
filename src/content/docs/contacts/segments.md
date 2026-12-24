@@ -2,6 +2,7 @@
 title: Segments
 description: Save a set of conditions as a segment that keeps itself up to date, and use it for filtering, campaigns and exports.
 sidebar:
+  badge: {text: Pro, variant: note}
   order: 7
 ---
 
@@ -81,6 +82,5 @@ The row menu (**⋮**) has **View contacts**, **Edit**, **Duplicate** and **Dele
 ## If something goes wrong
 
 - **"Created needs a date like 2026-01-31."** (with the field's name): a date rule holds something that is not a real date. Pick the date again and save.
-
 - **A warning instead of a count:** the rules can no longer be answered, usually because a field they use was deleted or switched off. Edit the segment and replace that rule.
 - **The count is blank after Pro was turned off:** a rule uses a Pro field. Nothing is deleted. The segment works again when Pro is active.

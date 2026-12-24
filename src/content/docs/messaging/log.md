@@ -3,6 +3,7 @@ title: SMS log
 description: Every SMS and WhatsApp message sent to or received from a contact, with its status and what it said.
 sidebar:
   order: 2
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]

@@ -51,7 +51,7 @@ The **×** at the left of the bar clears the selection.
 1. Choose **New contact**. The form opens at the side of the screen.
 2. Enter the **Email**. It is the only required field. When **Allow contacts with only a phone number** is on in [SMS & WhatsApp](/messaging/) <span class="pro-tag">Pro</span> settings, a **Phone** will do instead: the contact then gets texts but no email.
 3. Fill in what else you know: **Prefix**, **First name**, **Last name**, **Phone**, **Date of birth**, and **Company** when Companies is on.
-4. Under **Segmentation**, set the **Status** and choose **Tags** and **Lists**. Type a new name to create a tag or list on the spot.
+4. Under **Segmentation**, check the **Status**. It starts as **Subscribed**, or **Pending** when **New contacts start as** is Pending under [Opt-in & unsubscribe](/settings/opt-in/). Keep Subscribed only if they agreed to your email. Then choose **Tags** and **Lists**. Type a new name to create a tag or list on the spot.
 5. Tick **Add address info** or **Add custom fields** to show those fields.
 6. Choose **Add**, or press **⌘/Ctrl + Enter**.
 
@@ -85,15 +85,7 @@ Pro adds tabs such as **Messages**, **Memberships** and **Courses**.
 
 ## Email statuses
 
-| Status | What it means |
-|---|---|
-| **Subscribed** | They agreed to hear from you. They get campaigns, automations and direct emails. |
-| **Pending** | Waiting for them to click the double opt-in link. No marketing email. |
-| **Transactional** | Never opted in to marketing. Direct emails only. |
-| **Unsubscribed** | They unsubscribed. |
-| **Bounced** | Their address bounced. |
-| **Complained** | They marked one of your emails as spam. |
-| **Spammed** | Marked as a spam sign-up. |
+A contact's email status decides what they receive. [Key ideas](/getting-started/key-ideas/#a-contacts-status-decides-what-they-get) lists each status and what it allows. Change it with **Email status** in the contact's header, or for many contacts with **Status** in the bulk bar.
 
 A Pending contact's record shows **Send double opt-in email**, to send the confirmation again.
 

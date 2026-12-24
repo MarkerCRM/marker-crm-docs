@@ -3,6 +3,7 @@ title: Store reports
 description: Revenue, orders, customers, customer stages and what your emails sold, from WooCommerce, Easy Digital Downloads or FluentCart.
 sidebar:
   order: 4
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]

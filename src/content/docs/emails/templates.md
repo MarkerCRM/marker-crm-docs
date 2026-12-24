@@ -28,8 +28,7 @@ or make your own. Every template in the list is yours to edit, duplicate, export
   **Name** and a **Category** and click **Save template**.
 - **From another template:** choose **Duplicate** from its **⋮** menu.
 
-To see it in an inbox, click **Test email** in the editor, enter an address and click **Send**. It sends what is on screen,
-saved or not, with the template's name as the subject, to any address. Nothing is saved or counted.
+Click **Test email** in the editor to send it to any address; see [Preview and test](/emails/editor/#preview-and-test).
 
 ![A template open for editing, with the name, the Category box and Save template pointed out](/images/emails/template-editor.png)
 
@@ -63,7 +62,8 @@ Renaming moves every one of your templates in that category. Removing it keeps t
 Click **Add template** on **Emails → Templates**. The **Add a template** drawer shows:
 
 - **Start from scratch**, the first card: a blank email in the block editor.
-- **The template library**: ready-made emails published on markercrm.com, such as a welcome, a newsletter, a sale, a review request and a birthday, each shown as a picture of the email. Search them or filter by **Category**. Point at a template to see **Import**, which adds it, and **Preview**, which opens the template's page on markercrm.com: a full picture of it, when to use it and how to make it yours. The library shows 16 templates a page, or 15 beside **Start from scratch**, so each row is full.
+- **The template library**: ready-made emails published on markercrm.com, such as a welcome, a newsletter, a sale, a review request and a birthday, each shown as a picture of the email. Search them or filter by **Category**. Point at a template to see **Import**, which adds it, and **Preview**, which opens the template's page on markercrm.com: a full picture of it, when to use it and how to make it yours.
+- **Pages**: the library shows 16 templates a page, or 15 beside **Start from scratch**, so each row is full.
 
 ![The Add a template drawer with search and Category at the top, then Start from scratch and the library as pictures of each email](/images/emails/templates-import.png)
 
@@ -71,13 +71,13 @@ A library template is added to your own with its name, category and email, and o
 
 Most templates are free. A template marked **Pro** is added with [Marker CRM Pro](/add-ons/); without it, clicking one shows what Pro adds instead.
 
-## Import a file
-
-Click **Import** on **Emails → Templates** and choose a `.json` file exported from Marker CRM, from this site or another. To get one, choose **Export** from a template's **⋮** menu. The template is added to your list.
-
 :::note
 The library is fetched from markercrm.com only when you open it. The request sends nothing about your site: no address, email, contacts or licence key. While it is open, your browser shows the template pictures from markercrm.com.
 :::
+
+## Import a file
+
+Click **Import** on **Emails → Templates** and choose a `.json` file exported from Marker CRM, from this site or another. To get one, choose **Export** from a template's **⋮** menu. The template is added to your list.
 
 ## Good to know
 
@@ -85,5 +85,5 @@ The library is fetched from markercrm.com only when you open it. The request sen
 - If the library cannot be reached, the drawer says so with **Try again**. Importing a file and starting from scratch still work.
 - Images in an imported template are linked, not copied. They show for as long as the first site keeps them.
 - Deleting a template cannot be undone. Emails already made from it keep their content. Tick several to delete them together.
-- Templates are written with blocks. **Save as template** is not offered in the Text or Custom HTML editor.
+- **Save as template** appears only in the **Gutenberg Block Editor**. See [Email editor](/emails/editor/).
 - For text message templates, see [SMS and WhatsApp](/messaging/).

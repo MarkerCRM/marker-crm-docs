@@ -77,7 +77,7 @@ Marketing email has to carry your business name and a real postal address.
 
 1. Go to **Settings → Business profile**.
 2. Fill in **Business name**, the address fields and, if you have one, the **Company logo**.
-3. Save.
+3. Choose **Save changes**.
 
 ## Set your sender
 
@@ -111,35 +111,19 @@ Campaigns, automations and imports run in the background. WordPress cron only ru
 someone visits your site, so on a quiet site email goes out late. A server cron fixes this.
 
 1. Go to **Settings → Tools** and open the **Background jobs** tab.
-2. Choose the copy button beside the command.
-
-   ![The Background jobs tab with the status, the cron command and its copy button, and the scheduled work](/images/help/background-jobs.png)
-
-3. In your hosting panel, add a cron job, set it to run **every minute**, and paste the
-   command you copied. The panel asks for the timing in its own fields, so paste the command
-   alone.
-4. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`.
-5. Wait a minute, reload **Background jobs**, and check that the status says
+2. Copy the cron command and add it as a cron job that runs **every minute** in your hosting
+   panel. [Background jobs and cron](/help/background-jobs/#add-a-server-cron) has each step.
+3. Wait a minute, reload **Background jobs**, and check that the status says
    **Scheduled work is running**.
-
-If you edit a crontab file instead, start the line with `* * * * *` and then the command.
-See [Background jobs and cron](/help/background-jobs/).
 
 ## Send a test email
 
-1. Go to **Emails → Campaigns** and choose **New campaign**.
-2. Write a line of text, then choose **Test email** at the top right.
-3. **Send to** starts as your own address. Change it if you like and choose **Send**.
-4. Check your inbox and the spam folder.
-
-A test shows the email as it would go out. It is not counted in the campaign's report.
-
-If nothing arrives, see [Emails not sending](/help/emails-not-sending/).
+Send yourself a test from a new campaign, as in step 3 of the [Quick start](/getting-started/quick-start/#3-design-the-email).
+A test is not counted in the campaign's report. If nothing arrives, see
+[Emails not sending](/help/emails-not-sending/).
 
 ## Good to know
 
-- The **Getting started** panel on the **Dashboard** ticks off each setup step as you finish
-  it, and disappears when all five are done.
 - Administrators can use every part of the CRM. Give other users access under
   **Settings → Users and permissions**.
 - Deactivating the plugin stops its background jobs. Your data stays.

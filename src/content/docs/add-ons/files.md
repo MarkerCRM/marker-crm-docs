@@ -80,7 +80,7 @@ Turn the add-on on, then choose the gear (**Configure**) on its card in **Add-on
 | **Amazon S3** | **Region**, **Bucket**, **Access key ID** and **Secret access key** of a user who may put, get and delete objects in the bucket. |
 | **Cloudflare R2** | **Account ID**, **Bucket**, and the **Access key ID** and **Secret access key** of an R2 API token with Object Read & Write. |
 | **Allowed types** | **Images**, **Documents**, **Spreadsheets**, **Presentations**, **Archives**, **Audio** and **Video**, each listing its extensions. HTML, SVG and scripts are never allowed. |
-| **Largest file** | In MB. Your server's own limit, shown under the field, still applies. |
+| **Largest file** | In MB. Default 10. Your server's own limit, shown under the field, still applies. |
 
 With **Uploads folder** chosen, a notice says whether visitors can reach the stored files. Marker CRM saves a small
 test file in its private folders and tries to open it from outside, the way a visitor would:
@@ -97,8 +97,6 @@ server, and saving these settings checks again too.
 With S3 or R2, choose **Test connection** before you save. It writes, reads and deletes a small file, then says
 **Connected. Files can be stored there.** or gives the storage's own reason. Save with **Save changes** in the bar at
 the bottom.
-
-![The Amazon S3 or Cloudflare R2 console, where the bucket and its access keys are made](/images/placeholder.svg)
 
 :::caution[Keep the storage credentials]
 If you remove the credentials of a storage that still holds files, those files cannot be opened until you add them

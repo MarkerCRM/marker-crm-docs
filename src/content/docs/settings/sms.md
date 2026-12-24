@@ -1,8 +1,9 @@
 ---
-title: SMS settings
+title: SMS & WhatsApp settings
 description: Connect Twilio, Amazon or the WhatsApp Business API so you can text contacts and hear back from them.
 sidebar:
   order: 10
+  badge: {text: Pro, variant: note}
 ---
 
 :::note[Marker CRM Pro]
@@ -23,16 +24,12 @@ SMS and WhatsApp each have their own tab, switch and provider, so you can use on
 
 1. On the **SMS** tab, turn on **Send SMS**.
 2. Choose a **Provider** and fill in its fields (below).
-3. Click **Test connection**. It checks the details as typed and sends nothing.
-4. Click **Save changes** in the bar at the bottom of the screen.
-5. Copy the **Incoming messages URL** with the copy button beside it, and paste it into your provider, so replies,
+3. Click **Test connection**, then **Save changes** in the bar at the bottom of the screen. The test checks the
+   details as typed and sends nothing.
+4. Copy the **Incoming messages URL** with the copy button beside it, and paste it into your provider, so replies,
    STOP and delivery receipts come back.
 
 ![The SMS & WhatsApp add-on page on its SMS tab: Send SMS turned on, Test connection pointed out, Provider set to Twilio, Account SID, Auth token, From number and the Incoming messages URL with its copy button](/images/settings/sms.png)
-
-Your provider's own console, where the number and keys come from, is outside Marker CRM:
-
-![The SMS provider's console, such as Twilio or AWS End User Messaging, where the number, keys and incoming message webhook are set](/images/placeholder.svg)
 
 | Setting | What it does |
 |---|---|
@@ -49,8 +46,8 @@ Your provider's own console, where the number and keys come from, is outside Mar
 
 1. On the **WhatsApp** tab, turn on **Send WhatsApp messages**.
 2. Choose a **Provider** and fill in its fields.
-3. Click **Test connection**, then **Save changes**. With Meta it checks both the phone number ID and the WhatsApp Business
-   Account ID, and names the number and the account it found.
+3. Click **Test connection**, then **Save changes**. With Meta it checks the phone number ID and, when filled in, the
+   WhatsApp Business Account ID, and names the number and the account it found.
 4. Paste the **Callback URL** into your provider's webhook settings.
 
 ![The WhatsApp tab: Send WhatsApp messages turned on with Test connection, Provider set to WhatsApp Business (Meta Cloud API), Phone number ID, WhatsApp Business Account ID, Access token, App secret, Verify token and Callback URL](/images/settings/whatsapp.png)
@@ -61,9 +58,9 @@ Setting up Meta from the start, with the token, the webhook and your own number,
 | Setting | What it does |
 |---|---|
 | **Provider** | **WhatsApp Business (Meta Cloud API)** or **Twilio**. |
-| **Phone number ID** | Meta: under **WhatsApp → API Setup** in your Meta app. |
+| **Phone number ID** | Meta: in your Meta app's WhatsApp use case, under **Step 1. Try it out** for the test number or **Step 2. Production setup** for your own. |
 | **WhatsApp Business Account ID** | Meta: beside the phone number ID, where Meta now calls it **Messaging account ID**. Needed to send templates for review and bring approved ones in. |
-| **Access token** | Meta: a permanent token from your business's **Admin** system user. The temporary one expires within a day. |
+| **Access token** | Meta: a permanent token from your business's Admin system user. The temporary one expires within a day. |
 | **App secret** | Meta: under **App settings → Basic**. Proves a webhook came from Meta. Until it is saved, replies and delivery receipts from Meta are refused. |
 | **Verify token** | Meta: paste it beside the callback URL when you set up the webhook. |
 | **Account SID**, **Auth token**, **WhatsApp sender** | Twilio: your account and approved WhatsApp sender. To try it first, use the sandbox `+14155238886`. |
@@ -74,7 +71,9 @@ Replies and delivery updates come back through the webhook URLs. A site behind a
 localhost does not receive them.
 :::
 
-## Contacts
+## Allow phone-only contacts
+
+On the **Contacts** tab:
 
 | Setting | What it does |
 |---|---|
