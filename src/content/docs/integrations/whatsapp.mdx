@@ -282,7 +282,8 @@ You're live. Create your templates next, then send your first campaign.
 
 Outside the 24 hours after a contact's last message, WhatsApp only delivers **approved templates**.
 
-- Each WhatsApp account has its own templates. A new number starts with none.
+- Each WhatsApp account has its own templates. A new account has only Meta's sample, **hello_world**, which only
+  Meta's test numbers can send.
 - Create one in **Messaging → Templates → New template**, choose **WhatsApp**, click **Save template**, then
   **Send for review**. Saving alone sends nothing to Meta.
 - When it is approved, click **Sync WhatsApp templates**. Templates no longer in the account go back to **Draft**.
@@ -305,8 +306,13 @@ More on sending and the inbox: [SMS & WhatsApp](/messaging/). Every field: [SMS 
   **Employee** one, and check the **WhatsApp Business Account ID** is the **Messaging account ID**.
 - **Verify and save fails in Meta**: paste the full callback URL, starting with `https://`, and check no security
   plugin, firewall or maintenance mode blocks it.
-- **Replies never arrive**: publish the app, turn on **Subscribe webhooks** for your number, and subscribe to
-  **messages**.
+- **Replies never arrive, and sent messages keep one tick**: publish the app, turn on **Subscribe webhooks** for
+  your number, and subscribe to **messages**. If all of that is on, the **App secret** is probably wrong. Sending
+  still works, because it uses only the token. To check, turn on **Settings → Tools → System log → Recording**
+  and reply from your phone: **Messaging webhook refused** means the App secret in Marker CRM is not the one in
+  **App settings → Basic** of this app.
+- **Only Meta's test numbers can send this template**: that is **hello_world**, Meta's sample. Create your own
+  template for your number.
 
 Other errors, such as a refused token or a missing template, are in
 [SMS & WhatsApp settings](/settings/sms/#if-something-goes-wrong).
