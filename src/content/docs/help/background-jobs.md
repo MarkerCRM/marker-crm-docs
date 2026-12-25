@@ -31,11 +31,13 @@ not anyone visits. Use one on every live site.
    **Show the cron command**.
 2. Choose the copy button beside the command. It runs all of WordPress's scheduled tasks,
    Marker CRM's included.
-3. In your hosting panel (cPanel, Plesk and similar), open **Cron Jobs** and add a new one.
+3. In your hosting panel (cPanel, Plesk, Hostinger and similar), open **Cron Jobs** and add a new one.
 4. Set it to run **every minute**. The panel asks for the timing in its own fields.
 5. Paste the copied command as the command, on its own.
 6. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`. The cron job works without it, but
    visitors would keep starting WordPress cron as well.
+
+![A hosting panel's Create a New Cron Job form, here Hostinger's: the copied command in Command to Run, and every minute, hour, day, month and weekday chosen below it](/images/help/cron-job-hosting-panel.png)
 
 If you can't edit `wp-config.php`, choose **Can't edit wp-config.php?** and use the command it
 shows instead, then skip step 6. That command runs only Marker CRM, so WordPress cron stays as it
