@@ -559,12 +559,13 @@ Each route exists while its plugin is active.
 
 | Method | Path | Does | Capability |
 |---|---|---|---|
-| `GET` <span class="pro-tag">Pro</span> | `messaging/inbox` | Conversations, newest first: `channel`, `search`, `waiting`; `meta.waiting` | `view_contacts` |
+| `GET` <span class="pro-tag">Pro</span> | `messaging/inbox` | Conversations, newest first: `channel`, `search`, `waiting` (unread only); `meta.waiting` counts the unread | `view_contacts` |
 | `GET` <span class="pro-tag">Pro</span> | `messaging/recipients` | Contacts who can be texted on `channel`: `search` | `view_contacts` |
 | `POST` <span class="pro-tag">Pro</span> | `messaging/conversations` | Start a conversation: `contact_id`, `channel` | `edit_contacts` |
 | `GET` <span class="pro-tag">Pro</span> | `messaging/contacts/{id}/messages` | SMS and WhatsApp both ways, by cursor (`before`, `before_id`), with `channel` and `kind`; `meta.consent` per channel | `view_contacts` |
 | `GET` <span class="pro-tag">Pro</span> | `messaging/contacts/{id}/history` | The same, paged, for one `channel` | `view_contacts` |
 | `POST` <span class="pro-tag">Pro</span> | `messaging/contacts/{id}/messages` | Text the contact now: `channel`, `message`, or `template_id` + `variables` | `edit_contacts` |
+| `POST` <span class="pro-tag">Pro</span> | `messaging/contacts/{id}/messages/read` | Mark their messages on a `channel` as read | `view_contacts` |
 | `PUT` <span class="pro-tag">Pro</span> | `messaging/contacts/{id}/consent` | Set a channel's consent: `channel`, `status` | `edit_contacts` |
 | `POST` <span class="pro-tag">Pro</span> | `messaging/templates/sync` | Fetch WhatsApp templates from the provider | `edit_campaigns` |
 | `POST` <span class="pro-tag">Pro</span> | `messaging/templates/{id}/submit` | Send a template for approval | `edit_campaigns` |

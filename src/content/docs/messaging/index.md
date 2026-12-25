@@ -78,8 +78,9 @@ In an SMS template, **Add opt-out line** adds "Reply STOP to opt out" to the end
 ## Answer replies in the Inbox
 
 **Messaging → Inbox** lists conversations from the last 90 days, the latest first. Filter by **All**, **WhatsApp**,
-**SMS** or **Unread**, or search. Pick one to read the conversation and reply. Click **+** (**New conversation**) to
-write to a contact first.
+**SMS** or **Unread**, or search. A blue dot marks a conversation with a message you have not opened yet; opening
+it clears the dot. Pick one to read the conversation and reply. Click **+** (**New conversation**) to write to a
+contact first.
 
 ![The Inbox before any texts, with No conversations yet and the New conversation button pointed out](/images/messaging/inbox-empty.png)
 
