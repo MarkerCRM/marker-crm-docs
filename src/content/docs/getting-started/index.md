@@ -30,7 +30,7 @@ The free plugin covers the everyday work. Marker CRM Pro is a second plugin that
 | Reports | None | Contact and email reports, store reports |
 | Integrations | WordPress sign-ups, and WooCommerce purchase history on contacts | WooCommerce, FluentCart, Easy Digital Downloads, SureCart, form plugins, LMS and membership plugins, SMS & WhatsApp, abandoned carts |
 
-A feature that needs Pro is marked **Pro** on screen and in these docs.
+A feature that needs Pro is marked **Pro** on screen and in these docs. With Pro active, the marks are gone from the screens.
 
 ## Where to go next
 

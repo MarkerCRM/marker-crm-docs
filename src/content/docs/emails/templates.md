@@ -69,7 +69,7 @@ Click **Add template** on **Emails → Templates**. The **Add a template** drawe
 
 A library template is added to your own with its name, category and email, and opens in the editor ready to change. Its images keep their addresses, so they show exactly as they do in the library.
 
-Most templates are free. A template marked **Pro** is added with [Marker CRM Pro](/add-ons/); without it, clicking one shows what Pro adds instead.
+Most templates are free. A template marked **Pro** is added with [Marker CRM Pro](/add-ons/); without it, clicking one shows what Pro adds instead. With Pro active, no template carries the mark.
 
 :::note
 The library is fetched from markercrm.com only when you open it. The request sends nothing about your site: no address, email, contacts or licence key. While it is open, your browser shows the template pictures from markercrm.com.

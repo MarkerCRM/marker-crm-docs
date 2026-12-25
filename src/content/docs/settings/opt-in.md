@@ -82,7 +82,7 @@ Under **Pages people see**, click **Customize pages**. The editor lists six page
 ## Good to know
 
 - With **Unsubscribe from everything**, the link to the preference page is hidden on the
-  unsubscribe pages. The preference link in the email footer still works.
+  unsubscribe pages, and a **Manage preferences** link in an email opens the unsubscribe page instead.
 - A pending contact with no other subscription left is deleted whole by the clean-up, which
   runs daily.
 - Unsubscribing marks the contact **Unsubscribed** for email. Campaigns skip them from then on.
