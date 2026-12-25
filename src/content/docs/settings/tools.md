@@ -8,7 +8,7 @@ sidebar:
 Tools is where you check that the CRM is healthy: whether background work runs, what failed, what
 your server looks like, and what the CRM logged. Open it from **Settings → Tools**.
 
-![Settings → Tools: the Scheduled tasks, Sending queue, Delivery and Server cards above the Background jobs tab, which shows Scheduled work is running, the cron command with its copy button, Scheduled work with Run now pointed out, and Queues](/images/settings/tools.png)
+![Settings → Tools: the Scheduled tasks, Sending queue, Delivery and Server cards above the Background jobs tab, which shows the cron command with its copy button and the wp-config.php line, Scheduled work with Run now, and Queues](/images/settings/tools.png)
 
 ## Read the status cards
 
