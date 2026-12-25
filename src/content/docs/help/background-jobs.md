@@ -29,18 +29,21 @@ not anyone visits. Use one on every live site.
 
 1. Go to **Settings → Tools** and open the **Background jobs** tab. If the command is hidden, choose
    **Show the cron command**.
-2. Choose the copy button (2) beside the command. It runs all of WordPress's scheduled tasks,
+2. Choose the copy button beside the command. It runs all of WordPress's scheduled tasks,
    Marker CRM's included.
 3. In your hosting panel (cPanel, Plesk and similar), open **Cron Jobs** and add a new one.
 4. Set it to run **every minute**. The panel asks for the timing in its own fields.
 5. Paste the copied command as the command, on its own.
-6. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`.
+6. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`. The cron job works without it, but
+   visitors would keep starting WordPress cron as well.
 
-![The Background jobs tab: the status (1), the copy button (2), Can't edit wp-config.php? (3) and Run now (4) marked, with the Queues table below](/images/help/background-jobs.png)
+If you can't edit `wp-config.php`, choose **Can't edit wp-config.php?** and use the command it
+shows instead, then skip step 6. That command runs only Marker CRM, so WordPress cron stays as it
+is for other plugins.
 
-If you can't edit `wp-config.php`, choose **Can't edit wp-config.php?** (3) and use the command it
-shows instead, then skip step 6. That command runs only Marker CRM, so WP-Cron stays on for
-other plugins.
+**Already have a server cron?** If your host or another plugin already calls `wp-cron.php` every
+minute, Marker CRM's jobs run with it and there is nothing to add. With WordPress cron off in
+`wp-config.php`, the tab shows only the `wp-cron.php` command, because nothing else would run it.
 
 If you edit a crontab file instead, put the timing in front of the command:
 
@@ -48,27 +51,26 @@ If you edit a crontab file instead, put the timing in front of the command:
 * * * * * <the command you copied>
 ```
 
-
 ## Read the status
 
-The top of **Background jobs** (1) says how things are:
+The **Scheduled tasks** card above the tabs says how things are, with the last run under it:
 
 | Status | What it means |
 |---|---|
-| **Scheduled work is running** | Jobs are running. **Last run** says when. Without a server cron it adds that timed sends can run late. |
-| **Jobs are waiting and nothing is running them** | Jobs have waited more than fifteen minutes. Add a server cron. |
-| **Nothing has run the schedule recently** | Nothing has run in the last five minutes. Campaigns, automations and imports are waiting. |
+| **Running** | Jobs are running. |
+| **Waiting** | Jobs have waited more than fifteen minutes and nothing runs them. Add a server cron. |
+| **Late** | Nothing has run in the last five minutes. Campaigns, automations and imports are waiting. |
 
-Below it:
+The other cards show the **Sending queue** (how many emails wait, and whether any failed),
+**Delivery** (your mailer and whether it is connected) and the **Server** (PHP and WordPress
+versions, and memory).
+
+On the **Background jobs** tab:
 
 - **Scheduled work** lists **Background jobs** and **Maintenance**, with when each runs next.
-  **Run now** (4) runs one straight away.
+  **Run now** runs one straight away.
 - **Queues** shows, for each queue, how many jobs are **Waiting**, **Running** and **Failed**,
   and when the **Oldest** was added.
-
-Above the tabs, four cards sum it up: **Scheduled tasks** (running or not, and the last run), **Sending queue**
-(how many emails wait, and whether any failed), **Delivery** (your mailer and whether it is connected) and
-**Server** (PHP and WordPress versions, and memory).
 
 The **Dashboard** also warns you when nothing is running your scheduled work.
 

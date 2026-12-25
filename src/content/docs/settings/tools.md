@@ -21,19 +21,22 @@ your server looks like, and what the CRM logged. Open it from **Settings → Too
 
 ## Keep background jobs running
 
-Campaigns, automations, imports and exports run in the background. The **Background jobs** tab
-shows whether that works. The box at the top says **Scheduled work is running**, **Jobs are
-waiting and nothing is running them**, or **Nothing has run the schedule recently**.
+Campaigns, automations, imports and exports run in the background. The **Scheduled tasks** card
+shows whether that works: **Running**, **Waiting** (jobs are waiting and nothing runs them) or
+**Late** (nothing has run the schedule recently).
 
-WordPress cron only runs when someone visits your site, so timed sends can go out late. To fix it:
+WordPress cron only runs when someone visits your site, so timed sends can go out late. To fix it,
+on the **Background jobs** tab:
 
 1. Click **Copy** beside the command.
 2. In your hosting panel, add a cron job that runs every minute and paste the command.
 3. Add `define('DISABLE_WP_CRON', true);` to `wp-config.php`. If you can't, choose
-   **Can't edit wp-config.php?** and use the command it shows instead.
+   **Can't edit wp-config.php?** and use Marker CRM's own command instead, with nothing else to change.
 
-Once a server cron runs the schedule, these steps fold away. **Show the cron command** brings
-them back.
+Your site already has a server cron that runs `wp-cron.php` every minute? Then there is nothing to do.
+
+Once WordPress cron is off in `wp-config.php` and the schedule still runs, these steps fold away.
+**Show the cron command** brings them back.
 
 For the full steps, see [Background jobs](/help/background-jobs/).
 

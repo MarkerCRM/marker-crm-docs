@@ -113,8 +113,7 @@ someone visits your site, so on a quiet site email goes out late. A server cron 
 1. Go to **Settings → Tools** and open the **Background jobs** tab.
 2. Copy the cron command and add it as a cron job that runs **every minute** in your hosting
    panel. [Background jobs and cron](/help/background-jobs/#add-a-server-cron) has each step.
-3. Wait a minute, reload **Background jobs**, and check that the status says
-   **Scheduled work is running**.
+3. Wait a minute, reload the page, and check that the **Scheduled tasks** card says **Running**.
 
 ## Send a test email
 

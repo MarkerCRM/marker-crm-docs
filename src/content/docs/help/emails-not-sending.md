@@ -34,10 +34,9 @@ No row at all means the CRM never tried to send it. Go to step 5.
 Email goes out in the background, every minute.
 
 1. Go to **Settings → Tools** and open **Background jobs**.
-2. Read the status at the top.
-   - **Nothing has run the schedule recently** or **Jobs are waiting and nothing is running
-     them**: set up a server cron. See [Background jobs and cron](/help/background-jobs/).
-   - **Scheduled work is running**: the queue is fine. Look under **Failed jobs** for errors.
+2. Read the **Scheduled tasks** card at the top.
+   - **Late** or **Waiting**: set up a server cron. See [Background jobs and cron](/help/background-jobs/).
+   - **Running**: the queue is fine. Look under **Failed jobs** for errors.
 
 ## 3. Check your mailer
 
