@@ -43,8 +43,17 @@ To attach files to an activity, choose **Attach files** in **Add activity**. The
 
 ## Preview, rename or delete a file
 
-Choose a file's name to open the preview. Images, PDFs, video and audio show in place; plain text and CSV show their
-first 100 KB. Other files, such as Word or Excel, show **No preview for this kind of file** and a **Download** button.
+Choose a file's name to open the preview. What it shows depends on the kind of file:
+
+| File | Preview |
+| --- | --- |
+| Images (JPG, PNG, GIF, WebP, BMP), PDF, video and audio | Shown in place |
+| CSV, TSV, Excel (`.xlsx`) and OpenDocument sheets (`.ods`) | A table of the first sheet, up to 200 rows and 50 columns |
+| Plain text, Word (`.docx`) and OpenDocument text (`.odt`) | The text, up to 100 KB, without its formatting |
+| Anything else | **No preview for this kind of file** and a **Download** button |
+
+Excel and Word files over 10 MB are not previewed; download them instead. A spreadsheet shows the values as they are
+stored, so a date shows as a number.
 
 ![A file's preview with the image shown, its type, size and who added it, and markers on Change and the Share link switch](/images/add-ons/files-preview.png)
 
