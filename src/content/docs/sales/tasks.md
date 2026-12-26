@@ -31,7 +31,7 @@ You can also click **New task** on the **Tasks** page.
 | **Type** | **To-do**, **Call**, **Meeting** or **Email**. | **To-do** |
 | **Description** | Anything else. | Empty |
 
-A record shows its open tasks above its activity, soonest first. **Show all** lists the rest.
+A record shows its open tasks under **Open tasks**, above its activity, soonest first. **Show all** lists the rest.
 
 ![Noah Smith's Activity tab, with two open tasks above the timeline](/images/sales/tasks-record.png)
 
