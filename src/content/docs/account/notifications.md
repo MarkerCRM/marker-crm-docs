@@ -21,8 +21,9 @@ the panel shows the address they go to: the email address on your WordPress acco
 
 ![The Notifications panel with A deal is assigned to me and Morning summary under Deals, and Morning task list under Tasks, all switched on](/images/account/notifications.png)
 
-The same menu has **Profile** (your WordPress profile), **Settings** (for people who can manage them) and
-**Sign out**.
+The same menu has **Profile**, **Settings** (for people who can manage them) and **Sign out**.
+**Profile** opens your own contact: the one linked to your WordPress user, or else the one with your
+email address. Without one, or without permission to view contacts, it opens your WordPress profile.
 
 ## Turn a notification on or off
 
