@@ -12,6 +12,7 @@ export const sections = [
             {label: 'Email', directory: 'emails'},
             {label: 'Automations', directory: 'automations'},
             {label: 'Sales pipeline', directory: 'sales'},
+            {label: 'Calendar', directory: 'calendar'},
             {label: 'SMS & WhatsApp', directory: 'messaging'},
             {label: 'AI & MCP', directory: 'ai'},
             {label: 'Integrations', directory: 'integrations'},

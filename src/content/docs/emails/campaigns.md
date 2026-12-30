@@ -1,11 +1,11 @@
 ---
 title: Campaigns
-description: Design one email, choose who gets it and when, check it and send it now, later or on a repeating schedule.
+description: Design one email, choose who gets it and when, check it and send it now or later.
 sidebar:
   order: 4
 ---
 
-A campaign is one email to an audience you choose, sent now, later or on a repeating schedule. Campaigns live under **Emails → Campaigns**.
+A campaign is one email to an audience you choose, sent now or later. Campaigns live under **Emails → Campaigns**. For an email that goes out every day, week or month, see [Recurring campaigns](/emails/recurring/).
 
 ![The Campaigns list with each campaign's status, audience, recipients, opens and clicks, and the New campaign button and Status filter pointed out](/images/emails/campaigns-list.png)
 
@@ -14,7 +14,7 @@ The list shows each campaign's name and subject, its **Status** (with the send d
 ## Create a campaign
 
 1. Click **New campaign**. The composer opens on the **Design** step.
-2. Click the pencil beside **Untitled campaign** and type a name. Only your team sees it.
+2. Click the pencil beside **Untitled campaign**, type a name and click **Save**. Only your team sees it, so you can rename a campaign at any time, even once it is scheduled or sent.
 3. Write the email in the [email editor](/emails/editor/), or click **Templates** in its toolbar to start from a [template](/emails/templates/).
 4. Click **Next: Audience**.
 5. Fill in the rows on the **Audience** step, described below.
@@ -28,10 +28,10 @@ You can click either step at the top at any time. Changes save by themselves; **
 
 ![The Audience step with numbered markers on From, To, Except, When, the A/B button and UTM](/images/emails/campaign-audience.png)
 
-1. **From**: sent as [Settings → Email settings](/settings/email/) says. Open it and tick **Use a different sender for this campaign** to set another name, address and reply-to.
+1. **From**: the primary sender from [Settings → Email settings](/settings/email/#add-your-senders), marked **Default**. Open it to pick another saved sender.
 2. **To**: click **+ Add** to choose lists, tags, segments <span class="pro-tag">Pro</span> or **Everyone subscribed**. A contact in several gets the email once. The green number at the end of the row is how many people can be emailed; unsubscribed and suppressed contacts are not counted.
 3. **+ Except**: leaves out lists, tags or segments. Anyone in them is left out.
-4. **When**: **Send now**, **Schedule** or **Recurring**. See below.
+4. **When**: **Send now** or **Schedule**. See below.
 5. **Subject**: the subject line, with a length counter (such as **34 · good length**), **{ }** to insert a variable and **A/B** to test subject lines. **Preview text** below it is the line inboxes show after the subject.
 6. **UTM**: tick **Add UTM parameters to links** to tag every link for your analytics. The unsubscribe and preference links are never tagged.
 
@@ -43,11 +43,8 @@ Click the **When** row:
 
 - **Send now** goes out when you slide to send in the review.
 - **Schedule** sends at the **Send at** date and time. Pick the date, then a time from the list, which goes in 15-minute steps. The note under it names your site's time zone and the time there now; change the zone in WordPress under **Settings → General**. Tick **Deliver gradually** and choose a window under **Over** to give each person their own time inside it, so a large list does not arrive in one burst.
-- **Recurring** <span class="pro-tag">Pro</span> sends **Daily**, **Weekly** (pick **Which day**) or **Monthly** (pick the **Day of the month**), at **What time**. A month too short for the day sends on its last day. With **Send each one automatically** off, each run waits as a draft for you to look at and send.
 
 ![The When row open on Schedule, with a date and time picked, Deliver gradually ticked and Over set to 2 hours](/images/emails/campaign-schedule.png)
-
-![The When row open on Recurring, set to Weekly, every Monday at 09:00, with Send each one automatically ticked](/images/emails/campaign-recurring.png)
 
 ## Test the subject line
 
@@ -75,11 +72,11 @@ Then click **Review & send**. The panel says how many **will receive this**, whe
 - **Red items block sending**: **Add a subject line**, **Write the email**, **Set a From address**, **Choose who gets this**, **Nobody in this audience can be emailed**, **Complete the UTM parameters**, **Pick a date and time to schedule**, **That send time has already passed**, **A link has no address**, and **Give every version a subject** in an A/B test.
 - **Warnings** do not block: **No test sent yet**, **No preview text**, **There is nothing to click**, **The subject line will be cut off**, **The subject line uses a merge tag**, **The subject line reads as shouting**, **Some links are not secure**, **No postal address in the footer**, **This is a large send**, and A/B tests with too few people or tracking off.
 
-Each item has a button that takes you to the field. When nothing red is left, drag **Slide to send** (or **Slide to schedule**, or **Slide to start repeating**) to the end.
+Each item has a button that takes you to the field. When nothing red is left, drag **Slide to send** (or **Slide to schedule**) to the end.
 
 ## While it sends and after
 
-Emails go out in batches, at the pace set in [Email settings](/settings/email/). The row menu (**⋮**) in the list has **Edit**, **View report**, **Pause**, **Resume**, **Cancel sending**, **Unschedule**, **Stop repeating**, **Duplicate** and **Delete**, depending on the campaign's status. What has gone cannot be recalled.
+Emails go out in batches, at the pace set in [Email settings](/settings/email/). The row menu (**⋮**) in the list has **Edit**, **View report**, **Pause**, **Resume**, **Cancel sending**, **Unschedule**, **Duplicate** and **Delete**, depending on the campaign's status. What has gone cannot be recalled.
 
 Once a campaign starts, its name opens the report. The tiles at the top (**Sent**, **Opened**, **Clicked**, **Unsubscribed**, **Failed**) open the matching recipients. The **Recipients** tab, and opening recipients from a tile, need the **View** permission for **Contacts**; without it you see the numbers only.
 
@@ -91,7 +88,6 @@ Once a campaign starts, its name opens the report. The tiles at the top (**Sent*
 | **Recipients** | Everyone it went to, with their status. **Show** narrows to **Opened**, **Clicked**, **Did not open**, **Unsubscribed**, **Failed** or **Not sent yet**. |
 | **A/B test** <span class="pro-tag">Pro</span> | Each version's numbers, the winner and **Can you trust this result?** Only for A/B tested campaigns. |
 | **Links & UTM** | Every link with its clicks and people, and the UTM parameters used. |
-| **Runs** <span class="pro-tag">Pro</span> | Each run of a recurring campaign. |
 | **Email** | The email as it was sent. |
 
 ![The Recipients tab showing only people who opened, with Tag these people at the right](/images/emails/campaign-recipients.png)
@@ -100,7 +96,8 @@ With a group shown, **Tag these people** <span class="pro-tag">Pro</span> and **
 
 ## Good to know
 
-- A scheduled campaign cannot be edited. Click **Unschedule to edit** to make it a draft again.
+- A scheduled campaign cannot be edited, apart from its name. Click **Unschedule to edit** to make it a draft again.
+- Each campaign's send day is also on the [Calendar](/calendar/) <span class="pro-tag">Pro</span>, where you can drag a scheduled one to another day.
 - Deleting a campaign removes it and its report. The emails stay on each contact's record. Pause or cancel a sending campaign before you delete it.
 - If Pro is turned off, a campaign that uses a segment or an A/B test cannot be sent until Pro is back.
 - SMS and WhatsApp campaigns have their own list. See [SMS and WhatsApp](/messaging/).

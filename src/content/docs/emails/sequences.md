@@ -2,7 +2,7 @@
 title: Sequences
 description: A series of emails with waits between them, which each contact receives on their own clock from the moment they are added.
 sidebar:
-  order: 5
+  order: 6
   badge: {text: Pro, variant: note}
 ---
 

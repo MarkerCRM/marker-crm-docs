@@ -1,6 +1,6 @@
 ---
 title: Email and SMTP
-description: The sender and reply-to, the footer, open and click tracking, the mailer plugin, sending speed and bounce handling.
+description: Your senders and reply-to, the footer, open and click tracking, the mailer plugin, sending speed and bounce handling.
 sidebar:
   order: 2
 ---
@@ -9,20 +9,28 @@ These two screens control how every email from the CRM goes out. **Settings → 
 holds the sender, footer and tracking. **Settings → SMTP settings** holds the mailer, the sending
 speed and bounce handling.
 
-## Set the sender and reply-to
+## Add your senders
+
+A sender is the name and address your emails come from, and where a reply goes. You can save several, such as
+*Northwind Coffee* and *Ada at Northwind*. One is the **Primary**: campaigns, automations and emails to one
+contact use it unless they pick another.
 
 1. Go to **Settings → Email settings**.
-2. Under **From and reply-to**, fill in the fields below.
-3. Click **Save changes** in the bar at the bottom of the screen. **Discard** undoes your changes.
+2. Under **Senders**, click **Add a sender**. To change the ones you have, click the manage icon beside them.
+3. Fill in the fields below and click **Save**.
+4. In the list, **Make primary** sets which one is used by default. **Edit** and **Delete** are beside each.
 
 ![Settings → Email settings with Email settings selected in the menu: From and reply-to filled in for Northwind Coffee Roasters, the Footer editor below, and Save changes pointed out in the unsaved changes bar](/images/settings/email-sender.png)
 
-| Setting | What it does |
+| Field | What it does |
 |---|---|
-| **From name** | Required. The sender name people see. Usually your business name. |
-| **From address** | Required. Use an address your mailer is set up to send from. |
-| **Reply-to name** | Optional. Empty, it uses the from name. |
-| **Reply-to address** | Optional. Where replies land. Use an inbox someone reads. |
+| **From name** | The name people see in their inbox. Usually your business name. |
+| **From address** | Required. Use an address your domain or SMTP service is set up to send from; any other may land in spam or bounce. Each address is saved once. |
+| **Reply-to name** | Optional. Shown when someone replies. Empty, it uses the from name. |
+| **Reply-to address** | Optional. Where replies go. Empty, it uses the from address. |
+
+In a campaign, an automation's email step or an email to one contact, the **From** row shows the primary sender
+marked **Default**. Open it to pick another saved sender.
 
 ## Edit the footer
 

@@ -210,8 +210,10 @@ not exist, or during an import running with automations off.
 | `marker_crm/campaign_recipients_tagged` <span class="pro-tag">Pro</span> | A group of recipients was tagged or added to a list from the report | `Campaign $campaign, string $group, string $action, int[] $termIds, int $touched` |
 | `marker_crm/campaign_recipients_resent` <span class="pro-tag">Pro</span> | Sends to a group of recipients were queued again | `Campaign $campaign, string $group, int $written` |
 | `marker_crm/recurring_campaign_started` <span class="pro-tag">Pro</span> | A campaign was set to repeat | `Campaign $campaign` |
-| `marker_crm/recurring_campaign_stopped` <span class="pro-tag">Pro</span> | It stopped repeating | `Campaign $campaign` |
-| `marker_crm/recurring_campaign_ran` <span class="pro-tag">Pro</span> | A repeat made its next campaign | `Campaign $parent, Campaign $child` |
+| `marker_crm/recurring_campaign_paused` <span class="pro-tag">Pro</span> | A recurring campaign was paused | `Campaign $campaign` |
+| `marker_crm/recurring_campaign_resumed` <span class="pro-tag">Pro</span> | A recurring campaign was turned on again | `Campaign $campaign` |
+| `marker_crm/recurring_campaign_ran` <span class="pro-tag">Pro</span> | A run made its campaign, then sent it or kept it as a draft | `Campaign $parent, Campaign $child` |
+| `marker_crm/recurring_campaign_skipped` <span class="pro-tag">Pro</span> | A run sent nothing: `nothing_new`, `no_audience`, `nothing_to_send` or `draft_waiting` | `Campaign $parent, string $reason` |
 
 ### Emails and sending
 
@@ -367,6 +369,8 @@ then any extra parameters.
 | `marker_crm/campaign_recipients` | The query that selects a campaign's recipients | `$query`, `Campaign $campaign` |
 | `marker_crm/campaign_audience_batch_size` | How many recipients are queued per job | `int` (`1000`) |
 | `marker_crm/campaign_stats` | Report totals per campaign id | `array $stats, int[] $ids` |
+| `marker_crm/latest_posts_query_args` <span class="pro-tag">Pro</span> | The `get_posts()` arguments a Latest posts block reads | `array $args, array $attrs` (the block's settings) |
+| `marker_crm/calendar_sources` <span class="pro-tag">Pro</span> | The kinds the Calendar shows. Add an instance of a class extending `MarkerCRMPro\App\Features\Calendar\Sources\Source`: its `key()`, `visible()`, the capability `mover()` needs, `items()` for a range and `move()` for one | `Source[]` |
 | `marker_crm/audience_groups` | Groups an audience can name beside lists and tags: `key => ['type' => …, 'tree' => fn (int $id): ?array, 'names' => fn (int[] $ids): array<int, string>]`. An audience naming a group nobody registered reaches nobody and cannot be sent | `array` (`[]`) |
 
 ### Emails and sending

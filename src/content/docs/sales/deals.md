@@ -135,7 +135,7 @@ Click a pipeline to open it:
 - **Won** and **Lost** are always the last two stages. A deal reaches them only by being won or lost.
 - Under **Team and rules**: **Who works this pipeline**, **Lost reasons offered here** and **Move forward one stage at
   a time**.
-- **Delete pipeline** is at the bottom.
+- **Delete pipeline** is at the bottom. A pipeline with no deals is deleted once you confirm. One with deals asks where to **Move its deals to** first.
 
 ![The Lost reasons tab, listing Northwind's reasons, with New reason at the top right](/images/sales/deal-settings-lost-reasons.png)
 

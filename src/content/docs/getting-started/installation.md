@@ -82,9 +82,9 @@ Marketing email has to carry your business name and a real postal address.
 ## Set your sender
 
 1. Go to **Settings → Email settings**.
-2. Under **From and reply-to**, fill in **From name** and **From address**. Use an address on
+2. Under **Senders**, click **Add a sender** and fill in **From name** and **From address**. Use an address on
    your own domain that your mailer is set up to send from.
-3. Set a **Reply-to address** that someone reads.
+3. Set a **Reply-to address** that someone reads, and click **Save**.
 
 More: [Email settings](/settings/email/).
 

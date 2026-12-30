@@ -52,7 +52,7 @@ Email goes out in the background, every minute.
 
 ## 4. Check the From address
 
-Go to **Settings → Email settings** and look at the **From address**.
+Go to **Settings → Email settings** and look at each sender's **From address** under **Senders**.
 
 - Use an address on your own domain, such as `news@yourshop.com`. An address at Gmail, Yahoo
   or Outlook fails the receiving server's checks and lands in spam or nowhere.

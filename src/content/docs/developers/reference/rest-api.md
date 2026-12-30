@@ -647,7 +647,7 @@ user.
 | `GET` | `campaigns/audience-counts` | How many an audience would reach | `edit_campaigns` |
 | `POST` | `campaigns` | Create a campaign | `edit_campaigns` |
 | `POST` | `campaigns/bulk-delete` | Delete many | `delete_campaigns` |
-| `GET` · `PUT` · `DELETE` | `campaigns/{id}` | Read, save, delete. One that has started sending cannot be saved | `view_` · `edit_` · `delete_campaigns` |
+| `GET` · `PUT` · `DELETE` | `campaigns/{id}` | Read, save, delete. One that is scheduled or has started sending takes only a new `title`; any other field answers `422` | `view_` · `edit_` · `delete_campaigns` |
 | `POST` | `campaigns/{id}/duplicate` | Copy it | `edit_campaigns` |
 | `GET` | `campaigns/{id}/recipients` | Who it reaches | `view_campaigns` |
 | `GET` | `campaigns/{id}/sends` | What was sent, to whom | `view_campaigns`, `view_contacts` |
@@ -657,8 +657,21 @@ user.
 | `POST` | `campaigns/{id}/unschedule` · `pause` · `resume` · `cancel` | Change a send in progress | `send_campaigns` |
 | `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/resend` | Send again to a group of recipients | `send_campaigns` |
 | `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/tag` | Tag or list a group of recipients | `view_campaigns`, `edit_contacts` |
-| `POST` · `DELETE` <span class="pro-tag">Pro</span> | `campaigns/{id}/repeat` | Make it recurring; stop repeating | `send_campaigns` |
+| `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/repeat` | Make it recurring, or save a recurring one's `repeat`: `frequency` (`daily`, `weekly`, `monthly`), `weekday`, `day`, `time`, `automatic`, `new_content` (`[{type, days}]`), `new_match` (`any`, `all`) | `send_campaigns` |
+| `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/repeat/pause` · `campaigns/{id}/repeat/resume` | Pause or turn on a recurring campaign | `send_campaigns` |
+| `GET` <span class="pro-tag">Pro</span> | `content/post-types` | The post types a Latest posts block can show: `[{value, label}]` | `edit_campaigns` |
+| `GET` <span class="pro-tag">Pro</span> | `content/terms` | The categories of `type`, from its first hierarchical taxonomy: `[{value, label}]`, empty when it has none | `edit_campaigns` |
 | `POST` <span class="pro-tag">Pro</span> | `campaigns/{id}/ab/send-winner` | Send an A/B test's winner | `send_campaigns` |
+
+### Calendar <span class="pro-tag">Pro</span>
+
+| Method | Path | Does | Needs |
+|---|---|---|---|
+| `GET` | `calendar` | Items between `from` and `to` (`Y-m-d`, site time, at most a year), narrowed by `sources[]` (`campaigns`, `recurring`, `tasks`, `deals`), `channels[]`, `groups[]` (`draft`, `upcoming`, `done`, `cancelled`, `undated`) and `everyone` (all tasks, for `manage_tasks`). Answers the sources this user may see, the channels that are on, the items and `counts.undated_drafts`. A user who may see no source, or a site with the Calendar add-on off, answers `403` | `view_` on each source |
+| `POST` | `calendar/{source}/{id}/move` | Move one item to `date` (`Y-m-d`, today or later). An unknown or hidden source answers `404`; a move it refuses `422`; a deal changed meanwhile `409` | `send_campaigns`, `edit_tasks` or `edit_deals` |
+
+Each item has `source`, `id`, `kind`, `group`, `title`, `subtitle`, `at` (UTC), `day` (site), `timed`, `dated` and
+`movable`, plus its own fields. Add a source with `marker_crm/calendar_sources`; see [Hooks](/developers/reference/hooks/).
 
 ### Test emails
 

@@ -17,7 +17,7 @@ Until someone enters, the report reads **Nobody has entered yet**.
 - **Goals** shows the share who reached a goal. Shown when the flow has goals.
 - **Emails** shows **Opened**, **Clicked** and **Unsubscribed** across every email in the flow.
 - **How far they get** has a bar for each step, in order, with how many reached it and their share of everyone who entered. Click a bar to see who reached it.
-- **A/B split** <span class="pro-tag">Pro</span> puts the two paths of each split side by side: their contacts, the emails sent on each path with their opens, clicks and unsubscribes, and **Reached the goal** when the flow has one. Once both paths have 30 contacts, the one that reaches the goal more often (then clicks, then opens) is marked **Leading**; until then it reads **Too early to call**. Nothing changes on its own: to send everyone down the leader, set its weight to 100 in the builder.
+- **A/B split** <span class="pro-tag">Pro</span> puts the paths of each split side by side: their contacts, the emails sent on each path with their opens, clicks and unsubscribes, and **Reached the goal** when the flow has one. Once every path has 30 contacts, the one that reaches the goal more often (then clicks, then opens) is marked **Leading**; until then it reads **Too early to call**. Nothing changes on its own: to send everyone down the leader, set its weight to 100 in the builder.
 
 ## Find where people drop off
 

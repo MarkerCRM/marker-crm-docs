@@ -42,8 +42,10 @@ A card with a warning triangle still needs something; hover over the triangle to
 
 Paths are on the **Conditions** tab.
 
-- **If / else** <span class="pro-tag">Pro</span> checks the contact's data when they arrive. Those who match the first path's rules go one way; **Everyone else** goes the other. Rules work like [segment](/contacts/segments/) rules: **Contacts matching** **All** or **Any**, then **Add condition** or **Add group**.
-- **A/B split** <span class="pro-tag">Pro</span> sends each contact down **Path A** or **Path B** at random, in the shares you set. Change one share and the other takes the rest, so they always add up to 100%. A contact stays on the path they drew. The report compares the two paths; see [Automation reports](/automations/reports/).
+- **If / else** <span class="pro-tag">Pro</span> checks the contact's data when they arrive. Each path but the last has its own rules, and a contact goes down the first path whose rules they match; **Everyone else**, always last, takes the rest. Rules work like [segment](/contacts/segments/) rules: **Contacts matching** **All** or **Any**, then **Add condition** or **Add group**.
+- **A/B split** <span class="pro-tag">Pro</span> sends each contact down **Path A**, **Path B** or **Path C** at random, in the shares you set. With two paths, change one share and the other takes the rest. With three, **Share evenly** sets them back to 34, 33 and 33. A contact stays on the path they drew. The report compares the paths; see [Automation reports](/automations/reports/).
+
+Both start with two paths. In the step's settings, click **Add a path** for a third, up to three in all; on If / else it is added above **Everyone else**. The bin icon on a path deletes it with its steps; a step keeps at least two paths, and **Everyone else** cannot be deleted. Adding or deleting a split path shares the contacts evenly again.
 
 ![An If / else step named Coffee club member?, with a Coffee club path where Tags is any of Coffee club, and Everyone else below](/images/automations/builder-condition.png)
 

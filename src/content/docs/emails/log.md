@@ -2,7 +2,7 @@
 title: Email log
 description: Every email Marker CRM has sent or is about to send, with its status, what it said, and who opened and clicked it.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 The email log lists every email Marker CRM sends, one row per person. Use it to answer "did this person get that

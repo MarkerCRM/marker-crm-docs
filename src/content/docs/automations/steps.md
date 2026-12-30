@@ -30,7 +30,7 @@ Steps are what happens to a contact after the trigger. Click any **+** on the ca
 | **Add to a sequence** / **Take out of a sequence** <span class="pro-tag">Pro</span> | Starts or stops a [sequence](/emails/sequences/) for the contact. |
 | **Send an SMS** / **Send a WhatsApp message** <span class="pro-tag">Pro</span> | Messages the contact, if their SMS or WhatsApp status is **Subscribed**. With **Send to a custom number**, it messages that number instead, such as your own, for a notice; one step sends at most 20 a minute, and any more are skipped with the reason. See [SMS settings](/settings/sms/). |
 
-For **Send an email**, choose **To**: **The contact**, or **Other people** (addresses separated by commas; each copy ends with a link to the contact in the CRM). Fill in **Subject** and **Preview text**, then choose **Kind of email**: **Marketing — subscribed contacts only**, or **Account — logins, receipts, onboarding** for messages about their account. Nobody who unsubscribed gets either kind. **Use a different sender for this email** sets its own **From name**, **From email** and **Reply-to email**. Click **Write the email** to open the editor.
+For **Send an email**, choose **To**: **The contact**, or **Other people** (addresses separated by commas; each copy ends with a link to the contact in the CRM). Fill in **Subject** and **Preview text**, then choose **Kind of email**: **Marketing — subscribed contacts only**, or **Account — logins, receipts, onboarding** for messages about their account. Nobody who unsubscribed gets either kind. The **From** row uses your primary sender, marked **Default**; open it to pick another [saved sender](/settings/email/#add-your-senders). Click **Write the email** to open the editor.
 
 ## Timing
 
@@ -78,7 +78,7 @@ Adding a step needs the same permission as doing the same thing by hand. The ste
 | **Add to a company** / **Remove from a company** | **Companies → Edit** |
 | **Create a task** / **Complete tasks** | **Tasks → Edit** |
 | Every deal step | **Deals → Edit** |
-| **Send a campaign’s email**; **Send an email** to **Other people** or with **Use a different sender for this email**; an SMS or WhatsApp message to **Send to a custom number** | **Campaigns & templates → Send** |
+| **Send a campaign’s email**; **Send an email** to **Other people** or from a sender other than the primary; an SMS or WhatsApp message to **Send to a custom number** | **Campaigns & templates → Send** |
 | **Send a webhook** | **Contacts → Export** |
 | The WordPress user steps | The WordPress right to create users or change roles |
 | WooCommerce steps | The WordPress right to edit orders, or coupons for **Create a coupon** |

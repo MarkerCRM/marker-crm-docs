@@ -20,8 +20,8 @@ move or rename these without changing those links in the same release:
 
 `/` · `/contacts/` · `/contacts/tags/` · `/contacts/lists/` · `/contacts/companies/` ·
 `/contacts/segments/` · `/contacts/custom-fields/` · `/contacts/import/` · `/contacts/export/` ·
-`/emails/campaigns/` · `/emails/sequences/` · `/emails/templates/` · `/emails/patterns/` · `/emails/log/` ·
-`/automations/` · `/automations/activity/` · `/sales/deals/` (`#deal-settings`) · `/sales/tasks/` ·
+`/emails/campaigns/` · `/emails/recurring/` · `/emails/sequences/` · `/emails/templates/` · `/emails/patterns/` · `/emails/log/` ·
+`/automations/` · `/automations/activity/` · `/sales/deals/` (`#deal-settings`) · `/sales/tasks/` · `/calendar/` ·
 `/messaging/` · `/reports/contacts/` · `/reports/email/` · `/reports/deals/` ·
 `/reports/store/` (`#woocommerce`, `#easy-digital-downloads`, `#fluentcart`) · `/reports/abandoned-carts/` ·
 `/integrations/` · `/integrations/woocommerce/` · `/integrations/edd/` · `/integrations/fluentcart/` ·
