@@ -18,9 +18,10 @@ contact use it unless they pick another.
 1. Go to **Settings → Email settings**.
 2. Under **Senders**, click **Add a sender**. To change the ones you have, click the manage icon beside them.
 3. Fill in the fields below and click **Save**.
-4. In the list, **Make primary** sets which one is used by default. **Edit** and **Delete** are beside each.
+4. In the list, **Make primary** sets which one is used by default. **Edit** and **Delete** are beside each. The
+   primary cannot be deleted.
 
-![Settings → Email settings with Email settings selected in the menu: From and reply-to filled in for Northwind Coffee Roasters, the Footer editor below, and Save changes pointed out in the unsaved changes bar](/images/settings/email-sender.png)
+![The Senders panel: Northwind Coffee Roasters marked Primary with its reply-to address, Ada at Northwind with Make primary, Edit and Delete, and Add a sender below, with numbered markers on Primary, Make primary and Add a sender](/images/settings/email-sender.png)
 
 | Field | What it does |
 |---|---|
@@ -61,9 +62,9 @@ Results show in [email reports](/reports/email/).
 Marker CRM sends through whatever WordPress is set up to use. A mailer plugin holds the
 connection to your email service and its login. Open **Settings → SMTP settings**.
 
-- **A supported mailer is active** (SendGrail, FluentSMTP, WP Mail SMTP, Post SMTP or Easy WP
-  SMTP): its card says **Connected**. Click **Configure** to open its own settings.
-- **FluentSMTP or WP Mail SMTP is active but still sends with PHP mail()**: the card says **Sends with
+- **A supported mailer is active** (such as SendGrail, WP Mail SMTP, Post SMTP or Easy WP SMTP): its
+  card says **Connected**. Click **Configure** to open its own settings.
+- **A mailer is active but still sends with PHP mail()**: the card says **Sends with
   PHP mail()**. Connect a provider in that plugin's settings with **Configure**, or choose **Install
   SendGrail**.
 - **No mailer is active**: the card recommends SendGrail. Click **Install** to add it from the

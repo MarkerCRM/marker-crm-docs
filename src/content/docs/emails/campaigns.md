@@ -44,7 +44,7 @@ Click the **When** row:
 - **Send now** goes out when you slide to send in the review.
 - **Schedule** sends at the **Send at** date and time. Pick the date, then a time from the list, which goes in 15-minute steps. The note under it names your site's time zone and the time there now; change the zone in WordPress under **Settings → General**. Tick **Deliver gradually** and choose a window under **Over** to give each person their own time inside it, so a large list does not arrive in one burst.
 
-![The When row open on Schedule, with a date and time picked, Deliver gradually ticked and Over set to 2 hours](/images/emails/campaign-schedule.png)
+![The When row open on Schedule, with numbered markers on Send now and Schedule, the Send at date and time, and Deliver gradually ticked with Over set to 2 hours](/images/emails/campaign-schedule.png)
 
 ## Test the subject line
 

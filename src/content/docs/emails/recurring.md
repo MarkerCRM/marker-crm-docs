@@ -17,14 +17,18 @@ sends it or keeps it as a draft for you to check. When nothing new was published
 
 ## Create a recurring campaign
 
+![The Recurring campaigns list with Weekly blog roundup active and Monthly product picks paused, and numbered markers on New recurring campaign, a Status switch and the Broadcasts column](/images/emails/recurring-list.png)
+
 1. Go to **Emails → Recurring campaigns** and click **New recurring campaign**.
 2. Click the pencil beside the name, type one and click **Save**. Only your team sees it.
 3. Fill in the three steps at the top, described below: **Settings**, **Audience** and **Design**.
 4. Click **Save & close**.
-5. In the list, turn the **Status** switch on. A new recurring campaign starts **Paused**, so nothing goes out until you
-   say so.
+5. In the list, turn the **Status** switch on (**2** above). A new recurring campaign starts **Paused**, so nothing goes
+   out until you say so.
 
 ## Settings: when it runs
+
+![The Settings step of Weekly blog roundup: the three steps at the top, Schedule set to Weekly, Every Monday, 09:00, sent automatically, and the Condition Posts published in the last 7 days](/images/emails/recurring-settings.png)
 
 Under **Schedule**:
 
@@ -54,7 +58,7 @@ Each run, the block shows what was published since the previous run, so no post 
 preview it shows the newest posts today. A block with nothing new is left out of the email, and if it is the only
 reason to send, the run is skipped.
 
-![The Latest posts block in the editor, set to Large layout with three posts, and its settings at the side](/images/placeholder.svg)
+![The Latest posts block selected in the editor, showing three posts with a Read more button each, and its Posts settings at the side](/images/emails/recurring-latest-posts.png)
 
 Its settings are in five panels at the side:
 
@@ -69,6 +73,8 @@ Its settings are in five panels at the side:
 ## Follow how it is doing
 
 Click a recurring campaign's name to open its page. The tiles at the top add up every email it has sent.
+
+![The page of Weekly blog roundup: Sent, Opened, Clicked, Unsubscribed and Failed tiles, the Overview tab with How it runs, and numbered markers on Test email and Edit, the Active switch and the History tab](/images/emails/recurring-overview.png)
 
 - **Overview** shows **How it runs**: the schedule, the condition, the audience, the subject, the sender and the
   **Last email**.

@@ -8,12 +8,13 @@ sidebar:
 Add-ons are optional parts of Marker CRM. Turn on the ones your team uses, so the menus show only what you need.
 Every add-on is off on a new site. Open **Add-ons** in the Marker CRM menu. You need permission to manage settings.
 
-![The Add-ons page with Add-ons selected in the sidebar, and numbered markers on the search box, a card's switch, its Configure gear and a Runs on line](/images/add-ons/addons-list.png)
+![The Add-ons page with Add-ons selected in the sidebar, and numbered markers on the search box, a card's switch, its Configure gear, a Runs on line and the Calendar card](/images/add-ons/addons-list.png)
 
 1. **Search add-ons…** narrows the cards by name and description.
 2. The switch turns the add-on on or off.
 3. The gear (**Configure**) opens the add-on's settings. It shows only while the add-on is on, and only on add-ons that have settings.
 4. **Runs on** names the integrations an add-on uses.
+5. **Calendar** (Pro) is turned on here like the others; it then appears in the menu after **Automations**.
 
 ## What you can turn on
 

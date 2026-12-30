@@ -11,8 +11,8 @@ it is the mailer and the cron job.
 ## What you need
 
 - **WordPress 6.4** or newer and **PHP 8.0** or newer.
-- **A mailer plugin** that connects a real sending service, such as SendGrail, FluentSMTP,
-  WP Mail SMTP, Post SMTP or Easy WP SMTP. Mail sent by your web server alone is usually
+- **A mailer plugin** that connects a real sending service, such as SendGrail, WP Mail SMTP,
+  Post SMTP or Easy WP SMTP. Mail sent by your web server alone is usually
   blocked or marked as spam.
 - **Access to your hosting panel**, to add a cron job.
 

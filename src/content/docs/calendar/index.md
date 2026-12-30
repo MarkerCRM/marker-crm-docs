@@ -14,7 +14,15 @@ the menu after **Automations**. Turning it off hides it and changes nothing else
 The Calendar shows what is happening when: the campaigns that go out, the tasks that are due and the deals that should
 close, on the days they happen. Use it to plan your week, spot two sends on one day, or move something to another day.
 
-![The Calendar in Month view, with campaigns, tasks and deals on their days, and the Filter and New buttons at the top](/images/placeholder.svg)
+![The Calendar in Month view for January 2027, with campaigns, recurring runs, tasks and deals on their days, and numbered markers on New, the period controls, the views, Filter, and the + on January 8 with its menu open](/images/calendar/calendar-month.png)
+
+1. **New** starts a campaign or a task.
+2. **‹** **›**, **Today** and the month name move through time.
+3. **Month**, **Quarter** and **Year** change the view.
+4. **Filter** chooses what to show.
+5. **+** on a day plans something new for that day. It shows when you point at a day, from today on.
+
+The line under the title counts what the period holds: upcoming and done, then each type.
 
 ## What it shows
 
@@ -36,12 +44,23 @@ they go to each contact at their own time, not on one day.
 - **Month** shows a grid of weeks, with up to three items a day, then **+ N more**. Past days are greyed and today is
   outlined.
 - **Quarter** and **Year** show small months, each day shaded by how much it holds, from **Fewer** to **More**.
+  Each month counts its campaigns, recurring runs, tasks and deals. Click a day to open it in the month.
 
-Click a day to open its panel. Each item shows its time, what it is and its status; click its name to open it.
+![The Quarter view: January, February and March 2027 as small months, busy days shaded green, with the Fewer to More key pointed out](/images/calendar/calendar-quarter.png)
+
+Click **+ N more** on a busy day, or a day in **Quarter** or **Year**, to open its panel. Each item shows its time,
+what it is and its status.
+
+![The panel for Thursday, January 7, 2027: an email campaign and a deal, each with its status and a Move to date, with the campaign's name and its Move to date pointed out](/images/calendar/calendar-day.png)
+
+1. Click a name to open the campaign, task or deal.
+2. **Move to** picks another day for it (see below).
 
 ## Filter what you see
 
 Click **Filter**:
+
+![The Filter menu open on the Calendar, with Type, Channels, Status and Whose tasks](/images/calendar/calendar-filter.png)
 
 | Filter | Choices |
 |---|---|
@@ -54,9 +73,16 @@ Your view and filters are remembered in this browser.
 
 ## Plan something new
 
-Click **New** at the top, or **+** on a day from today on: **Email campaign**, **Recurring campaign**, **SMS
-campaign**, **WhatsApp campaign** or **New task**. A campaign started from a day is scheduled for that day at 09:00;
-a task is due that day. The day panel has the same choices under **New on this day**.
+Point at a day, from today on, and click the **+** in its corner:
+
+![The + on January 8 with its menu open: Email campaign, SMS campaign, WhatsApp campaign and New task](/images/calendar/calendar-plus.png)
+
+- **Email campaign**, **SMS campaign** or **WhatsApp campaign** opens a new campaign scheduled for that day at
+  09:00. SMS and WhatsApp show while they are turned on.
+- **New task** opens a task due that day.
+
+The day panel offers the same under **New on this day**. **New** at the top of the page has the same choices plus
+**Recurring campaign**, which runs on a schedule rather than on one day.
 
 ## Move something to another day
 
